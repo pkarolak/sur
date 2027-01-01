@@ -58,7 +58,14 @@ export function sprawdzZbior(zbior: Zbior): string[] {
   for (const u of zbior.uprawy) wskazuje(`uprawy/${u.id}`, "rosliny", [u.roslina]);
   for (const w of zbior.wydarzenia) wskazuje(`wydarzenia/${w.id}`, "rosliny", w.rosliny);
   for (const p of zbior.produkty) wskazuje(`produkty/${p.id}`, "rosliny", p.roslina ? [p.roslina] : []);
-  for (const d of zbior.dania) wskazuje(`dania/${d.id}`, "rosliny", d.rosliny);
+  for (const d of zbior.dania) {
+    wskazuje(`dania/${d.id}`, "rosliny", d.rosliny);
+    if (d.zdjecie && !d.zdjecie.alt.trim()) bledy.push(`dania/${d.id}: zdjęcie bez opisu`);
+    if (d.alergeny?.lista.length === 0) bledy.push(`dania/${d.id}: pusta lista alergenów wygląda jak „nie zawiera”`);
+    if (d.brakuje && d.alergeny?.stan === "potwierdzone") bledy.push(`dania/${d.id}: potwierdzone alergeny przy niepełnym składzie`);
+    for (const { alergen, skladnik } of d.alergeny?.lista ?? [])
+      if (skladnik && !d.skladniki?.includes(skladnik)) bledy.push(`dania/${d.id}: „${alergen}” wynika ze składnika, którego nie ma na liście`);
+  }
   for (const p of zbior.przepisy) {
     if (!p.rosliny.length || !p.skladniki.length || !p.kroki.length) bledy.push(`przepisy/${p.id}: brak rośliny, składników albo kroków`);
     wskazuje(`przepisy/${p.id}`, "rosliny", p.rosliny);
@@ -66,7 +73,7 @@ export function sprawdzZbior(zbior: Zbior): string[] {
   for (const k of zbior.karty) {
     wskazuje(`karty/${k.id}`, "dania", k.pozycje.map((p) => p.danie));
     wskazuje(`karty/${k.id}`, "rosliny", k.zNaszychUpraw);
-    for (const p of k.pozycje) if (p.druga && !p.wielkosc) bledy.push(`karty/${k.id}/${p.danie}: dwie ceny bez wielkości`);
+    for (const p of k.pozycje) if (p.druga && (!p.wielkosc || p.cena === undefined)) bledy.push(`karty/${k.id}/${p.danie}: dwie ceny bez wielkości albo bez pierwszej ceny`);
   }
   for (const l of zbior.listyWypiekow) wskazuje(`listyWypiekow/${l.id}`, "produkty", l.wypieki.map((w) => w.produkt));
   for (const p of zbior.paczki) {

@@ -8,6 +8,7 @@ import { Lista, Sekcja, WierszOdnosnik } from "@/komponenty/Karta";
 import { Serduszko } from "@/komponenty/Serduszko";
 import { Stan } from "@/komponenty/Stan";
 import { StanPusty } from "@/komponenty/StanPusty";
+import { ZdjecieDania } from "@/komponenty/ZdjecieDania";
 import p from "@/komponenty/WierszProduktu.module.css";
 import { Odnosnik } from "@/nawigacja/Odnosnik";
 import { t } from "@/typografia";
@@ -70,6 +71,7 @@ export function Ulubione() {
             {g.wpisy.map((u) => (
               <li key={u.id}>
                 <div className={p.wiersz}>
+                  {u.typ === "danie" && <ZdjecieDania danie={dane.pobierzDanie(u.id)!.danie} />}
                   <div className={p.srodek}>
                     <p className={p.nazwa}>
                       {u.href ? <Odnosnik href={u.href} className={p.odnosnik}>{t(u.nazwa)}</Odnosnik> : t(u.nazwa)}

@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { sprawdzZbior } from "@/dane/sprawdzian";
 import { utworzWarstwe } from "@/dane/warstwa";
@@ -22,16 +23,16 @@ describe("sprawdzian danych", () => {
 });
 
 describe("karta dnia", () => {
-  it("ma 10 pozycji dziś i 8 jutro", () => {
-    expect(pozycje(warstwa().pobierzKarte("dzis"))).toHaveLength(10);
-    expect(pozycje(warstwa().pobierzKarte("jutro"))).toHaveLength(8);
+  it("ma 8 pozycji dziś i 7 jutro", () => {
+    expect(pozycje(warstwa().pobierzKarte("dzis"))).toHaveLength(8);
+    expect(pozycje(warstwa().pobierzKarte("jutro"))).toHaveLength(7);
   });
 
   it("dopisek o uprawach pojawia się tylko, gdy roślina jest w daniu i na liście dnia", () => {
     const zDopiskiem = (k: "dzis" | "jutro") =>
       pozycje(warstwa().pobierzKarte(k)).filter((p) => p.zUpraw.length).map((p) => p.danie.id);
-    expect(zDopiskiem("dzis")).toEqual(["poledwiczka-z-salata"]);
-    expect(zDopiskiem("jutro")).toEqual(["poledwiczka-z-salata"]);
+    expect(zDopiskiem("dzis")).toEqual(["kao-pad", "dorsz-w-pesto", "placki-ziemniaczane"]);
+    expect(zDopiskiem("jutro")).toEqual(["kao-pad"]);
   });
 
   it("nie pokazuje pozycji zamienionej, a wyprzedaną zostawia", () => {
@@ -41,7 +42,7 @@ describe("karta dnia", () => {
       pozycje: dzis.pozycje.map((p, i) => ({ ...p, stan: i === 0 ? ("zamienione" as const) : i === 1 ? ("wyprzedane" as const) : p.stan })),
     };
     const wynik = pozycje(warstwa({ karty: [zmieniona, jutro] }).pobierzKarte("dzis"));
-    expect(wynik).toHaveLength(9);
+    expect(wynik).toHaveLength(7);
     expect(wynik[0].stan).toBe("wyprzedane");
   });
 
@@ -55,7 +56,54 @@ describe("karta dnia", () => {
     const w = warstwa({ ustawienia });
     expect(w.pobierzKarte("jutro")).toBeNull();
     expect(w.pobierzWypieki("jutro")).toBeNull();
-    expect(w.stanUlubionego("danie", "harira")).toMatchObject({ stan: "nie ma w karcie", href: null });
+    expect(w.stanUlubionego("danie", "knedle-ze-sliwkami")).toMatchObject({ stan: "nie ma w karcie", jest: false });
+  });
+});
+
+describe("dania", () => {
+  const ZNANE = warstwa().pobierzDania();
+
+  it("każde danie ma zdjęcie w trzech rozmiarach", () => {
+    for (const { id, zdjecie } of ZNANE)
+      for (const szerokosc of [240, 480, 960])
+        expect(existsSync(`public/zdjecia/dania/${zdjecie?.plik}-${szerokosc}.webp`), id).toBe(true);
+  });
+
+  it("każde danie ma cenę i jest w karcie na dziś albo na jutro", () => {
+    for (const { id, cena } of ZNANE) {
+      const widok = warstwa().pobierzDanie(id)!;
+      expect((widok.dzis ?? widok.jutro)?.cena, id).toBe(cena);
+      expect(cena, id).toBeGreaterThan(0);
+    }
+  });
+
+  it("poglądowe zdjęcia mają tylko obie zupy", () => {
+    expect(ZNANE.filter((d) => d.zdjecie?.zrodlo === "pogladowe").map((d) => d.id)).toEqual(["zupa-tom-ka", "harira"]);
+  });
+
+  it("alergeny grupuje według nazwy i podaje składniki, z których wynikają", () => {
+    expect(warstwa().pobierzDanie("makaron-carbonara")?.alergeny).toEqual([
+      { nazwa: "gluten", skladniki: ["nasz makaron"] },
+      { nazwa: "jaja", skladniki: ["jajko"] },
+      { nazwa: "mleko", skladniki: ["śmietana", "grana padano"] },
+    ]);
+  });
+
+  it("niepełny skład nie może mieć potwierdzonych alergenów", () => {
+    const dania = zbiorPrzykladowy.dania.map((d) =>
+      d.id === "knedle-ze-sliwkami" ? { ...d, alergeny: { stan: "potwierdzone" as const, lista: [{ alergen: "gluten" as const }] } } : d,
+    );
+    expect(sprawdzZbior({ ...zbiorPrzykladowy, dania })).toHaveLength(1);
+  });
+
+  it("alergen spoza składników i pusta lista są błędem", () => {
+    const [pierwsze, drugie, ...reszta] = zbiorPrzykladowy.dania;
+    const dania = [
+      { ...pierwsze, alergeny: { stan: "wstepne" as const, lista: [{ alergen: "ryby" as const, skladnik: "anchois" }] } },
+      { ...drugie, brakuje: undefined, alergeny: { stan: "potwierdzone" as const, lista: [] } },
+      ...reszta,
+    ];
+    expect(sprawdzZbior({ ...zbiorPrzykladowy, dania })).toHaveLength(2);
   });
 });
 

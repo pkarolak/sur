@@ -47,13 +47,13 @@ test("zakładki nie przeładowują strony i pamiętają miejsce", async ({ page 
   expect(await page.evaluate(() => "taSama" in window)).toBe(true);
 });
 
-test("karta dnia: 10 pozycji dziś, 8 na jutro i trzy stany z adresu", async ({ page }) => {
+test("karta dnia: 8 pozycji dziś, 7 na jutro i trzy stany z adresu", async ({ page }) => {
   await page.goto("/restauracja");
-  await expect(page.locator('[id^="dzis-"]')).toHaveCount(10);
+  await expect(page.locator('[id^="dzis-"]')).toHaveCount(8);
   await expect(page.locator('[id^="jutro-"]')).toHaveCount(0);
   await expect(page.locator("#dzis-zupa-tom-ka")).toContainText(/22\s*zł/);
   await page.goto("/restauracja?stan=wieczor");
-  await expect(page.locator('[id^="jutro-"]')).toHaveCount(8);
+  await expect(page.locator('[id^="jutro-"]')).toHaveCount(7);
   await expect(page.locator("#jutro")).toContainText("może się zmienić");
   await page.goto("/restauracja?stan=rano");
   await expect(page.getByText(/pojawi się około\s12:00/)).toBeVisible();
@@ -91,7 +91,7 @@ test("ścieżka rukoli działa w obie strony", async ({ page }) => {
 
 test("ścieżka sałaty działa w obie strony", async ({ page }) => {
   await page.goto("/restauracja");
-  await page.locator("#dzis-poledwiczka-z-salata").getByRole("link", { name: "sałata" }).click();
+  await page.locator("#dzis-dorsz-w-pesto").getByRole("link", { name: "sałata" }).click();
   await tytul(page, "Sałata");
   await page.getByRole("link", { name: /Sałata.*dostępna/ }).click();
   await expect(page).toHaveURL(/\/sklep\/salata-glowka$/);
@@ -123,7 +123,7 @@ test("milonga: osiem sobót po 25 zł, w każdej najwyżej jeden DJ", async ({ p
   await expect(wieczory).toHaveCount(8);
   await expect(wieczory.filter({ has: page.getByRole("link") })).toHaveCount(8);
   await expect(wieczory.filter({ has: page.getByRole("button", { name: /^Ulubione: DJ / }) })).toHaveCount(7);
-  await expect(wieczory.filter({ hasText: /DJ-a podamy\swkrótce/ })).toHaveCount(1);
+  await expect(wieczory.filter({ hasText: /DJ.a podamy\swkrótce/ })).toHaveCount(1);
   for (const data of SOBOTY) {
     await page.goto(`/milonga/${data}`);
     await expect(page.getByRole("heading", { level: 3, name: /^DJ / }), data).toHaveCount(data === SOBOTY.at(-1) ? 0 : 1);
@@ -190,7 +190,7 @@ test("ulubione czterech typów i tryb maili zostają po odświeżeniu", async ({
   await page.goto("/ulubione");
   await expect(page.getByText("Jeszcze nic tu nie ma")).toBeVisible();
   for (const [adres, nazwa] of [
-    ["/restauracja", "Ulubione: Ciasto czekoladowe"],
+    ["/restauracja", "Ulubione: Ciasto orzechowo-migdałowe ze śliwkami"],
     ["/sklep", "Ulubione: Chleb południowy"],
     ["/gospodarstwo", "Ulubione: Rukola"],
     [`/milonga/${PIERWSZA_SOBOTA}`, "Ulubione: DJ M&M's"],
@@ -212,10 +212,10 @@ test("ulubione czterech typów i tryb maili zostają po odświeżeniu", async ({
   await expect(page.locator('input[type="email"]')).toHaveCount(0);
 });
 
-test("danie spoza karty nie ma odnośnika", async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("poludnie.ulubione.v1", '[{"typ":"danie","id":"stare"},{"typ":"danie","id":"ciasto-czekoladowe"}]'));
+test("nieznane danie z zapisu nie psuje Ulubionych", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("poludnie.ulubione.v1", '[{"typ":"danie","id":"stare"},{"typ":"danie","id":"ciasto-ze-sliwkami"}]'));
   await page.goto("/ulubione");
-  await expect(page.getByText("Ciasto czekoladowe").first()).toBeVisible();
+  await expect(page.getByRole("link", { name: /^Ciasto orzechowo-migdałowe/ })).toBeVisible();
   await expect(page.getByRole("button", { name: /^Ulubione: / })).toHaveCount(1);
   await expect(page.getByText("stare")).toHaveCount(0);
 });
@@ -290,7 +290,7 @@ test("przejścia: wspólny rysunek rośnie, a powrót i zakładki działają tak
 });
 
 test("powrót oddaje miejsce na liście", async ({ page }) => {
-  await page.goto("/sklep");
+  await page.goto("/sklep", { waitUntil: "networkidle" });
   const hummus = page.getByRole("link", { name: "Hummus" });
   await hummus.scrollIntoViewIfNeeded();
   const przed = await page.evaluate(() => window.scrollY);
@@ -300,4 +300,52 @@ test("powrót oddaje miejsce na liście", async ({ page }) => {
   await wstecz(page);
   await tytul(page, "Sklep i piekarnia");
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(przed);
+});
+
+test("danie: wiersz otwiera stronę, zdjęcie rośnie, a wstecz oddaje miejsce", async ({ page }) => {
+  await page.goto("/restauracja", { waitUntil: "networkidle" });
+  const wiersz = page.locator("#dzis-makaron-carbonara");
+  await wiersz.scrollIntoViewIfNeeded();
+  const przed = await page.evaluate(() => window.scrollY);
+  // Dotknięcie obok nazwy, na miniaturze, też otwiera danie.
+  const miniatura = (await wiersz.locator("img").boundingBox())!;
+  await page.mouse.click(miniatura.x + 20, miniatura.y + 20);
+  await expect(page).toHaveURL(/\/restauracja\/makaron-carbonara$/);
+  await expect(page.getByRole("img", { name: /^Makaron z boczkiem/ })).toBeVisible();
+  await expect(page.getByText(/^42\szł/)).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText(["Skład", "Alergeny", "W karcie"]);
+  await wstecz(page);
+  await tytul(page, "Restauracja");
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(przed);
+});
+
+test("danie: dwie wielkości, uprawy i niepełny skład zawsze z odesłaniem do kuchni", async ({ page }) => {
+  await page.goto("/restauracja/zupa-tom-ka");
+  await expect(page.getByRole("main")).toContainText(/22\szł350\sml 36\szł550\sml/);
+  await page.goto("/restauracja/empanady-z-wolowina");
+  await expect(page.getByText(/^Skład niepełny, brakuje w\snim ciasta/)).toBeVisible();
+  await expect(page.getByText(/^Nie podajemy ich, bo skład jest niepełny/)).toBeVisible();
+  await page.goto("/restauracja/dorsz-w-pesto");
+  await page.getByRole("main").getByRole("link", { name: /^Sałata/ }).click();
+  await expect(page).toHaveURL(/\/gospodarstwo\/salata$/);
+  for (const adres of EKRANY.filter((e) => e.startsWith("/restauracja/"))) {
+    await page.goto(adres);
+    const tresc = page.getByRole("main");
+    await expect(tresc, adres).toContainText(/[Zz]apytaj w\skuchni/);
+    await expect(page.getByText("Zdjęcie poglądowe"), adres).toHaveCount(/tom-ka|harira/.test(adres) ? 1 : 0);
+    await expect(tresc, adres).not.toContainText(/nie zawiera|bez (glutenu|laktozy|orzechów)|wolne od/i);
+  }
+});
+
+test("danie z bezpośredniego linku wraca do Restauracji, a z Ulubionych do Ulubionych", async ({ page }) => {
+  await page.goto("/restauracja/knedle-ze-sliwkami");
+  await wstecz(page);
+  await tytul(page, "Restauracja");
+  await page.evaluate(() => localStorage.setItem("poludnie.ulubione.v1", '[{"typ":"danie","id":"makaron-carbonara"}]'));
+  await page.goto("/ulubione");
+  await expect(page.getByRole("main").locator("img")).toHaveCount(1);
+  await page.getByRole("link", { name: /carbonara/ }).click();
+  await expect(page).toHaveURL(/\/restauracja\/makaron-carbonara$/);
+  await wstecz(page);
+  await tytul(page, "Ulubione");
 });

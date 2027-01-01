@@ -65,16 +65,45 @@ export interface Produkt extends Wpis {
   roslina?: Id;
 }
 
-export type GrupaDania = "zupy" | "dania" | "ciasta";
+export type GrupaDania = "zupy" | "dania" | "slodkie";
 export type CechaDania = "jarskie" | "weganskie" | "ostre";
+
+/** 14 grup z załącznika II do rozporządzenia UE nr 1169/2011. */
+export type Alergen =
+  | "gluten" | "skorupiaki" | "jaja" | "ryby" | "orzeszki-ziemne" | "soja" | "mleko"
+  | "orzechy" | "seler" | "gorczyca" | "sezam" | "siarczyny" | "lubin" | "mieczaki";
+
+/**
+ * Wstępne wynikają wprost z podanych składników, a potwierdzone podaje kuchnia.
+ * Brak grupy na liście nie znaczy, że danie jej nie zawiera.
+ */
+export type AlergenyDania =
+  | { stan: "wstepne"; lista: { alergen: Alergen; skladnik: string }[] }
+  | { stan: "potwierdzone"; lista: { alergen: Alergen; skladnik?: string }[] };
+
+export interface ZdjecieDania {
+  /** Nazwa bez rozmiaru i rozszerzenia, np. „makaron-carbonara”. Pliki leżą w `public/zdjecia/dania`. */
+  plik: string;
+  alt: string;
+  /** „poludnie” to zdjęcie tego dania z lokalu, „pogladowe” dostaje podpis na stronie dania. */
+  zrodlo: "poludnie" | "pogladowe";
+}
 
 export interface Danie extends Wpis {
   nazwa: string;
-  /** Puste, gdy we wpisach lokalu nie ma składników tego dania. */
-  skladniki?: string;
+  opis: string;
+  zdjecie?: ZdjecieDania;
+  /** Puste, gdy kuchnia nie podała jeszcze składników. */
+  skladniki?: string[];
+  /** Czego w składzie nie ma, choć musi być w daniu, np. „ciasta”. Dopełniacz, bo strona pisze „brakuje w nim…”. */
+  brakuje?: string;
+  /** Linijka pod nazwą w menu, gdy kuchnia pisze ją inaczej niż listę składników. */
+  dopisek?: string;
+  alergeny?: AlergenyDania;
   grupa: GrupaDania;
   cechy: CechaDania[];
-  cena: number;
+  /** Puste, dopóki kuchnia jej nie poda. */
+  cena?: number;
   rosliny?: Id[];
 }
 
@@ -94,7 +123,7 @@ export type Oznaczenie = "LIMIT" | "OSTATNI" | "NOWOŚĆ";
 
 export interface PozycjaKarty {
   danie: Id;
-  cena: number;
+  cena?: number;
   wielkosc?: string;
   druga?: { wielkosc: string; cena: number };
   oznaczenie?: Oznaczenie;

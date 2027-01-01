@@ -109,3 +109,7 @@
   outline: 3px solid var(--kolor-akcent-podstawowy);
   outline-offset: -3px;
 }
+
+.tresc p + p {
+  margin-top: var(--odstep-s);
+}

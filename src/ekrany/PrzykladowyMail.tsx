@@ -9,12 +9,12 @@ import s from "./PrzykladowyMail.module.css";
 
 /** Stała treść pokazu. W pełnej wersji mail powstanie z ulubionych gościa. */
 export function PrzykladowyMail() {
-  const danie = dane.pobierzKarte("jutro")!.grupy.flatMap((g) => g.pozycje).find((p) => p.danie.id === "poledwiczka-z-salata")!;
+  const danie = dane.pobierzKarte("jutro")!.grupy.flatMap((g) => g.pozycje).find((p) => p.danie.id === "kao-pad")!;
   const wypiek = dane.pobierzWypieki("jutro")!.wypieki.find((x) => x.produkt.id === "chachalki")!;
   const dymka = dane.stanUlubionego("roslina", "dymka")!;
   const dj = dane.stanUlubionego("dj", "m-and-ms")!;
   const pozycje = [
-    { href: `/restauracja?stan=wieczor#jutro-${danie.danie.id}`, nazwa: danie.danie.nazwa, prawa: zloty(danie.cena) },
+    { href: `/restauracja/${danie.danie.id}`, nazwa: danie.danie.nazwa, prawa: danie.cena !== undefined && zloty(danie.cena) },
     { href: `/sklep/${wypiek.produkt.id}`, nazwa: wypiek.produkt.nazwa, prawa: wypiek.uwaga },
     { href: dymka.href!, nazwa: dymka.nazwa, prawa: dymka.stan },
     { href: dj.href!, nazwa: dj.nazwa, prawa: dj.stan },
@@ -29,7 +29,7 @@ export function PrzykladowyMail() {
             <p className={s.drobny}>do Oli, {dane.ustawienia.godziny["dzien-wczesniej"].mailGlowny}</p>
           </div>
         </div>
-        <h2 className={s.temat}>{t("Jutro polędwiczka z sałatą i chachałki")}</h2>
+        <h2 className={s.temat}>{t("Jutro Kao Pad i chachałki")}</h2>
         <ul>
           {pozycje.map((x) => (
             <li key={x.href} className={s.pozycja}>

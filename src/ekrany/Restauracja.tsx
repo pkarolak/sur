@@ -8,6 +8,7 @@ import { GodzinyKuchni } from "@/komponenty/GodzinyKuchni";
 import { Lista, Sekcja } from "@/komponenty/Karta";
 import { Serduszko } from "@/komponenty/Serduszko";
 import { StanPusty } from "@/komponenty/StanPusty";
+import { ZdjecieDania } from "@/komponenty/ZdjecieDania";
 import { Odnosnik } from "@/nawigacja/Odnosnik";
 import { spokojnyRuch } from "@/nawigacja/przejscia";
 import { t, zloty } from "@/typografia";
@@ -31,15 +32,19 @@ function Pozycja({ pozycja, dzien }: { pozycja: PozycjaWidok; dzien: KtoryDzien 
   const { danie, cena, wielkosc, druga, oznaczenie, odGodziny, zUpraw } = pozycja;
   const wyprzedane = pozycja.stan === "wyprzedane";
   const cechy = [...danie.cechy.map((c) => CECHY[c]), oznaczenie && !wyprzedane && OZNACZENIA[oznaczenie]].filter(Boolean).join(", ");
+  const sklad = danie.dopisek ?? danie.skladniki?.join(", ");
   return (
     <li id={`${dzien}-${danie.id}`} className={`${s.pozycja} ${wyprzedane ? s.wyprzedana : ""}`}>
+      <ZdjecieDania danie={danie} />
       <div className={s.opis}>
-        <h4 className={s.nazwa}>{t(danie.nazwa)}</h4>
-        {danie.skladniki && <p className={s.skladniki}>{t(danie.skladniki)}</p>}
+        <h4 className={s.nazwa}>
+          <Odnosnik href={`/restauracja/${danie.id}`} className={s.odnosnik}>{t(danie.nazwa)}</Odnosnik>
+        </h4>
+        {sklad && <p className={`${s.skladniki} ${s.skrot}`}>{t(sklad)}</p>}
         {cechy && <p className={s.cechy}>{cechy}</p>}
         {zUpraw.length > 0 && (
           <p className={s.skladniki}>
-            z&nbsp;naszych upraw:{" "}
+            z&nbsp;upraw:{" "}
             {zUpraw.map((r, i) => (
               <span key={r.id}>
                 {i > 0 && ", "}
@@ -51,10 +56,12 @@ function Pozycja({ pozycja, dzien }: { pozycja: PozycjaWidok; dzien: KtoryDzien 
       </div>
       <div className={s.prawa}>
         <div className={s.ceny}>
-          <p className={s.cena}>
-            {wielkosc && <small>{wielkosc}</small>}
-            {zloty(cena)}
-          </p>
+          {cena !== undefined && (
+            <p className={s.cena}>
+              {wielkosc && <small>{wielkosc}</small>}
+              {zloty(cena)}
+            </p>
+          )}
           {druga && (
             <p className={s.cena}>
               <small>{druga.wielkosc}</small>
@@ -134,7 +141,7 @@ function Widok({ stan }: { stan: Stan }) {
                 )}
                 <Menu karta={dzis} dzien="dzis" />
                 <p className={s.podKarta}>
-                  {t(`${dane.informacja("wynos") ?? ""} Alergenów jeszcze nie oznaczamy, zapytaj w kuchni. Karta z ${dzis.ostatniaZmiana}.`.trim())}
+                  {t(`${dane.informacja("wynos") ?? ""} Skład i alergeny są na stronie dania, na razie niepełne. Przy alergii zapytaj w kuchni. Karta z ${dzis.ostatniaZmiana}.`.trim())}
                 </p>
               </>
             )}

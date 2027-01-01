@@ -9,6 +9,7 @@
     "lint": "eslint",
     "typy": "tsc --noEmit",
     "tokeny": "node scripts/tokeny.mjs",
+    "zdjecia": "node scripts/zdjecia.mjs",
     "sprawdz:tokeny": "node scripts/sprawdz-tokeny.mjs",
     "test": "vitest run",
     "e2e": "playwright test",
@@ -29,6 +30,7 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "serve": "^14.2.8",
+    "sharp": "^0.35.6",
     "style-dictionary": "^5.8.1",
     "typescript": "^5",
     "vitest": "^5.1.2"

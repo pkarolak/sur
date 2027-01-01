@@ -7,6 +7,7 @@ import { Lista, Sekcja, WierszOdnosnik } from "@/komponenty/Karta";
 import { Rysunek } from "@/komponenty/Rysunek";
 import { Serduszko } from "@/komponenty/Serduszko";
 import { Stan } from "@/komponenty/Stan";
+import { ZdjecieDania } from "@/komponenty/ZdjecieDania";
 import { t, zloty } from "@/typografia";
 import w from "./wspolne.module.css";
 
@@ -41,7 +42,12 @@ export function Roslina({ id }: { id: Id }) {
           <Lista>
             {dania.map((p) => (
               <li key={p.danie.id}>
-                <WierszOdnosnik href={`/restauracja#dzis-${p.danie.id}`} tytul={t(p.danie.nazwa)} prawa={<strong>{zloty(p.cena)}</strong>} />
+                <WierszOdnosnik
+                  href={`/restauracja/${p.danie.id}`}
+                  lewa={p.danie.zdjecie && <ZdjecieDania danie={p.danie} />}
+                  tytul={t(p.danie.nazwa)}
+                  prawa={p.cena !== undefined && <strong>{zloty(p.cena)}</strong>}
+                />
               </li>
             ))}
           </Lista>

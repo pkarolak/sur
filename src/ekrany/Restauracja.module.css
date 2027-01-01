@@ -54,23 +54,61 @@
 }
 
 .pozycja {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-wrap: wrap;
   gap: var(--odstep-xs) var(--odstep-m);
   padding-block: 14px;
-  scroll-margin-top: 5rem;
+  transition: transform var(--ruch-szybki);
 }
 
-/* Podświetlenie pozycji otwartej z maila albo z karty rośliny. */
-.pozycja:target {
-  margin-inline: calc(-1 * var(--odstep-m));
-  padding-inline: var(--odstep-m);
+.pozycja::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(-1 * var(--odstep-m));
   border-radius: var(--zaokraglenie-karta);
-  background: var(--kolor-akcent-tlo);
+  background: var(--kolor-tlo-zaglebienie);
+  opacity: 0;
+  transition: opacity var(--ruch-szybki);
+}
+
+.pozycja:has(.odnosnik:active) {
+  transform: scale(0.985);
+}
+
+.pozycja:has(.odnosnik:active)::before {
+  opacity: 1;
+}
+
+.odnosnik {
+  transition: color var(--ruch-szybki);
+}
+
+.odnosnik::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.odnosnik:focus-visible {
+  outline: none;
+}
+
+.odnosnik:focus-visible::after {
+  border-radius: var(--zaokraglenie-etykieta);
+  outline: 3px solid var(--kolor-akcent-podstawowy);
+}
+
+@media (hover: hover) {
+  .odnosnik:hover {
+    color: var(--kolor-akcent-podstawowy);
+  }
 }
 
 .opis {
-  flex: 1 1 9rem;
+  flex: 1 1 7rem;
   min-width: 0;
 }
 
@@ -85,6 +123,14 @@
   color: var(--kolor-tekst-drugi);
   font: var(--typografia-pomocniczy);
   text-wrap: pretty;
+}
+
+/* Pełny skład jest na stronie dania. */
+.skrot {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .cechy {

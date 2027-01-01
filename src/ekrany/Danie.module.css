@@ -1,0 +1,93 @@
+.ceny {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--odstep-xs) var(--odstep-xl);
+  margin-bottom: var(--odstep-m);
+}
+
+.cena {
+  font: var(--typografia-tytul);
+  letter-spacing: var(--typografia-tytul-swiatlo);
+  font-variant-numeric: tabular-nums;
+}
+
+.cena small {
+  margin-left: 6px;
+  color: var(--kolor-tekst-drugi);
+  font: var(--typografia-pomocniczy);
+  letter-spacing: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+.drugi {
+  color: var(--kolor-tekst-drugi);
+  font: var(--typografia-pomocniczy);
+  text-wrap: pretty;
+}
+
+.zdjecie {
+  position: relative;
+}
+
+.podpis {
+  position: absolute;
+  right: var(--odstep-m);
+  bottom: var(--odstep-m);
+  padding: 4px 10px;
+  border-radius: var(--zaokraglenie-etykieta);
+  background: var(--kolor-tlo-ekran);
+  color: var(--kolor-tekst-glowny);
+  font: var(--typografia-drobny);
+}
+
+.bezCeny {
+  margin-bottom: var(--odstep-m);
+  color: var(--kolor-tekst-drugi);
+}
+
+.niepelny,
+.przedLista {
+  text-wrap: pretty;
+}
+
+.niepelny {
+  margin-top: var(--odstep-s);
+  font-weight: 600;
+}
+
+.przedLista {
+  margin-bottom: var(--odstep-m);
+}
+
+.alergeny {
+  margin-bottom: var(--odstep-m);
+  border-block: 1px solid var(--kolor-linia);
+}
+
+.alergeny li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--odstep-l);
+  padding-block: 10px;
+}
+
+.alergeny li + li {
+  border-top: 1px solid var(--kolor-linia);
+}
+
+.alergeny strong {
+  font: var(--typografia-naglowek);
+}
+
+.alergeny span {
+  margin-left: auto;
+  color: var(--kolor-tekst-drugi);
+  font: var(--typografia-pomocniczy);
+  text-align: right;
+}
+
+.wKarcie > dl {
+  margin-top: 0;
+}

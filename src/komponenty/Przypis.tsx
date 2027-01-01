@@ -52,9 +52,10 @@ export function Przypis({ stany, dopisek = "dane przykładowe" }: { stany?: Wybo
             </fieldset>
           )}
           <h3 className={s.podtytul}>Prawdziwe</h3>
-          <p>{t("Adres, telefon, godziny kuchni, sobotnie milongi i wejście za 25 zł, imiona zespołu i DJ-ów. Dania, składniki i ceny pochodzą z wpisów Południa z różnych dni.")}</p>
+          <p>{t("Adres, telefon, godziny kuchni, sobotnie milongi i wejście za 25 zł, imiona zespołu i DJ-ów. Dania i składniki podało Południe. Zdjęcia dań też są z lokalu, oprócz dwóch zup.")}</p>
           <h3 className={s.podtytul}>Przykładowe</h3>
-          <p>{t("Zestaw dań na dziś i jutro, wstęp do karty, przerwa w kuchni, wypieki, stany w sklepie, uprawy, przepis i to, kto gra w którą sobotę.")}</p>
+          <p>{t("Zestaw dań na dziś i jutro, wstępne alergeny, wstęp do karty, przerwa w kuchni, wypieki, stany w sklepie, uprawy, przepis i to, kto gra w którą sobotę.")}</p>
+          <p>{t("Ceny dań są z wpisów Południa z różnych dni. Dorsz, ryba w tom-yum, szparagi, placki z cukinii, leniwe i knedle mają ceny podobnych dań. Zdjęcia zup tom-ka i harira są poglądowe, wygenerowane komputerowo.")}</p>
           <h3 className={s.podtytul}>Propozycje</h3>
           <p>{t("Tytka na piątek, karnet milongowy i klub. Ceny i zasady zatwierdza właściciel.")}</p>
           <button type="button" className={`${p.glowny} ${s.gotowe}`} onClick={zamknij}>Gotowe</button>

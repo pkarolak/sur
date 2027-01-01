@@ -4,7 +4,8 @@ Nazwy pól są w `src/dane/typy.ts`. Ważny komunikat (`dzien`, `od`, `do`, `tre
 
 | Ekran | Adres | Pola |
 | --- | --- | --- |
-| Restauracja | `/restauracja` | karta dnia: `data`, `stan`, `ostatniaZmiana`, `wstep`, `zNaszychUpraw`; pozycja: `cena`, `wielkosc`, `druga`, `oznaczenie`, `odGodziny`, `stan`; danie: `nazwa`, `skladniki`, `grupa`, `cechy`, `rosliny`; godziny kuchni; godzina publikacji karty |
+| Restauracja | `/restauracja` | karta dnia: `data`, `stan`, `ostatniaZmiana`, `wstep`, `zNaszychUpraw`; pozycja: `cena`, `wielkosc`, `druga`, `oznaczenie`, `odGodziny`, `stan`; danie: `nazwa`, `zdjecie`, `dopisek` albo `skladniki`, `grupa`, `cechy`, `rosliny`; godziny kuchni; godzina publikacji karty |
+| Danie | `/restauracja/[danie]` | danie: `nazwa`, `opis`, `zdjecie`, `skladniki`, `brakuje`, `alergeny`, `cena`, `rosliny`; pozycja w karcie na dziś i jutro: `cena`, `wielkosc`, `druga`, `oznaczenie`, `odGodziny`, `stan` |
 | Sklep | `/sklep` | produkt: `nazwa`, `opis`, `grupa`, `cena`, `dostepny`, `uwaga`; lista wypieków: `data`, `stan`, `ostatniaZmiana`, `wypieki`; paczka: `nazwa`, `zawartosc`, `cena`, `przyklad`; godziny sklepu: `wyjatki` |
 | Produkt | `/sklep/[produkt]` | pola produktu, `roslina`, najbliższy `zbior` uprawy |
 | Tytka na piątek | `/sklep/tytka-na-piatek` | paczka: `cena`, `liczbaOdbiorow`, `dzienOdbioru`, `miejscaRazem`, `miejscaWolne`, `przykladoweImie`, `przyklad`, `produkty` |
@@ -24,3 +25,23 @@ Porę dnia na Restauracji i w Sklepie zmienia dopisek `?stan=` w adresie: `wiecz
 Pole `autor` ma każdy wpis. Wartość `null` oznacza, że nikt nie ma jeszcze danego zakresu. Pokazuje je tylko ekran zespołu. Gość widzi podpis wyłącznie przy wstępie dnia i przepisie.
 
 Pole `forma` (rodzaj gramatyczny) nie jest treścią. Służy do odmiany: „dostępny”, „dostępna”, „dostępne”.
+
+## Zdjęcie dania
+
+Zdjęcie należy do dania, więc podmiana pliku albo pola `zdjecie` nie wymaga zmian w kodzie ekranów:
+
+- `plik`: nazwa bez rozmiaru i rozszerzenia, najlepiej taka sama jak `id` dania, np. `makaron-carbonara`,
+- `alt`: krótki opis po polsku, co widać na zdjęciu,
+- `zrodlo`: `poludnie` (to danie, sfotografowane w lokalu) albo `pogladowe`, które na stronie dania dostaje podpis „Zdjęcie poglądowe”.
+
+Każde zdjęcie ma kadr 4:3 i trzy szerokości: 240, 480 i 960 px, w WebP, w `public/zdjecia/dania`. Pliki robi skrypt, który usuwa też metadane. Oryginał powinien mieć co najmniej 960 px szerokości i zostaje poza repozytorium.
+
+```bash
+npm run zdjecia -- ~/Zdjecia/ryz.jpg kao-pad --srodek 0.5,0.6 --zblizenie 1.2
+```
+
+## Skład i alergeny dania
+
+`brakuje` mówi, czego w składzie nie ma, choć musi być w daniu, np. `ciasta`. Strona pisze wtedy „Skład niepełny, brakuje w nim ciasta. Zapytaj w kuchni.” i nie pokazuje alergenów jako pełnej listy. Pole znika, gdy kuchnia poda cały skład. Wcześniej alergenów nie da się oznaczyć jako potwierdzone.
+
+`alergeny.stan` ma dwie wartości. `wstepne` wynikają wprost z podanych składników i każdy wpis wskazuje swój składnik. `potwierdzone` podaje kuchnia. Gdy z niczego nie wynikają, pole zostaje puste, a strona odsyła do kuchni. Strona nigdy nie pisze, że danie czegoś nie zawiera.

@@ -9,7 +9,7 @@ const naruszenia = async (page: Page) =>
 test("skan dostępności wszystkich ekranów", async ({ page }) => {
   test.slow();
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.addInitScript(() => localStorage.setItem("poludnie.ulubione.v1", '[{"typ":"danie","id":"ciasto-czekoladowe"},{"typ":"dj","id":"m-and-ms"}]'));
+  await page.addInitScript(() => localStorage.setItem("poludnie.ulubione.v1", '[{"typ":"danie","id":"ciasto-ze-sliwkami"},{"typ":"dj","id":"m-and-ms"}]'));
   const wszystkie: string[] = [];
   for (const adres of EKRANY) {
     await page.goto(adres);

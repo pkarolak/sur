@@ -4,8 +4,8 @@ export const rosliny: Roslina[] = [
   { id: "rukola", autor: "sly", nazwa: "Rukola", forma: "zenska", opis: "Zrywamy młode liście, tuż przed podaniem." },
   { id: "salata", autor: "sly", nazwa: "Sałata", forma: "zenska", opis: "Idzie do kuchni i do sklepu, całymi główkami." },
   { id: "dymka", autor: "sly", nazwa: "Dymka", forma: "zenska", opis: "Biała część na patelnię, zielona na wierzch dania." },
-  { id: "kolendra", autor: "sly", nazwa: "Kolendra", forma: "zenska", opis: "Do zup i makaronów." },
-  { id: "szpinak", autor: "sly", nazwa: "Szpinak", forma: "meska", opis: "Do makaronu, a młode liście także na surowo." },
+  { id: "kolendra", autor: "sly", nazwa: "Kolendra", forma: "zenska", opis: "Na wierzch dań z ryżem i makaronem." },
+  { id: "szpinak", autor: "sly", nazwa: "Szpinak", forma: "meska", opis: "Do placków i makaronu, a młode liście także na surowo." },
   { id: "cukinia", autor: "sly", nazwa: "Cukinia", forma: "zenska", opis: "Wróci, gdy zrobi się ciepło." },
 ];
 
@@ -24,7 +24,7 @@ export const wydarzenia: WydarzenieGospodarstwa[] = [
     autor: "sly",
     data: { za: 0 },
     tytul: "Pierwszy szpinak gotowy do zbioru",
-    tresc: "Jutro część trafi do kuchni.",
+    tresc: "Dziś część trafi do kuchni, do placków.",
     rosliny: ["szpinak"],
   },
 ];

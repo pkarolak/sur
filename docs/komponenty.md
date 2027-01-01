@@ -65,7 +65,7 @@ Ten opis ma wystarczyć do zbudowania tych samych części w React Native albo F
 - **Tokeny:** `typografia.naglowek` (nazwa, cena), `typografia.pomocniczy` i `tekst.drugi` (opis), `linia`, `tlo.zaglebienie` (wciśnięcie).
 - **Wymiary:** odstęp 12 w pionie, miniatura 56, kreska między wierszami na całą szerokość treści. Serce ma własną kolumnę przy prawym brzegu, a dane stoją przed nią.
 - **Stany:** zwykły, wciśnięty, niedostępny (przygaszony rysunek), odwołany (przekreślony dzień i słowo „odwołane”).
-- **Zachowanie:** cały wiersz otwiera ekran wpisu, serduszko działa osobno. Danie nie ma własnego ekranu. Przy dużym tekście dane schodzą pod nazwę i zostają po prawej.
+- **Zachowanie:** cały wiersz otwiera ekran wpisu, serduszko działa osobno. Przy daniu po lewej jest miniatura zdjęcia 76 × 57. Przy dużym tekście dane schodzą pod nazwę i zostają po prawej.
 - **Czytnik ekranu:** lista z liczbą pozycji; odnośnik ma nazwę wpisu, a potem czytany jest opis i stan.
 
 ## Stan

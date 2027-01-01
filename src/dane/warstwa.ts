@@ -2,7 +2,7 @@ import {
   dodajDni, dzienMiesiac, dzienTygodnia, naDate, najblizszy, nazwaDnia, roznicaDni, wielka,
 } from "./daty";
 import type {
-  DataIso, Danie, Dj, Forma, Godzina, GrupaDania, GrupaProduktu, Id, Miejsce, Osoba, Paczka,
+  Alergen, DataIso, Danie, Dj, Forma, Godzina, GrupaDania, GrupaProduktu, Id, Miejsce, Osoba, Paczka,
   PozycjaKarty, Produkt, Przedzial, Przepis, Roslina, StanUprawy, TrybMaili, TypUlubionego,
   WydarzenieGospodarstwa, Zakres, Zbior,
 } from "./typy";
@@ -20,6 +20,16 @@ export interface KartaWidok {
   wstep?: { tresc: string; podpis: string };
   grupy: { grupa: GrupaDania; nazwa: string; pozycje: PozycjaWidok[] }[];
   zNaszychUpraw: Roslina[];
+}
+
+export interface DanieWidok {
+  danie: Danie;
+  grupa: string;
+  /** Pozycja w karcie na ten dzień, jeśli danie w niej jest. */
+  dzis?: PozycjaWidok;
+  jutro?: PozycjaWidok;
+  zUpraw: Roslina[];
+  alergeny: { nazwa: string; skladniki: string[] }[];
 }
 
 export interface WypiekWidok {
@@ -67,8 +77,25 @@ export interface PodgladZakresu {
 const GRUPY_DAN: { grupa: GrupaDania; nazwa: string }[] = [
   { grupa: "zupy", nazwa: "Zupy" },
   { grupa: "dania", nazwa: "Dania" },
-  { grupa: "ciasta", nazwa: "Ciasta" },
+  { grupa: "slodkie", nazwa: "Na słodko" },
 ];
+
+const NAZWY_ALERGENOW: Record<Alergen, string> = {
+  gluten: "gluten",
+  skorupiaki: "skorupiaki",
+  jaja: "jaja",
+  ryby: "ryby",
+  "orzeszki-ziemne": "orzeszki ziemne",
+  soja: "soja",
+  mleko: "mleko",
+  orzechy: "orzechy",
+  seler: "seler",
+  gorczyca: "gorczyca",
+  sezam: "sezam",
+  siarczyny: "siarczyny",
+  lubin: "łubin",
+  mieczaki: "mięczaki",
+};
 
 const GRUPY_PRODUKTOW: { grupa: GrupaProduktu; nazwa: string }[] = [
   { grupa: "z-gospodarstwa", nazwa: "Z gospodarstwa" },
@@ -139,6 +166,29 @@ export function utworzWarstwe(zbior: Zbior, dzis: DataIso) {
         pozycje: pozycje.filter((p) => p.danie.grupa === g.grupa),
       })).filter((g) => g.pozycje.length > 0),
       zNaszychUpraw: karta.zNaszychUpraw.map((id) => znajdz(zbior.rosliny, id)),
+    };
+  }
+
+  const pozycjaDania = (k: KtoryDzien, id: Id) =>
+    pobierzKarte(k)?.grupy.flatMap((g) => g.pozycje).find((p) => p.danie.id === id);
+
+  function pobierzDanie(id: Id): DanieWidok | null {
+    const danie = zbior.dania.find((d) => d.id === id);
+    if (!danie) return null;
+    const dzisiaj = pozycjaDania("dzis", id);
+    const jutrzejsza = pozycjaDania("jutro", id);
+    const wgNazwy = new Map<string, string[]>();
+    for (const { alergen, skladnik } of danie.alergeny?.lista ?? []) {
+      const nazwa = NAZWY_ALERGENOW[alergen];
+      wgNazwy.set(nazwa, [...(wgNazwy.get(nazwa) ?? []), ...(skladnik ? [skladnik] : [])]);
+    }
+    return {
+      danie,
+      grupa: GRUPY_DAN.find((g) => g.grupa === danie.grupa)!.nazwa,
+      dzis: dzisiaj,
+      jutro: jutrzejsza,
+      zUpraw: [...new Set([...(dzisiaj?.zUpraw ?? []), ...(jutrzejsza?.zUpraw ?? [])])],
+      alergeny: [...wgNazwy].map(([nazwa, skladniki]) => ({ nazwa, skladniki })),
     };
   }
 
@@ -295,15 +345,13 @@ export function utworzWarstwe(zbior: Zbior, dzis: DataIso) {
     if (typ === "danie") {
       const danie = zbior.dania.find((d) => d.id === id);
       if (!danie) return null;
-      const jestW = (k: KtoryDzien) =>
-        pobierzKarte(k)?.grupy.some((g) => g.pozycje.some((p) => p.danie.id === id)) ?? false;
-      const dzisJest = jestW("dzis");
-      const jutroJest = jestW("jutro");
+      const dzisJest = Boolean(pozycjaDania("dzis", id));
+      const jutroJest = Boolean(pozycjaDania("jutro", id));
       return {
         nazwa: danie.nazwa,
         stan: dzisJest && jutroJest ? "dziś i jutro w karcie" : dzisJest ? "dziś w karcie" : jutroJest ? "jutro w karcie" : "nie ma w karcie",
         jest: dzisJest || jutroJest,
-        href: dzisJest ? `/restauracja#dzis-${id}` : jutroJest ? `/restauracja?stan=wieczor#jutro-${id}` : null,
+        href: `/restauracja/${id}`,
       };
     }
     if (typ === "produkt") {
@@ -384,6 +432,8 @@ export function utworzWarstwe(zbior: Zbior, dzis: DataIso) {
     /** O tej godzinie pojawia się dzisiejsza karta, jeśli nie opublikowano jej wieczorem. */
     godzinaDzisiejszejKarty: ustawienia.godziny["ten-sam-dzien"].karta,
     pobierzKarte,
+    pobierzDanie,
+    pobierzDania: () => zbior.dania,
     pobierzWypieki,
     pobierzProdukt,
     pobierzProdukty,

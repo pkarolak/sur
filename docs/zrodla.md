@@ -8,10 +8,10 @@
 | Ikona strony i obrazek linku (`public/og.jpg`) | własne, z tych samych rysunków |
 | Ikony przycisków i zakładek | [Phosphor Icons](https://phosphoricons.com), licencja MIT |
 
-Strona nie zawiera żadnego zdjęcia ani logo Południa. Para w tangu nie przedstawia prawdziwych osób. Znak słońca jest tymczasowy.
+Zdjęcia dań pochodzą od Południa i są tu za zgodą lokalu. Wyjątkiem są zupy tom-ka i harira: ich zdjęcia wygenerował komputer i na stronie mają podpis „Zdjęcie poglądowe”. Logo Południa na stronie nie ma. Para w tangu nie przedstawia prawdziwych osób. Znak słońca jest tymczasowy.
 
 Pismo jest systemowe, więc strona nie dołącza plików kroju.
 
 ## Treści
 
-Nazwy, składniki i ceny dań pochodzą z publicznych wpisów Południa z różnych dni. Massaman curry, rendang i sernik mango nie mają składników, bo nie było ich we wpisach.
+Nazwy i składniki dań podało Południe, a ceny pochodzą z jego publicznych wpisów z różnych dni. Ceny dorsza, ryby w bulionie tom-yum, szparagów, placków z cukinii, leniwych i knedli są przykładowe, wzięte z podobnych dań. Większość składów jest niepełna i strona danie po daniu pisze, czego brakuje. Alergeny są wstępne: wynikają tylko z podanych składników i kuchnia ich jeszcze nie potwierdziła.
