@@ -75,7 +75,7 @@ export function Ulubione() {
                 <li key={u.id}>
                   <div className={p.wiersz}>
                     {danie && <ZdjecieDania danie={danie.danie} />}
-                    <div className={p.srodek}>
+                    <div className={danie ? `${p.srodek} ${s.przyZdjeciu}` : p.srodek}>
                       <p className={p.nazwa}>
                         {u.href ? <Odnosnik href={u.href} className={p.odnosnik}>{t(u.nazwa)}</Odnosnik> : t(u.nazwa)}
                       </p>
