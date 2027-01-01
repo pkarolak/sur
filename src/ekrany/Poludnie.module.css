@@ -1,3 +1,10 @@
+/* Na wąskim telefonie oba przedziały godzin zostają w jednej linii. */
+@media (max-width: 375px) {
+  .dzis > span {
+    font-size: 0.8125rem;
+  }
+}
+
 /* Główny kafel: jedno duże zdjęcie i dwa mniejsze. */
 .kolaz {
   display: grid;

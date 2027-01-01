@@ -113,7 +113,7 @@ function Widok({ pora }: { pora: Pora }) {
     <EkranZakladki
       tytul="Południe"
       logo
-      podTytulem={<Dzis pora={pora} />}
+      podTytulem={<div className={s.dzis}><Dzis pora={pora} /></div>}
       stany={{ aktualny: pora, sciezka: "/", lista: LISTA_POR }}
       kuchniaZamknieta={pora === "zamkniete"}
     >
