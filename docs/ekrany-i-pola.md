@@ -32,7 +32,7 @@ Pole `forma` (rodzaj gramatyczny) nie jest treścią. Służy do odmiany: „dos
 ## Teksty
 
 - Powitanie pisze konkretna osoba o swoim dniu. Nie wylicza dań, od tego jest karta. Pole `autor` wskazuje osobę z zespołu, a imię i awatar strona bierze od niej.
-- Awatar to `osoba.zdjecie`: kwadrat 120 × 120 px w WebP, bez metadanych, w `public/zdjecia/osoby`. Większy oryginał zostaje poza repozytorium. Bez zdjęcia awatar pokazuje inicjał.
+- Awatar to `osoba.zdjecie`: kwadrat 192 × 192 px w WebP, bez metadanych, w `public/zdjecia/osoby`. Większy oryginał zostaje poza repozytorium. Bez zdjęcia awatar pokazuje inicjał.
 - Danie nie ma opisu. Na jego stronie stoją same `skladniki`, małą literą, po przecinku. W menu ich nie ma.
 - `nazwaNaLiscie` skraca nazwę, która nie mieści się w dwóch liniach na telefonie o szerokości 360. Ma tylko słowa z pełnej nazwy, a pełna zostaje na stronie dania.
 - Przy dwóch porcjach `wielkosc` i `druga.wielkosc` są w mililitrach, np. `350 ml`. Lista sama wybiera cenę największej porcji, a strona dania pokazuje obie.

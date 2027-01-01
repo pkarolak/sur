@@ -185,12 +185,12 @@ Ten opis ma wystarczyć do zbudowania tych samych części w React Native albo F
 
 ## Wiadomość dnia
 
-- **Przeznaczenie:** kilka zdań od osoby z zespołu na stronie Południe, w układzie przychodzącej wiadomości.
-- **Tokeny:** `tlo.zaglebienie` (dymek), `zaokraglenie.karta`, `typografia.tekst`; imię `typografia.drobny` i `tekst.drugi`; inicjał `akcent.tlo` i `akcent.podstawowy`.
-- **Wymiary:** awatar 40, odstęp 12, wnętrze dymka 10 × 16. Ogonek jest przy lewym dolnym rogu, obok awatara.
-- **Stany:** ze zdjęciem, z inicjałem. Dymek rośnie z tekstem, a awatar trzyma się dołu.
+- **Przeznaczenie:** kilka zdań od osoby z zespołu na stronie Południe. To najmocniejszy tekst na tym ekranie.
+- **Tokeny:** `nocna.*` (dymek), `zaokraglenie.arkusz`; imię `typografia.naglowek`; inicjał `akcent.tlo` i `akcent.podstawowy`.
+- **Wymiary:** dymek na całą szerokość treści, wnętrze 24, tekst 1,25rem średniej grubości. Zdjęcie 56 i imię stoją w dymku pod tekstem, jak podpis.
+- **Stany:** ze zdjęciem, z inicjałem. Dymek rośnie z tekstem.
 - **Zachowanie:** nie jest przyciskiem i nie ma animacji.
-- **Czytnik ekranu:** najpierw imię, potem treść. Awatar jest pomijany.
+- **Czytnik ekranu:** najpierw treść, potem imię. Awatar jest pomijany.
 
 ## Adres i godziny
 

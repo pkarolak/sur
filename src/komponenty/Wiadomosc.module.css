@@ -1,49 +1,40 @@
-.wiadomosc {
-  display: grid;
-  grid-template-columns: 40px minmax(0, max-content);
-  gap: var(--odstep-xs) var(--odstep-m);
-  align-items: end;
-  margin-top: var(--odstep-l);
-}
-
-.imie {
-  grid-column: 2;
-  padding-left: var(--odstep-l);
-  color: var(--kolor-tekst-drugi);
-  font: var(--typografia-drobny);
-}
-
-.awatar {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--zaokraglenie-pelne);
-  background: var(--kolor-akcent-tlo);
-  color: var(--kolor-akcent-podstawowy);
-  /* Koło ma stały rozmiar, więc litera też. */
-  font: 600 17px/1 var(--kroj-systemowy);
-  object-fit: cover;
-}
-
+/* Najmocniejszy tekst na stronie startowej. Ciaśniejszy lewy dolny róg, przy autorze, zastępuje ogonek. */
 .dymek {
-  position: relative;
-  padding: 10px var(--odstep-l);
-  border-radius: var(--zaokraglenie-karta);
-  background: var(--kolor-tlo-zaglebienie);
+  margin-top: var(--odstep-l);
+  padding: var(--odstep-xl) var(--odstep-xl) 20px;
+  border-radius: var(--zaokraglenie-arkusz) var(--zaokraglenie-arkusz) var(--zaokraglenie-arkusz) var(--odstep-s);
+  background: var(--kolor-nocna-tlo);
+  color: var(--kolor-nocna-tekst);
+}
+
+.tresc {
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: var(--typografia-tytul-swiatlo);
   white-space: pre-line;
   overflow-wrap: anywhere;
   text-wrap: pretty;
 }
 
-/* Ogonek po stronie awatara. */
-.dymek::before {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: -6px;
-  width: 22px;
-  height: 18px;
-  background: inherit;
-  clip-path: path("M6 0C6 9 5 15 0 18C6 18.500 12 17 16 13L22 0Z");
+.podpis {
+  display: flex;
+  align-items: center;
+  gap: var(--odstep-m);
+  margin-top: var(--odstep-l);
+  font: var(--typografia-naglowek);
+}
+
+.awatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--zaokraglenie-pelne);
+  background: var(--kolor-akcent-tlo);
+  color: var(--kolor-akcent-podstawowy);
+  /* Koło ma stały rozmiar, więc litera też. */
+  font: 600 23px/1 var(--kroj-systemowy);
+  object-fit: cover;
 }
