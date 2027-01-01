@@ -43,6 +43,8 @@ const ruchEkranu = (): Ruch => {
 export function Ekran({ tytul, logo, nadtytul, karta, wstecz, podTytulem, serce, obraz, stany, przypis, children }: Wlasciwosci) {
   const router = useRouter();
   const naglowek = useRef<HTMLHeadingElement>(null);
+  const gora = useRef<HTMLElement>(null);
+  const pasek = useRef<HTMLSpanElement>(null);
   const blok = useRef<HTMLDivElement>(null);
   const [zwiniety, setZwiniety] = useState(false);
   const [podTrescia, setPodTrescia] = useState(false);
@@ -54,7 +56,8 @@ export function Ekran({ tytul, logo, nadtytul, karta, wstecz, podTytulem, serce,
     const cel = naglowek.current;
     if (!cel) return;
     const obserwator = new IntersectionObserver(([w]) => setZwiniety(!w.isIntersecting && w.boundingClientRect.top < 200), {
-      rootMargin: "-60px 0px 0px 0px",
+      // Dolny brzeg nagłówka, razem z bezpiecznym obszarem nad nim.
+      rootMargin: `-${Math.max(gora.current!.offsetHeight, pasek.current!.offsetHeight)}px 0px 0px 0px`,
     });
     obserwator.observe(cel);
     return () => obserwator.disconnect();
@@ -85,7 +88,7 @@ export function Ekran({ tytul, logo, nadtytul, karta, wstecz, podTytulem, serce,
 
   return (
     <>
-      <header className={s.gora} data-naglowek="" data-brzeg={(wyzej ? podTrescia || zwiniety : zwiniety) || undefined} data-zwiniety={zwiniety || undefined}>
+      <header ref={gora} className={s.gora} data-naglowek="" data-logo={logo || undefined} data-brzeg={(wyzej ? podTrescia || zwiniety : zwiniety) || undefined} data-zwiniety={zwiniety || undefined}>
         {wyzej ? (
           <button
             type="button"
@@ -99,7 +102,7 @@ export function Ekran({ tytul, logo, nadtytul, karta, wstecz, podTytulem, serce,
         ) : (
           <span />
         )}
-        <span className={`szklo ${s.malyTytul}`} aria-hidden="true">{logo ? <Logo /> : <span>{tytul}</span>}</span>
+        <span ref={pasek} className={`szklo ${logo ? `szklo-geste ${s.pasekLogo}` : s.malyTytul}`} aria-hidden="true">{logo ? <Logo /> : <span>{tytul}</span>}</span>
         {wyzej || logo ? (
           serce ?? <span />
         ) : (
