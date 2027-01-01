@@ -29,7 +29,7 @@ export interface DanieWidok {
   dzis?: PozycjaWidok;
   jutro?: PozycjaWidok;
   zUpraw: Roslina[];
-  alergeny: { nazwa: string; skladniki: string[] }[];
+  alergeny: { nazwa: string; skladniki: string[]; uwaga?: string }[];
 }
 
 export interface WypiekWidok {
@@ -187,10 +187,11 @@ export function utworzWarstwe(zbior: Zbior, dzis: DataIso) {
     if (!danie) return null;
     const dzisiaj = pozycjaDania("dzis", id);
     const jutrzejsza = pozycjaDania("jutro", id);
-    const wgNazwy = new Map<string, string[]>();
-    for (const { alergen, skladnik } of danie.alergeny?.lista ?? []) {
+    const wgNazwy = new Map<string, { skladniki: string[]; uwaga?: string }>();
+    for (const { alergen, skladnik, uwaga } of danie.alergeny?.lista ?? []) {
       const nazwa = NAZWY_ALERGENOW[alergen];
-      wgNazwy.set(nazwa, [...(wgNazwy.get(nazwa) ?? []), ...(skladnik ? [skladnik] : [])]);
+      const dotad = wgNazwy.get(nazwa);
+      wgNazwy.set(nazwa, { skladniki: [...(dotad?.skladniki ?? []), ...(skladnik ? [skladnik] : [])], uwaga: uwaga ?? dotad?.uwaga });
     }
     return {
       danie,
@@ -198,7 +199,7 @@ export function utworzWarstwe(zbior: Zbior, dzis: DataIso) {
       dzis: dzisiaj,
       jutro: jutrzejsza,
       zUpraw: [...new Set([...(dzisiaj?.zUpraw ?? []), ...(jutrzejsza?.zUpraw ?? [])])],
-      alergeny: [...wgNazwy].map(([nazwa, skladniki]) => ({ nazwa, skladniki })),
+      alergeny: [...wgNazwy].map(([nazwa, reszta]) => ({ nazwa, ...reszta })),
     };
   }
 

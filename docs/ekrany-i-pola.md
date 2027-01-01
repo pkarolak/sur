@@ -52,4 +52,4 @@ npm run zdjecia -- ~/Zdjecia/ryz.jpg kao-pad --srodek 0.5,0.6 --zblizenie 1.2
 
 `brakuje` mówi, czego w składzie nie ma, choć musi być w daniu, np. `ciasta`. Strona pisze wtedy „Skład niepełny, brakuje w nim ciasta. Zapytaj w kuchni.” i nie pokazuje alergenów jako pełnej listy. Pole znika, gdy kuchnia poda cały skład. Wcześniej alergenów nie da się oznaczyć jako potwierdzone.
 
-`alergeny.stan` ma dwie wartości. `wstepne` wynikają wprost z podanych składników i każdy wpis wskazuje swój składnik. `potwierdzone` podaje kuchnia. Gdy z niczego nie wynikają, pole zostaje puste, a strona odsyła do kuchni. Strona nigdy nie pisze, że danie czegoś nie zawiera.
+`alergeny.stan` ma dwie wartości. `wstepne` wynikają wprost z podanych składników i każdy wpis wskazuje swój składnik. `potwierdzone` podaje kuchnia. `uwaga` dopowiada to, czego nie wiadomo o składniku, np. rodzaj orzechów. Gdy z niczego nie wynikają, pole zostaje puste, a strona odsyła do kuchni. Strona nigdy nie pisze, że danie czegoś nie zawiera.

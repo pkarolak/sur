@@ -78,8 +78,8 @@ export type Alergen =
  * Brak grupy na liście nie znaczy, że danie jej nie zawiera.
  */
 export type AlergenyDania =
-  | { stan: "wstepne"; lista: { alergen: Alergen; skladnik: string }[] }
-  | { stan: "potwierdzone"; lista: { alergen: Alergen; skladnik?: string }[] };
+  | { stan: "wstepne"; lista: { alergen: Alergen; skladnik: string; uwaga?: string }[] }
+  | { stan: "potwierdzone"; lista: { alergen: Alergen; skladnik?: string; uwaga?: string }[] };
 
 export interface ZdjecieDania {
   /** Nazwa bez rozmiaru i rozszerzenia, np. „makaron-carbonara”. Pliki leżą w `public/zdjecia/dania`. */

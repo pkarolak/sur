@@ -88,6 +88,12 @@
   text-align: right;
 }
 
+.alergeny p {
+  flex-basis: 100%;
+  font: var(--typografia-pomocniczy);
+  text-wrap: pretty;
+}
+
 .wKarcie > dl {
   margin-top: 0;
 }

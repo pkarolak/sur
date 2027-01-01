@@ -25,7 +25,7 @@ describe("sprawdzian danych", () => {
 describe("karta dnia", () => {
   it("ma 8 pozycji dziś i 7 jutro", () => {
     expect(pozycje(warstwa().pobierzKarte("dzis"))).toHaveLength(8);
-    expect(pozycje(warstwa().pobierzKarte("jutro"))).toHaveLength(7);
+    expect(pozycje(warstwa().pobierzKarte("jutro"))).toHaveLength(8);
   });
 
   it("godzina we wstępie zgadza się z godzinami kuchni w każdy dzień tygodnia", () => {
@@ -98,6 +98,11 @@ describe("dania", () => {
       { nazwa: "jaja", skladniki: ["jajko"] },
       { nazwa: "mleko", skladniki: ["śmietana", "grana padano"] },
     ]);
+  });
+
+  it("nieznany rodzaj orzechów ma uwagę o orzeszkach ziemnych", () => {
+    const orzechy = warstwa().pobierzDanie("kao-pad")?.alergeny.find((a) => a.nazwa === "orzechy");
+    expect(orzechy?.uwaga).toMatch(/orzeszki ziemne/);
   });
 
   it("niepełny skład nie może mieć potwierdzonych alergenów", () => {

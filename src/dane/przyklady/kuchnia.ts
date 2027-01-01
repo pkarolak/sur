@@ -1,8 +1,8 @@
 import type { Alergen, AlergenyDania, Danie, KartaDnia, Przepis } from "../typy";
 
-const wstepne = (...pary: [Alergen, string][]): AlergenyDania => ({
+const wstepne = (...wpisy: [Alergen, string, string?][]): AlergenyDania => ({
   stan: "wstepne",
-  lista: pary.map(([alergen, skladnik]) => ({ alergen, skladnik })),
+  lista: wpisy.map(([alergen, skladnik, uwaga]) => ({ alergen, skladnik, ...(uwaga && { uwaga }) })),
 });
 
 /**
@@ -40,9 +40,14 @@ export const dania: Danie[] = [
     id: "kao-pad", autor: "fabri", grupa: "dania", cechy: [], cena: 40,
     nazwa: "Kao Pad, smażony ryż po tajsku",
     zdjecie: { plik: "kao-pad", alt: "Smażony ryż z brokułem, papryką i jajkiem, posypany kolendrą, z ćwiartką cytryny", zrodlo: "poludnie", kadr: 35 },
-    skladniki: ["smażony ryż", "sos ostrygowy", "sos sojowy", "jajko", "warzywa", "dymka", "kolendra", "prażony czosnek", "cytryna"],
+    skladniki: ["smażony ryż", "sos ostrygowy", "sos sojowy", "jajko", "warzywa", "dymka", "kolendra", "prażony czosnek", "orzechy", "cytryna"],
     brakuje: "składu obu sosów",
-    alergeny: wstepne(["jaja", "jajko"], ["soja", "sos sojowy"], ["mieczaki", "sos ostrygowy"]),
+    alergeny: wstepne(
+      ["jaja", "jajko"],
+      ["soja", "sos sojowy"],
+      ["mieczaki", "sos ostrygowy"],
+      ["orzechy", "orzechy", "Nie wiadomo jeszcze, jakie to orzechy. Mogą to być orzeszki ziemne."],
+    ),
     rosliny: ["dymka", "kolendra"],
   },
   {
@@ -58,8 +63,9 @@ export const dania: Danie[] = [
     id: "empanady-z-wolowina", autor: "fabri", grupa: "dania", cechy: [], cena: 40,
     nazwa: "Argentyńskie empanady z wołowiną",
     zdjecie: { plik: "empanady-z-wolowina", alt: "Upieczone na złoto empanady z zaplecionym brzegiem na blasze", zrodlo: "poludnie" },
-    skladniki: ["wołowina", "oliwki", "papryka", "oregano", "salsa pomidorowa"],
+    skladniki: ["wołowina", "oliwki", "papryka", "mozzarella", "oregano", "salsa pomidorowa"],
     brakuje: "ciasta",
+    alergeny: wstepne(["mleko", "mozzarella"]),
   },
   {
     id: "placki-ziemniaczane", autor: "fabri", grupa: "dania", cechy: ["jarskie"], cena: 38,
@@ -75,6 +81,14 @@ export const dania: Danie[] = [
     zdjecie: { plik: "szparagi", alt: "Zielone szparagi, chutney z rabarbaru, kawałek zapiekanych ziemniaków i miseczka mizerii", zrodlo: "poludnie" },
     skladniki: ["szparagi", "chutney z rabarbaru", "ziemniaki dauphinoise", "mizeria z ogórków i rzodkiewek"],
     brakuje: "składu ziemniaków dauphinoise i mizerii",
+  },
+  {
+    id: "makaron-kastylijski", autor: "fabri", grupa: "dania", cechy: [], cena: 46,
+    nazwa: "Nasz makaron kastylijski z polędwiczką wieprzową",
+    zdjecie: { plik: "makaron-kastylijski", alt: "Makaron w pomarańczowym sosie z plastrami mięsa, oliwkami, serem w słupkach i natką", zrodlo: "poludnie" },
+    skladniki: ["nasz makaron", "polędwiczka wieprzowa", "sos śmietanowo-pomidorowy", "pieczarki", "borowik", "tymianek", "owczy ser Manchego", "oliwki hiszpańskie", "natka"],
+    brakuje: "pełnego składu sosu",
+    alergeny: wstepne(["gluten", "nasz makaron"], ["mleko", "sos śmietanowo-pomidorowy"], ["mleko", "owczy ser Manchego"]),
   },
   {
     id: "placki-z-cukinii", autor: "fabri", grupa: "dania", cechy: [], cena: 38,
@@ -151,6 +165,7 @@ export const karty: KartaDnia[] = [
     pozycje: [
       { danie: "harira", cena: 22, stan: "jest" },
       { danie: "szparagi", cena: 40, stan: "jest" },
+      { danie: "makaron-kastylijski", cena: 46, stan: "jest" },
       { danie: "placki-z-cukinii", cena: 38, stan: "jest" },
       { danie: "ryba-tom-yum", cena: 58, stan: "jest" },
       { danie: "kao-pad", cena: 40, stan: "jest" },

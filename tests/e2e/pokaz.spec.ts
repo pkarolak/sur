@@ -53,7 +53,7 @@ test("karta dnia: 8 pozycji dziś, 7 na jutro i trzy stany z adresu", async ({ p
   await expect(page.locator('[id^="jutro-"]')).toHaveCount(0);
   await expect(page.locator("#dzis-zupa-tom-ka")).toContainText(/22\s*zł/);
   await page.goto("/restauracja?stan=wieczor");
-  await expect(page.locator('[id^="jutro-"]')).toHaveCount(7);
+  await expect(page.locator('[id^="jutro-"]')).toHaveCount(8);
   await expect(page.locator("#jutro")).toContainText("może się zmienić");
   await page.goto("/restauracja?stan=rano");
   await expect(page.getByText(/pojawi się około\s12:00/)).toBeVisible();
@@ -322,9 +322,13 @@ test("danie: wiersz otwiera stronę, zdjęcie rośnie, a wstecz oddaje miejsce",
 test("danie: dwie wielkości, uprawy i niepełny skład zawsze z odesłaniem do kuchni", async ({ page }) => {
   await page.goto("/restauracja/zupa-tom-ka");
   await expect(page.getByRole("main")).toContainText(/22\szł350\sml 36\szł550\sml/);
+  await expect(page.getByText(/^Nie podajemy ich, bo skład jest niepełny/)).toBeVisible();
   await page.goto("/restauracja/empanady-z-wolowina");
   await expect(page.getByText(/^Skład niepełny, brakuje w\snim ciasta/)).toBeVisible();
-  await expect(page.getByText(/^Nie podajemy ich, bo skład jest niepełny/)).toBeVisible();
+  await expect(page.getByRole("listitem").filter({ hasText: /^Mleko\s*mozzarella$/ })).toBeVisible();
+  await expect(page.getByText(/^Kuchnia jeszcze tego nie potwierdziła/)).toBeVisible();
+  await page.goto("/restauracja/kao-pad");
+  await expect(page.getByText(/Mogą to być orzeszki ziemne/)).toBeVisible();
   await page.goto("/restauracja/dorsz-w-pesto");
   await page.getByRole("main").getByRole("link", { name: /^Sałata/ }).click();
   await expect(page).toHaveURL(/\/gospodarstwo\/salata$/);

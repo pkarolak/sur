@@ -80,6 +80,7 @@ export function Danie({ id }: { id: Id }) {
               <li key={a.nazwa}>
                 <strong>{wielka(a.nazwa)}</strong>
                 {a.skladniki.length > 0 && <span>{t(a.skladniki.join(", "))}</span>}
+                {a.uwaga && <p>{t(a.uwaga)}</p>}
               </li>
             ))}
           </ul>
