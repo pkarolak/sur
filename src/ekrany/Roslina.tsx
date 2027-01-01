@@ -20,7 +20,7 @@ export function Roslina({ id }: { id: Id }) {
       nadtytul="Z naszych upraw"
       wyzej="/gospodarstwo"
       obraz={<Rysunek wpis={roslina.id} duzy />}
-      przyTytule={<Serduszko typ="roslina" id={roslina.id} nazwa={roslina.nazwa} />}
+      serce={<Serduszko naSzkle typ="roslina" id={roslina.id} nazwa={roslina.nazwa} />}
     >
       <p className={w.opis}>{t(roslina.opis)}</p>
       <Fakty

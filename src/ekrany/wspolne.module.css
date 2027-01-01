@@ -60,24 +60,26 @@
 .scena {
   display: grid;
   place-items: center;
-  height: clamp(220px, 38svh, 320px);
-  padding-top: var(--odstep-xl);
+  height: clamp(248px, 42svh, 348px);
+  padding: calc(env(safe-area-inset-top) + var(--odstep-xl)) 0 var(--wymiar-zakladka-tresci);
+  background-image: radial-gradient(circle at 50% 42%, var(--kolor-szklo-swiatlo-slabe), transparent 62%);
   overflow: hidden;
 }
 
 .ceglana {
-  background: var(--kolor-ceglana-tlo);
+  background-color: var(--kolor-ceglana-tlo);
 }
 
 .nocna {
-  background: var(--kolor-nocna-tlo);
+  background-color: var(--kolor-nocna-tlo);
 }
 
 .polna {
-  background: var(--kolor-ilustracja-tlo-pole);
+  background-color: var(--kolor-ilustracja-tlo-pole);
 }
 
 .rysunekSceny {
   width: 208px;
   height: 208px;
+  filter: drop-shadow(0 16px 14px var(--kolor-glebia-cien));
 }

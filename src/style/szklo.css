@@ -1,0 +1,79 @@
+/*
+ * Szkło: jeden materiał dla wszystkiego, co pływa nad treścią. Pasek zakładek, przyciski na zdjęciu,
+ * mały tytuł, arkusz i dymek. Wiersze i teksty stoją na pełnym tle.
+ * Rozmycie z nasyceniem dopisuje `tokeny.css`. Warstwy od dołu: rozmycie z nasyceniem, biała mgiełka, cień, krawędź łapiąca światło z góry.
+ */
+.szklo {
+  isolation: isolate;
+  --szklo-kolor: var(--kolor-szklo-tlo);
+  background: var(--szklo-kolor);
+  box-shadow:
+    0 0 0 0.5px var(--kolor-szklo-obrys),
+    0 1px 2px var(--kolor-szklo-obrys),
+    0 10px 28px -10px var(--kolor-szklo-cien),
+    inset 0 -6px 12px -8px var(--kolor-szklo-swiatlo);
+}
+
+/* Brzeg jest prawie przejrzysty, a pod tekstem i ikoną szyba jest gęstsza. */
+.szklo:not(.szklo-geste)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 5px;
+  border-radius: inherit;
+  background: var(--kolor-szklo-srodek);
+  box-shadow: 0 0 5px 3px var(--kolor-szklo-srodek);
+}
+
+/* Jasna nitka: mocna u góry i na dole po skosie, słaba po bokach, jak na brzegu grubej szyby. */
+.szklo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    160deg,
+    var(--kolor-szklo-swiatlo),
+    var(--kolor-szklo-swiatlo-slabe) 34%,
+    var(--kolor-szklo-swiatlo-slabe) 66%,
+    var(--kolor-szklo-swiatlo)
+  );
+  -webkit-mask: linear-gradient(currentColor 0 0) content-box exclude, linear-gradient(currentColor 0 0);
+  mask: linear-gradient(currentColor 0 0) content-box exclude, linear-gradient(currentColor 0 0);
+  pointer-events: none;
+}
+
+/* Więcej tekstu i kolor akcentu potrzebują gęstszej szyby. */
+.szklo-geste {
+  --szklo-kolor: var(--kolor-szklo-geste);
+}
+
+/* Załamanie światła na brzegu. Filtr SVG jako tło działa tylko w Chromium, więc włącza go `Soczewka`. */
+[data-soczewka] .szklo[data-ksztalt="kolo"] {
+  backdrop-filter: url("#soczewka-kolo") saturate(var(--szklo-nasycenie));
+}
+
+[data-soczewka] .szklo[data-ksztalt="pasek"] {
+  backdrop-filter: url("#soczewka-pasek") saturate(var(--szklo-nasycenie));
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .szklo {
+    --szklo-kolor: var(--kolor-szklo-pelne);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .szklo {
+    background: var(--kolor-szklo-pelne);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: 0 0 0 1px var(--kolor-tekst-drugi);
+  }
+
+  .szklo::before,
+  .szklo::after {
+    display: none;
+  }
+}

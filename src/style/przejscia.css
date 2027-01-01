@@ -1,5 +1,29 @@
 /* Przejścia między ekranami. Kierunek zapisuje `przejscia.ts` w atrybucie data-ruch. */
 
+/*
+ * Nazwy są tylko na czas przejścia, bo stałe odcinałyby rozmycie od treści pod spodem.
+ * Stoją tutaj, bo moduły CSS dopisują do nazw własny przedrostek.
+ */
+[data-ruch] [data-naglowek] > :first-child:is(button) {
+  view-transition-name: szklo-lewe;
+}
+
+[data-ruch] [data-naglowek] > :last-child:is(button, a) {
+  view-transition-name: szklo-prawe;
+}
+
+[data-ruch] [data-naglowek][data-zwiniety] > :nth-child(2) {
+  view-transition-name: szklo-tytul;
+}
+
+[data-ruch] [data-ksztalt="pasek"] {
+  view-transition-name: szklo-pasek;
+}
+
+[data-otwarcie] [data-tresc-wpisu] {
+  view-transition-name: tresc-wpisu;
+}
+
 ::view-transition {
   background: var(--kolor-tlo-ekran);
   pointer-events: none;
@@ -23,13 +47,6 @@
 
 ::view-transition-new(root) {
   animation-name: wchodzi;
-}
-
-/* Zmiana zakładki to samo przenikanie, więc trwa krócej. */
-[data-ruch="zakladka"]::view-transition-group(*),
-[data-ruch="zakladka"]::view-transition-old(*),
-[data-ruch="zakladka"]::view-transition-new(*) {
-  animation-duration: var(--ruch-szybki);
 }
 
 [data-ruch="wglab"] {
@@ -61,37 +78,76 @@
   }
 }
 
-/* Na szerokim ekranie przesuwałoby się też tło obok kolumny, więc zostaje samo przenikanie. */
-@media (min-width: 560px) {
-  ::view-transition {
-    background: var(--kolor-tlo-otoczenie);
-  }
-
-  [data-ruch] {
-    --skad: 0;
-    --dokad: 0;
-  }
+/*
+ * Otwarcie wpisu. Miniatura rośnie do dużego zdjęcia, treść wjeżdża od dołu i zachodzi na nie,
+ * a lista cofa się w głąb. Zdjęcie i treść mają tę samą krzywą, więc po drodze się nie mijają.
+ */
+[data-otwarcie]::view-transition-group(*) {
+  animation-duration: var(--ruch-otwarcie);
+  animation-timing-function: var(--krzywa-sprezyna-arkusz);
 }
 
-/* Nagłówek i zakładki stoją w miejscu, zmienia się tylko ich zawartość. */
-::view-transition-group(naglowek) {
-  z-index: 2;
+[data-otwarcie]::view-transition-old(root),
+[data-otwarcie]::view-transition-new(root) {
+  transform-origin: 50% 40vh;
+  animation-duration: var(--ruch-otwarcie);
+  animation-timing-function: var(--krzywa-sprezyna-arkusz);
 }
 
-::view-transition-group(zakladki) {
-  z-index: 3;
+[data-otwarcie][data-ruch="wglab"]::view-transition-old(root) {
+  animation-name: w-glab-sceny;
 }
 
-::view-transition-old(zakladki) {
+[data-otwarcie][data-ruch="wstecz"]::view-transition-new(root) {
+  animation-name: z-glebi-sceny;
+}
+
+[data-otwarcie][data-ruch="wglab"]::view-transition-new(root),
+[data-otwarcie][data-ruch="wstecz"]::view-transition-old(root) {
   display: none;
 }
 
-::view-transition-new(zakladki) {
-  animation: none;
+@keyframes w-glab-sceny {
+  to {
+    opacity: 0.2;
+    transform: scale(0.94);
+  }
+}
+
+@keyframes z-glebi-sceny {
+  from {
+    opacity: 0.2;
+    transform: scale(0.94);
+  }
 }
 
 ::view-transition-group(wspolny-rysunek) {
   z-index: 1;
+}
+
+::view-transition-group(tresc-wpisu) {
+  z-index: 2;
+}
+
+::view-transition-new(tresc-wpisu),
+::view-transition-old(tresc-wpisu) {
+  animation: tresc-wjezdza var(--ruch-otwarcie) var(--krzywa-sprezyna-arkusz) both;
+}
+
+::view-transition-old(tresc-wpisu) {
+  animation-name: tresc-zjezdza;
+}
+
+@keyframes tresc-wjezdza {
+  from {
+    transform: translateY(70vh);
+  }
+}
+
+@keyframes tresc-zjezdza {
+  to {
+    transform: translateY(100vh);
+  }
 }
 
 ::view-transition-old(wspolny-rysunek),
@@ -110,7 +166,7 @@
 [data-wspolne-zdjecie]::view-transition-new(wspolny-rysunek) {
   object-position: var(--kadr);
   mix-blend-mode: normal;
-  animation: zdjecie-rosnie var(--ruch-ekran) var(--krzywa-ekran) both;
+  animation: zdjecie-rosnie var(--ruch-otwarcie) var(--krzywa-sprezyna-arkusz) both;
 }
 
 [data-ruch="wstecz"][data-wspolne-zdjecie]::view-transition-old(wspolny-rysunek) {
@@ -131,5 +187,74 @@
 @keyframes zdjecie-maleje {
   to {
     border-radius: var(--zaokraglenie-etykieta);
+  }
+}
+
+/* Szkło stoi nad przejściem. Zdjęcie ekranu nie pamięta rozmycia, więc dokładamy je tu na żywo. */
+::view-transition-group(szklo-lewe),
+::view-transition-group(szklo-prawe),
+::view-transition-group(szklo-tytul),
+::view-transition-group(szklo-pasek) {
+  z-index: 3;
+}
+
+::view-transition-new(szklo-lewe),
+::view-transition-new(szklo-prawe),
+::view-transition-new(szklo-tytul),
+::view-transition-new(szklo-pasek) {
+  border-radius: var(--zaokraglenie-pelne);
+  -webkit-backdrop-filter: blur(var(--szklo-rozmycie)) saturate(var(--szklo-nasycenie));
+  backdrop-filter: blur(var(--szklo-rozmycie)) saturate(var(--szklo-nasycenie));
+  animation: none;
+}
+
+::view-transition-old(szklo-lewe),
+::view-transition-old(szklo-prawe),
+::view-transition-old(szklo-tytul),
+::view-transition-old(szklo-pasek) {
+  display: none;
+}
+
+::view-transition-old(szklo-lewe):only-child,
+::view-transition-old(szklo-prawe):only-child,
+::view-transition-old(szklo-tytul):only-child {
+  display: block;
+  animation: gasnie var(--ruch-szybki) both;
+}
+
+::view-transition-new(szklo-lewe):only-child,
+::view-transition-new(szklo-prawe):only-child,
+::view-transition-new(szklo-tytul):only-child {
+  animation: gasnie var(--ruch-ekran) reverse both;
+}
+
+@keyframes gasnie {
+  to {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+/* Na szerokim ekranie ruszałoby się też tło obok kolumny, więc zostaje samo przenikanie. */
+@media (min-width: 560px) {
+  ::view-transition {
+    background: var(--kolor-tlo-otoczenie);
+  }
+
+  [data-ruch] {
+    --skad: 0;
+    --dokad: 0;
+  }
+
+  @keyframes w-glab-sceny {
+    to {
+      opacity: 0.4;
+    }
+  }
+
+  @keyframes z-glebi-sceny {
+    from {
+      opacity: 0.4;
+    }
   }
 }

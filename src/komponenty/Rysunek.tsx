@@ -1,3 +1,4 @@
+import { naPlanie } from "./plan";
 import { KSZTALTY, type NazwaRysunku } from "./ilustracje/ksztalty";
 import s from "./Rysunek.module.css";
 
@@ -23,8 +24,8 @@ const RYSUNEK_WPISU: Record<string, [NazwaRysunku, TloRysunku]> = {
   cukinia: ["cukinia", "pole"],
 };
 
-export const Ksztalt = ({ nazwa, className }: { nazwa: NazwaRysunku; className?: string }) => (
-  <svg viewBox="0 0 96 96" className={className} aria-hidden="true">
+export const Ksztalt = ({ nazwa, className, plan }: { nazwa: NazwaRysunku; className?: string; plan?: string }) => (
+  <svg viewBox="0 0 96 96" className={className} {...naPlanie(plan)} aria-hidden="true">
     {KSZTALTY[nazwa]}
   </svg>
 );
@@ -40,7 +41,7 @@ export function Rysunek({ wpis, duzy = false, przygaszony = false }: { wpis: str
       data-wspolny={wpis}
       data-duzy={duzy || undefined}
     >
-      <Ksztalt nazwa={nazwa} className={s.ksztalt} />
+      <Ksztalt nazwa={nazwa} className={s.ksztalt} plan={duzy ? "10%" : undefined} />
     </span>
   );
 }

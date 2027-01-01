@@ -9,8 +9,8 @@ export default function manifest(): MetadataRoute.Manifest {
     lang: "pl",
     start_url: "/restauracja",
     display: "standalone",
-    background_color: "#faf6f0",
-    theme_color: "#faf6f0",
+    background_color: "#f5f6f4",
+    theme_color: "#f5f6f4",
     icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml" }],
   };
 }

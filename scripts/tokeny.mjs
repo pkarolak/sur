@@ -1,4 +1,5 @@
 import StyleDictionary from "style-dictionary";
+import { przebiegSprezyny } from "../src/ruch/przebieg-sprezyny.mjs";
 
 // Rozmiary pisma wychodzą w rem, a 1 rem to tekst podstawowy (17 pt).
 // Dzięki temu cały układ rośnie razem z tekstem powiększonym w systemie lub przeglądarce.
@@ -33,6 +34,8 @@ function cssZTokena(token) {
       return [`${n}: ${w.value}${w.unit};`];
     case "cubicBezier":
       return [`${n}: cubic-bezier(${w.join(", ")});`];
+    case "number":
+      return [`${n}: ${w};`];
     case "fontFamily":
       return [`${n}: ${kroj(w)};`];
     case "typography": {
@@ -70,13 +73,32 @@ function reactNativeZTokena(token) {
 
 const naglowek = "Plik wygenerowany z tokens/*.json poleceniem `npm run tokeny`. Nie edytuj ręcznie.";
 
+/** Sprężyny mają w CSS własną krzywą i czas, policzone z tych samych liczb, z których korzysta ruch pod palcem. */
+function sprezynyCss(tokeny) {
+  const liczby = {};
+  for (const t of tokeny.filter((t) => t.path[0] === "sprezyna")) (liczby[t.path[1]] ??= {})[t.path[2]] = wartosc(t);
+  const zwykle = [], sprezyste = [];
+  for (const [n, { sztywnosc, tlumienie }] of Object.entries(liczby)) {
+    const { wartosci, czas } = przebiegSprezyny({ od: 1, cel: 0, sztywnosc, tlumienie, dokladnosc: 0.002 });
+    const punkty = wartosci.map((w) => 1 - w);
+    zwykle.push(`--krzywa-sprezyna-${n}: cubic-bezier(0.22, 1, 0.36, 1);`, `--czas-sprezyna-${n}: ${Math.round(czas)}ms;`);
+    sprezyste.push(`--krzywa-sprezyna-${n}: linear(${punkty.map((p) => +p.toFixed(3)).join(", ")});`);
+  }
+  return { zwykle, sprezyste };
+}
+
 StyleDictionary.registerFormat({
   name: "poludnie/css",
-  format: ({ dictionary }) =>
-    `/* ${naglowek} */\n:root {\n${dictionary.allTokens
-      .flatMap(cssZTokena)
-      .map((l) => `  ${l}`)
-      .join("\n")}\n}\n`,
+  format: ({ dictionary }) => {
+    const { zwykle, sprezyste } = sprezynyCss(dictionary.allTokens);
+    const liczba = (sciezka) => wartosc(dictionary.allTokens.find((t) => t.path.join("-") === sciezka));
+    // Starsze Safari nie czyta zmiennych w -webkit-backdrop-filter, więc szkło dostaje gotowe liczby.
+    const filtr = (rozmycie) => `blur(${liczba(rozmycie).value ?? liczba(rozmycie)}px) saturate(${liczba("szklo-nasycenie")})`.replace("pxpx", "px");
+    const szklo = [[".szklo", "szklo-rozmycie"], [".szklo-geste", "szklo-rozmycie-geste"]]
+      .map(([k, r]) => `${k} {\n  -webkit-backdrop-filter: ${filtr(r)};\n  backdrop-filter: ${filtr(r)};\n}\n`).join("\n");
+    const linie = [...dictionary.allTokens.flatMap(cssZTokena), ...zwykle].map((l) => `  ${l}`).join("\n");
+    return `/* ${naglowek} */\n:root {\n${linie}\n}\n\n@supports (transition-timing-function: linear(0, 1)) {\n  :root {\n${sprezyste.map((l) => `    ${l}`).join("\n")}\n  }\n}\n\n${szklo}`;
+  },
 });
 
 StyleDictionary.registerFormat({
@@ -99,6 +121,7 @@ StyleDictionary.registerFormat({
         return [`  static const ${n} = Color(0x${(alfa + w.hex.slice(1)).toUpperCase()});`];
       }
       if (token.$type === "dimension") return [`  static const double ${n} = ${px(w).toFixed(1)};`];
+      if (token.$type === "number") return [`  static const double ${n} = ${Number(w).toFixed(1)};`];
       if (token.$type === "duration") return [`  static const ${n} = Duration(milliseconds: ${w.value});`];
       if (token.$type === "cubicBezier") return [`  static const ${n} = Cubic(${w.join(", ")});`];
       if (token.$type === "typography")

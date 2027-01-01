@@ -44,13 +44,24 @@ for (const [tekst, tlo] of PARY) {
   else if (kontrast(tekst, tlo) < 4.5) bledy.push(`${tekst} na ${tlo}: ${kontrast(tekst, tlo).toFixed(2)}:1, potrzeba 4,5:1`);
 }
 
-// Tekst i ikony na szkle muszą być czytelne także nad najciemniejszą kartą, która pod nim przejedzie.
-const CIEMNE = ["nocna-tlo", "zielona-tlo", "ceglana-tlo"];
-for (const pasek of ["tlo-pasek", "tlo-naglowek"])
-  for (const pod of CIEMNE) {
-    kolory["szklo"] = przez(pasek, pod);
-    if (kontrast("tekst-glowny", "szklo") < 4.5) bledy.push(`tekst-glowny na ${pasek} nad ${pod}: ${kontrast("tekst-glowny", "szklo").toFixed(2)}:1`);
-    if (kontrast("akcent-podstawowy", "szklo") < 3) bledy.push(`ikona akcentu na ${pasek} nad ${pod}: ${kontrast("akcent-podstawowy", "szklo").toFixed(2)}:1`);
+// Pod szkłem może przejechać każde zdjęcie, więc liczą się skrajności: czysta biel i czysta czerń.
+kolory["zdjecie-jasne"] = "#" + "f".repeat(6);
+kolory["zdjecie-ciemne"] = "#" + "0".repeat(6);
+const NA_SZKLE = [
+  ["szklo-tlo", "tekst-glowny", 4.5],
+  ["szklo-tlo", "akcent-wcisniety", 3], // tylko wybrane serce
+  ["szklo-geste", "tekst-glowny", 4.5],
+  ["szklo-geste", "tekst-drugi", 4.5],
+  ["szklo-geste", "akcent-podstawowy", 4.5],
+  ["szklo-kropla", "akcent-podstawowy", 4.5],
+];
+for (const [szklo, tekst, ile] of NA_SZKLE)
+  for (const pod of ["zdjecie-jasne", "zdjecie-ciemne"]) {
+    kolory["szklo"] = przez(szklo, pod);
+    // Tekst na cienkim szkle stoi zawsze na gęstszym środku.
+    if (szklo !== "szklo-geste") kolory["szklo"] = przez("szklo-srodek", "szklo");
+    const k = kontrast(tekst, "szklo");
+    if (k < ile) bledy.push(`${tekst} na ${szklo} nad ${pod}: ${k.toFixed(2)}:1, potrzeba ${ile}:1`);
   }
 
 const uzyte = new Set();
@@ -63,7 +74,7 @@ for (const plik of globSync("src/**/*.{css,tsx,ts}")) {
   for (const m of tresc.matchAll(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/g)) bledy.push(`${plik}: kolor poza tokenami „${m[0]}”`);
 }
 const zdefiniowane = new Set([...css.matchAll(/--([\w-]+):/g)].map((m) => m[1]));
-const lokalne = new Set(["ton-tlo", "ton-tekst", "ton-drugi", "skad", "dokad", "kadr"]);
+const lokalne = new Set(["ton-tlo", "ton-tekst", "ton-drugi", "skad", "dokad", "kadr", "ktora", "plan", "szklo-kolor", "szklo-filtr"]);
 for (const u of uzyte) if (!zdefiniowane.has(u) && !lokalne.has(u)) bledy.push(`użyty, a niezdefiniowany token --${u}`);
 
 if (bledy.length) {

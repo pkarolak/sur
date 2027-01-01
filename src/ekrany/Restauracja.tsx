@@ -9,6 +9,7 @@ import { Lista, Sekcja } from "@/komponenty/Karta";
 import { StanPusty } from "@/komponenty/StanPusty";
 import { Wiadomosc } from "@/komponenty/Wiadomosc";
 import { WierszDania } from "@/komponenty/WierszDania";
+import { ZdjecieDania } from "@/komponenty/ZdjecieDania";
 import { spokojnyRuch } from "@/nawigacja/przejscia";
 import { t } from "@/typografia";
 import { useStanEkranu } from "./useStanEkranu";
@@ -47,12 +48,15 @@ function Widok({ stan }: { stan: Stan }) {
   const godziny = dane.godzinyDnia("kuchnia", dane.dzis);
   const zamkniete = stan === "zamkniete" || Boolean(godziny?.zamkniete);
   const otwarcie = dane.najblizszeOtwarcie("kuchnia");
+  // Pierwsze danie główne dnia. Bez menu nie ma czego pokazać, więc ekran zaczyna się od tytułu.
+  const naGorze = zamkniete || stan === "rano" ? undefined : dzis?.grupy.flatMap((g) => g.pozycje).find((p) => p.danie.grupa === "dania" && p.danie.zdjecie)?.danie;
   // Wieczorem przerwa już minęła.
   const komunikat = stan === "wieczor" ? undefined : dane.pobierzKomunikat()?.tresc;
 
   return (
     <EkranZakladki
       tytul="Restauracja"
+      obraz={naGorze && <ZdjecieDania danie={naGorze} ozdoba />}
       stany={{ aktualny: stan, sciezka: "/restauracja", lista: LISTA_STANOW }}
       kuchniaZamknieta={zamkniete}
     >

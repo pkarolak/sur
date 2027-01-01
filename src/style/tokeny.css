@@ -1,15 +1,14 @@
 /* Plik wygenerowany z tokens/*.json poleceniem `npm run tokeny`. Nie edytuj ręcznie. */
 :root {
-  --kolor-tlo-ekran: #faf6f0;
+  --kolor-tlo-ekran: #f5f6f4;
   --kolor-tlo-karta: #ffffff;
-  --kolor-tlo-otoczenie: #e9dfd1;
-  --kolor-tlo-zaglebienie: #f3ece2;
-  --kolor-tlo-pasek: #ffffffc2;
-  --kolor-tlo-naglowek: #faf6f0c7;
-  --kolor-tlo-zaslona: #2b211866;
-  --kolor-linia: #e9dfd1;
-  --kolor-tekst-glowny: #2b2118;
-  --kolor-tekst-drugi: #6b5d50;
+  --kolor-tlo-otoczenie: #dcdfd9;
+  --kolor-tlo-zaglebienie: #eaece8;
+  --kolor-tlo-zaslona: #1b1e1a6b;
+  --kolor-linia-mocna: #9ea39b;
+  --kolor-linia: #dcdfd9;
+  --kolor-tekst-glowny: #1b1e1a;
+  --kolor-tekst-drugi: #565c54;
   --kolor-tekst-na-akcencie: #ffffff;
   --kolor-akcent-podstawowy: #a63d1e;
   --kolor-akcent-wcisniety: #862f16;
@@ -17,24 +16,24 @@
   --kolor-akcent-na-ciemnym: #e8b19b;
   --kolor-stan-dostepny: #2e6b3e;
   --kolor-stan-dostepny-tlo: #edf4ea;
-  --kolor-stan-niedostepny: #6b5d50;
-  --kolor-stan-niedostepny-tlo: #f3ece2;
+  --kolor-stan-niedostepny: #565c54;
+  --kolor-stan-niedostepny-tlo: #eaece8;
   --kolor-etykieta-limit-tlo: #a63d1e;
   --kolor-etykieta-limit-tekst: #ffffff;
   --kolor-etykieta-jarskie-tlo: #dcead8;
   --kolor-etykieta-jarskie-tekst: #1f4b2b;
-  --kolor-etykieta-zwykla-tlo: #e9dfd1;
-  --kolor-etykieta-zwykla-tekst: #2b2118;
+  --kolor-etykieta-zwykla-tlo: #dcdfd9;
+  --kolor-etykieta-zwykla-tekst: #1b1e1a;
   --kolor-ceglana-tlo: #a63d1e;
   --kolor-ceglana-tekst: #ffffff;
   --kolor-ceglana-drugi: #f6ddd2;
   --kolor-zielona-tlo: #1f4b2b;
   --kolor-zielona-tekst: #ffffff;
   --kolor-zielona-drugi: #dcead8;
-  --kolor-nocna-tlo: #2b2118;
-  --kolor-nocna-tekst: #faf6f0;
-  --kolor-nocna-drugi: #d9cbb8;
-  --kolor-nocna-ozdoba: #4f4338;
+  --kolor-nocna-tlo: #1b1e1a;
+  --kolor-nocna-tekst: #f5f6f4;
+  --kolor-nocna-drugi: #c5c9c2;
+  --kolor-nocna-ozdoba: #3c423b;
   --kolor-ilustracja-tlo-piec: #f7e8cc;
   --kolor-ilustracja-tlo-pole: #dcead8;
   --kolor-ilustracja-tlo-dom: #f6ddd2;
@@ -51,6 +50,17 @@
   --kolor-ilustracja-czerwien: #c4562f;
   --kolor-ilustracja-czerwien-jasna: #e8b19b;
   --kolor-ilustracja-cegla: #a63d1e;
+  --kolor-szklo-tlo: #ffffff4d;
+  --kolor-szklo-srodek: #ffffff80;
+  --kolor-szklo-geste: #ffffffe0;
+  --kolor-szklo-pelne: #ffffff;
+  --kolor-szklo-swiatlo: #fffffff2;
+  --kolor-szklo-swiatlo-slabe: #ffffff2e;
+  --kolor-szklo-obrys: #1b1e1a1a;
+  --kolor-szklo-cien: #1b1e1a38;
+  --kolor-szklo-kropla: #ffffffeb;
+  --kolor-glebia-cien: #1b1e1a29;
+  --kolor-glebia-przyciemnienie: #1b1e1a57;
   --kroj-systemowy: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
   --typografia-duzy-tytul: 700 2.0000rem/1.2059 -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
   --typografia-duzy-tytul-swiatlo: -0.0088em;
@@ -83,9 +93,45 @@
   --wymiar-pasek-zakladek: 60px;
   --wymiar-miniatura: 56px;
   --wymiar-ikona: 24px;
+  --wymiar-zakladka-tresci: 28px;
+  --wymiar-naglowek: 60px;
   --ruch-szybki: 160ms;
   --ruch-ekran: 320ms;
   --ruch-odsloniecie: 420ms;
+  --ruch-otwarcie: 520ms;
   --krzywa-ekran: cubic-bezier(0.32, 0.72, 0, 1);
   --krzywa-odsloniecie: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --szklo-rozmycie: 16px;
+  --szklo-rozmycie-geste: 28px;
+  --szklo-nasycenie: 1.8;
+  --warstwa-scena: 0;
+  --warstwa-tresc: 1;
+  --warstwa-naglowek: 10;
+  --warstwa-pasek: 20;
+  --warstwa-dymek: 30;
+  --sprezyna-arkusz-sztywnosc: 340;
+  --sprezyna-arkusz-tlumienie: 34;
+  --sprezyna-zywa-sztywnosc: 420;
+  --sprezyna-zywa-tlumienie: 24;
+  --krzywa-sprezyna-arkusz: cubic-bezier(0.22, 1, 0.36, 1);
+  --czas-sprezyna-arkusz: 400ms;
+  --krzywa-sprezyna-zywa: cubic-bezier(0.22, 1, 0.36, 1);
+  --czas-sprezyna-zywa: 533ms;
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --krzywa-sprezyna-arkusz: linear(0, 0.039, 0.13, 0.244, 0.363, 0.476, 0.577, 0.665, 0.739, 0.799, 0.848, 0.887, 0.917, 0.94, 0.957, 0.97, 0.979, 0.986, 0.991, 0.994, 0.997, 0.998, 0.999, 1, 1);
+    --krzywa-sprezyna-zywa: linear(0, 0.051, 0.175, 0.337, 0.509, 0.671, 0.811, 0.922, 1.005, 1.059, 1.09, 1.103, 1.101, 1.09, 1.075, 1.057, 1.04, 1.024, 1.012, 1.002, 0.996, 0.992, 0.99, 0.989, 0.99, 0.992, 0.993, 0.995, 0.997, 0.998, 0.999, 1, 1);
+  }
+}
+
+.szklo {
+  -webkit-backdrop-filter: blur(16px) saturate(1.8);
+  backdrop-filter: blur(16px) saturate(1.8);
+}
+
+.szklo-geste {
+  -webkit-backdrop-filter: blur(28px) saturate(1.8);
+  backdrop-filter: blur(28px) saturate(1.8);
 }

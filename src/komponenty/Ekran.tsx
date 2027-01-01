@@ -4,7 +4,7 @@ import { CaretLeftIcon, HeartIcon } from "@phosphor-icons/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Odnosnik } from "@/nawigacja/Odnosnik";
-import { kluczDuzego, przejdz, saPrzejscia } from "@/nawigacja/przejscia";
+import { kluczDuzego, przejdz, saPrzejscia, type Ruch } from "@/nawigacja/przejscia";
 import { cofnij, odczytajRuch } from "@/nawigacja/stan";
 import { useUlubione } from "@/ulubione/stan";
 import { Przypis, type WyborStanu } from "./Przypis";
@@ -17,9 +17,9 @@ interface Wlasciwosci {
   wyzej?: string;
   /** Oznaczenia pod tytułem. */
   podTytulem?: ReactNode;
-  /** Serduszko wpisu obok tytułu. */
-  przyTytule?: ReactNode;
-  /** Duży rysunek nad tytułem, od brzegu do brzegu. */
+  /** Serduszko wpisu. Stoi w prawym górnym rogu, więc jest pod ręką także po przewinięciu. */
+  serce?: ReactNode;
+  /** Zdjęcie albo rysunek z tyłu. Treść wsuwa się na nie przy przewijaniu. */
   obraz?: ReactNode;
   stany?: WyborStanu;
   /** Druga część przypisu na dole, np. „niczego nie kupujesz”. */
@@ -27,14 +27,19 @@ interface Wlasciwosci {
   children: ReactNode;
 }
 
-export function Ekran({ tytul, nadtytul, wyzej, podTytulem, przyTytule, obraz, stany, przypis, children }: Wlasciwosci) {
+/** Gdzie działają View Transitions, wejście i powrót rysuje przeglądarka. Zmiana zakładki to zawsze samo przenikanie treści. */
+const ruchEkranu = (): Ruch => {
+  const ruch = odczytajRuch();
+  return ruch !== "zakladka" && saPrzejscia() ? "brak" : ruch;
+};
+
+export function Ekran({ tytul, nadtytul, wyzej, podTytulem, serce, obraz, stany, przypis, children }: Wlasciwosci) {
   const router = useRouter();
   const naglowek = useRef<HTMLHeadingElement>(null);
   const blok = useRef<HTMLDivElement>(null);
   const [zwiniety, setZwiniety] = useState(false);
-  const [szklo, setSzklo] = useState(false);
-  // Gdzie działają View Transitions, ruch robi przeglądarka, a nie ten ekran.
-  const [ruch] = useState(() => (saPrzejscia() ? "brak" : odczytajRuch()));
+  const [podTrescia, setPodTrescia] = useState(false);
+  const [ruch] = useState(ruchEkranu);
   const maUlubione = useUlubione().length > 0;
 
   useEffect(() => {
@@ -47,25 +52,26 @@ export function Ekran({ tytul, nadtytul, wyzej, podTytulem, przyTytule, obraz, s
     return () => obserwator.disconnect();
   }, []);
 
-  // W głębi przycisk wstecz stoi nad treścią, więc szkło pojawia się, gdy tylko tytuł pod niego wjeżdża.
+  // Łagodny brzeg pod przyciskami pojawia się dopiero wtedy, gdy wjeżdża pod nie tekst, a nie nad zdjęciem.
   useEffect(() => {
     const cel = blok.current;
-    if (!cel || !wyzej) return;
-    const obserwator = new IntersectionObserver(([w]) => setSzklo(w.intersectionRatio < 1 && w.boundingClientRect.top < 200), {
+    if (!cel) return;
+    const obserwator = new IntersectionObserver(([w]) => setPodTrescia(w.intersectionRatio < 1 && w.boundingClientRect.top < 200), {
       rootMargin: "-52px 0px 0px 0px",
       threshold: [0, 1],
     });
     obserwator.observe(cel);
     return () => obserwator.disconnect();
-  }, [wyzej]);
+  }, []);
 
   return (
     <>
-      <header className={s.gora} data-szklo={szklo || zwiniety || undefined} data-zwiniety={zwiniety || undefined}>
+      <header className={s.gora} data-naglowek="" data-brzeg={(wyzej ? podTrescia || zwiniety : zwiniety) || undefined} data-zwiniety={zwiniety || undefined}>
         {wyzej ? (
           <button
             type="button"
-            className={s.okragly}
+            className={`szklo ${s.okragly}`}
+            data-ksztalt="kolo"
             aria-label="Wstecz"
             onClick={() =>
               przejdz("wstecz", () => {
@@ -79,25 +85,26 @@ export function Ekran({ tytul, nadtytul, wyzej, podTytulem, przyTytule, obraz, s
         ) : (
           <span />
         )}
-        <span className={s.malyTytul} aria-hidden="true">{tytul}</span>
-        {!wyzej && (
-          <Odnosnik href="/ulubione" className={s.okragly} aria-label="Ulubione">
+        <span className={`szklo ${s.malyTytul}`} aria-hidden="true"><span>{tytul}</span></span>
+        {wyzej ? (
+          serce ?? <span />
+        ) : (
+          <Odnosnik href="/ulubione" className={`szklo ${s.okragly}`} data-ksztalt="kolo" aria-label="Ulubione">
             <HeartIcon size={22} weight={maUlubione ? "fill" : "regular"} className={maUlubione ? s.pelne : undefined} aria-hidden="true" />
           </Odnosnik>
         )}
       </header>
-      <main id="tresc" tabIndex={-1} className={`${s.tresc} ${s[ruch] ?? ""}`}>
-        {obraz && <div className={s.obraz}>{obraz}</div>}
-        <div ref={blok} className={`${s.tytulowy} ${wyzej ? "" : s.zakladkowy}`}>
-          <div className={s.tytuly}>
+      <main id="tresc" tabIndex={-1} className={`${s.ekran} ${s[ruch] ?? ""}`}>
+        {obraz && <div className={`${s.scena} ${wyzej ? "" : s.niska}`}>{obraz}</div>}
+        <div className={`${s.tresc} ${obraz ? s.warstwa : ""}`} data-tresc-wpisu={(obraz && wyzej) || undefined}>
+          <div ref={blok} className={`${s.tytulowy} ${wyzej || obraz ? "" : s.zakladkowy}`}>
             <p className={s.nadtytul}>{nadtytul ?? "Południe"}</p>
             <h1 className={s.tytul} ref={naglowek}>{tytul}</h1>
             {podTytulem && <div className={s.podTytulem}>{podTytulem}</div>}
           </div>
-          {przyTytule}
+          {children}
+          <Przypis stany={stany} dopisek={przypis} />
         </div>
-        {children}
-        <Przypis stany={stany} dopisek={przypis} />
       </main>
     </>
   );

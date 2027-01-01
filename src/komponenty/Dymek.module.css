@@ -1,6 +1,6 @@
 .miejsce {
   position: fixed;
-  z-index: 30;
+  z-index: var(--warstwa-dymek);
   inset-inline: 0;
   bottom: calc(env(safe-area-inset-bottom) + var(--wymiar-pasek-zakladek) + var(--odstep-xl));
   display: flex;
@@ -10,23 +10,22 @@
 }
 
 .dymek {
+  position: relative;
   display: flex;
   align-items: center;
   min-height: var(--wymiar-dotyk);
   padding-inline: var(--odstep-l);
   border-radius: var(--zaokraglenie-arkusz);
-  background: var(--kolor-nocna-tlo);
-  color: var(--kolor-nocna-tekst);
   font: var(--typografia-pomocniczy);
   pointer-events: auto;
-  animation: wejscie var(--ruch-ekran) var(--krzywa-ekran);
+  animation: wejscie var(--czas-sprezyna-zywa) var(--krzywa-sprezyna-zywa);
 }
 
 .akcja {
   min-height: var(--wymiar-dotyk);
   margin-right: calc(-1 * var(--odstep-s));
   padding-inline: var(--odstep-m) var(--odstep-s);
-  color: var(--kolor-akcent-na-ciemnym);
+  color: var(--kolor-akcent-podstawowy);
   font: inherit;
   font-weight: 600;
 }
@@ -39,6 +38,6 @@
 @keyframes wejscie {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(20px) scale(0.94);
   }
 }

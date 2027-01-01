@@ -10,7 +10,8 @@
   border-radius: var(--zaokraglenie-karta);
   background: var(--kolor-nocna-tlo);
   color: var(--kolor-nocna-tekst);
-  transform: rotate(-4deg);
+  box-shadow: 0 24px 32px -16px var(--kolor-szklo-cien), inset 0 1px 0 var(--kolor-szklo-swiatlo-slabe);
+  rotate: -4deg;
 }
 
 .znak {

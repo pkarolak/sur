@@ -1,89 +1,108 @@
+/* Nagłówek to trzy osobne szkła nad treścią: przycisk, tytuł i serce. Sam nie ma tła. */
 .gora {
   position: sticky;
-  z-index: 10;
+  z-index: var(--warstwa-naglowek);
   top: 0;
   display: grid;
-  grid-template-columns: var(--wymiar-dotyk) 1fr var(--wymiar-dotyk);
+  grid-template-columns: var(--wymiar-dotyk) minmax(0, 1fr) var(--wymiar-dotyk);
   align-items: center;
   gap: var(--odstep-s);
   padding: calc(env(safe-area-inset-top) + var(--odstep-s)) max(var(--odstep-l), env(safe-area-inset-right)) var(--odstep-s)
     max(var(--odstep-l), env(safe-area-inset-left));
+  pointer-events: none;
 }
 
-/* Nazwa tylko na czas przejścia: stała odcinałaby rozmycie od treści pod spodem. */
-:global([data-ruch]) .gora {
-  view-transition-name: naglowek;
+.gora > * {
+  pointer-events: auto;
 }
 
-/* Zdjęcie ekranu do przejścia nie ma rozmycia, więc na ten moment tło jest pełne. */
-:global([data-ruch]) .gora::before {
-  background: var(--kolor-tlo-ekran);
-}
-
+/* Tekst gaśnie, zanim wjedzie pod pasek stanu i między przyciski. */
 .gora::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 0 0 -12px;
   z-index: -1;
-  border-bottom: 1px solid var(--kolor-linia);
-  background: var(--kolor-tlo-naglowek);
-  -webkit-backdrop-filter: blur(20px) saturate(1.6);
-  backdrop-filter: blur(20px) saturate(1.6);
+  background: linear-gradient(var(--kolor-tlo-ekran) 30%, transparent);
   opacity: 0;
   transition: opacity var(--ruch-szybki);
+  pointer-events: none;
 }
 
-.gora[data-szklo]::before,
-.gora[data-zwiniety] .malyTytul {
+.gora[data-brzeg]::before {
   opacity: 1;
 }
 
 .malyTytul {
-  overflow: hidden;
+  position: relative;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: 40px;
+  padding-inline: var(--odstep-l);
+  border-radius: var(--zaokraglenie-pelne);
   font: var(--typografia-naglowek);
-  text-align: center;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-10px) scale(0.92);
+  transition:
+    opacity var(--ruch-szybki),
+    transform var(--czas-sprezyna-zywa) var(--krzywa-sprezyna-zywa),
+    visibility 0s var(--ruch-szybki);
+}
+
+.malyTytul > span {
+  overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity var(--ruch-szybki), transform var(--ruch-ekran) var(--krzywa-ekran);
 }
 
 .gora[data-zwiniety] .malyTytul {
+  visibility: visible;
+  opacity: 1;
   transform: none;
+  transition-delay: 0s;
 }
 
 .okragly {
+  position: relative;
   display: grid;
   place-items: center;
   width: var(--wymiar-dotyk);
   height: var(--wymiar-dotyk);
   border-radius: var(--zaokraglenie-pelne);
-  background: var(--kolor-tlo-pasek);
-  box-shadow: 0 0 0 1px var(--kolor-linia);
-  -webkit-backdrop-filter: blur(20px) saturate(1.6);
-  backdrop-filter: blur(20px) saturate(1.6);
-  transition: transform var(--ruch-szybki), background-color var(--ruch-szybki), box-shadow var(--ruch-szybki);
-}
-
-/* Gdy nagłówek ma tło, szkło jest już pod spodem, więc przycisk go nie powtarza. */
-.gora[data-szklo] .okragly {
-  background: transparent;
-  box-shadow: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+  transition: transform var(--czas-sprezyna-zywa) var(--krzywa-sprezyna-zywa);
 }
 
 .okragly:active {
-  transform: scale(0.92);
+  transform: scale(0.9);
+  transition-duration: var(--ruch-szybki);
 }
 
 .okragly:focus-visible {
   border-radius: var(--zaokraglenie-pelne);
 }
 
+/* Na cienkim szkle akcent jest ciemniejszy, bo pod spodem może być czarne zdjęcie. */
 .pelne {
-  color: var(--kolor-akcent-podstawowy);
+  color: var(--kolor-akcent-wcisniety);
+}
+
+/* Zdjęcie stoi z tyłu, a treść wsuwa się na nie jak kartka. */
+.scena {
+  position: sticky;
+  z-index: var(--warstwa-scena);
+  top: 0;
+  margin-top: calc(-1 * (env(safe-area-inset-top) + var(--wymiar-naglowek)));
+}
+
+.scena::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--kolor-glebia-przyciemnienie);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .tresc {
@@ -92,34 +111,52 @@
     max(var(--odstep-xl), env(safe-area-inset-left));
 }
 
-/* Rysunek sięga brzegów kolumny i wchodzi pod przycisk wstecz. */
-.obraz {
-  margin: calc(-1 * (env(safe-area-inset-top) + var(--wymiar-dotyk) + 2 * var(--odstep-s)))
-    calc(-1 * max(var(--odstep-xl), env(safe-area-inset-right))) var(--odstep-xl)
-    calc(-1 * max(var(--odstep-xl), env(safe-area-inset-left)));
+.warstwa {
+  position: relative;
+  z-index: var(--warstwa-tresc);
+  min-height: 62svh;
+  margin-top: calc(-1 * var(--wymiar-zakladka-tresci));
+  padding-top: var(--odstep-xl);
+  border-radius: var(--zaokraglenie-arkusz) var(--zaokraglenie-arkusz) 0 0;
+  background: var(--kolor-tlo-ekran);
+  box-shadow: 0 -10px 30px -12px var(--kolor-glebia-cien);
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scena,
+    .scena::after {
+      animation: odplywa linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 42svh;
+    }
+
+    .scena::after {
+      animation-name: przygasa;
+    }
+  }
+}
+
+@keyframes odplywa {
+  to {
+    transform: translateY(-22%);
+  }
+}
+
+@keyframes przygasa {
+  to {
+    opacity: 1;
+  }
 }
 
 .tytulowy {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--odstep-s);
   margin-bottom: var(--odstep-xl);
-}
-
-/* Serce stoi równo z prawym brzegiem treści, choć jego pole dotyku jest większe. */
-.tytulowy > button {
-  margin-right: -11px;
 }
 
 /* Na zakładce po lewej nie ma przycisku, więc tytuł wsuwa się obok serca. */
 .zakladkowy {
   margin-top: -40px;
   padding-right: calc(var(--wymiar-dotyk) + var(--odstep-s));
-}
-
-.tytuly {
-  min-width: 0;
 }
 
 .podTytulem:not(:empty) {

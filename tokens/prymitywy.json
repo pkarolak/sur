@@ -1,7 +1,64 @@
 {
   "paleta": {
     "$type": "color",
-    "piasek": {
+    "porcelana": {
+      "50": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9608,
+            0.9647,
+            0.9569
+          ],
+          "hex": "#f5f6f4"
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9176,
+            0.9255,
+            0.9098
+          ],
+          "hex": "#eaece8"
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8627,
+            0.8745,
+            0.851
+          ],
+          "hex": "#dcdfd9"
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7725,
+            0.7882,
+            0.7608
+          ],
+          "hex": "#c5c9c2"
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6196,
+            0.6392,
+            0.6078
+          ],
+          "hex": "#9ea39b"
+        }
+      }
+    },
+    "papier": {
       "50": {
         "$value": {
           "colorSpace": "srgb",
@@ -11,28 +68,6 @@
             0.9412
           ],
           "hex": "#faf6f0"
-        }
-      },
-      "100": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.9529,
-            0.9255,
-            0.8863
-          ],
-          "hex": "#f3ece2"
-        }
-      },
-      "200": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.9137,
-            0.8745,
-            0.8196
-          ],
-          "hex": "#e9dfd1"
         }
       },
       "300": {
@@ -58,38 +93,38 @@
         }
       }
     },
-    "sepia": {
+    "grafit": {
       "600": {
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.4196,
-            0.3647,
-            0.3137
+            0.3373,
+            0.3608,
+            0.3294
           ],
-          "hex": "#6b5d50"
+          "hex": "#565c54"
         }
       },
       "700": {
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.3098,
-            0.2627,
-            0.2196
+            0.2353,
+            0.2588,
+            0.2314
           ],
-          "hex": "#4f4338"
+          "hex": "#3c423b"
         }
       },
       "900": {
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.1686,
-            0.1294,
-            0.0941
+            0.1059,
+            0.1176,
+            0.102
           ],
-          "hex": "#2b2118"
+          "hex": "#1b1e1a"
         }
       }
     },

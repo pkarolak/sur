@@ -20,16 +20,12 @@
   color: var(--kolor-akcent-podstawowy);
 }
 
-.naCiemnym {
-  color: inherit;
+.naSzkle {
+  color: var(--kolor-tekst-glowny);
 }
 
-.naCiemnym:focus-visible {
-  outline-color: currentColor;
-}
-
-.naCiemnym[aria-pressed="true"] {
-  color: var(--kolor-akcent-na-ciemnym);
+.naSzkle[aria-pressed="true"] {
+  color: var(--kolor-akcent-wcisniety);
 }
 
 .serduszko:active svg {
@@ -37,18 +33,15 @@
 }
 
 .serduszko svg {
-  transition: transform var(--ruch-szybki);
+  transition: transform var(--czas-sprezyna-zywa) var(--krzywa-sprezyna-zywa);
 }
 
 .wybrane {
-  animation: bicie 320ms var(--krzywa-ekran);
+  animation: bicie var(--czas-sprezyna-zywa) var(--krzywa-sprezyna-zywa);
 }
 
 @keyframes bicie {
-  0% {
-    transform: scale(0.7);
-  }
-  50% {
-    transform: scale(1.18);
+  from {
+    transform: scale(0.5);
   }
 }
