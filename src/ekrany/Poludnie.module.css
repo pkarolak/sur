@@ -19,12 +19,6 @@
   grid-row: span 2;
 }
 
-.linia {
-  margin-top: var(--odstep-m);
-  color: var(--kolor-tekst-drugi);
-  font: var(--typografia-pomocniczy);
-}
-
 /* Karuzela sięga brzegów ekranu, a następna karta zawsze trochę wystaje. */
 .karuzela {
   display: flex;

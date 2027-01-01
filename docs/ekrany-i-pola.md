@@ -4,7 +4,7 @@ Nazwy pól są w `src/dane/typy.ts`. Ważny komunikat (`dzien`, `od`, `do`, `tre
 
 | Ekran | Adres | Pola |
 | --- | --- | --- |
-| Południe | `/` | powitanie: `data`, `tresc`, `autor`; karta na dziś albo na jutro: zdjęcia i liczba dań; oferty: paczka i karnet (`nazwa`, `cena`), promocja (`tytul`, `cena`); mem: `obraz`; godziny kuchni |
+| Południe | `/` | powitanie: `data`, `tresc`, `autor`; karta na dziś albo na jutro: zdjęcia dań; oferty: paczka i karnet (`nazwa`, `cena`), promocja (`tytul`, `cena`); mem: `obraz`; godziny kuchni |
 | Mem dnia | `/mem-dnia` | mem: `data`, `obraz` (`plik`, `alt`, wymiary), `autor` |
 | Promocja miesiąca | `/promocja-miesiaca` | promocja: `data` (ważna do końca tego miesiąca), `tytul`, `produkt`, `sztuk`, `cena`, `autor` |
 | Restauracja | `/restauracja` | karta dnia: `data`, `stan`, `ostatniaZmiana`, `zNaszychUpraw`; pozycja: `cena`, `wielkosc`, `druga`, `oznaczenie`, `odGodziny`, `stan`; danie: `nazwa`, `zdjecie`, `grupa`, `cechy`, `rosliny`; godziny kuchni; godzina publikacji karty |

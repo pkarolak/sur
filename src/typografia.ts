@@ -9,6 +9,3 @@ export const t = (tekst: string): string =>
 export const zloty = (kwota: number) => `${kwota}\u00a0zł`;
 export const zakres = (od: string, doGodziny: string) => `${od}–${doGodziny}`;
 
-/** „1 danie”, „3 dania”, „8 dań” */
-export const ileDan = (ile: number) =>
-  `${ile}\u00a0${{ one: "danie", few: "dania" }[new Intl.PluralRules("pl").select(ile) as string] ?? "dań"}`;

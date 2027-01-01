@@ -13,7 +13,7 @@ import { Stan } from "@/komponenty/Stan";
 import { Wiadomosc } from "@/komponenty/Wiadomosc";
 import { ZdjecieDania } from "@/komponenty/ZdjecieDania";
 import { Odnosnik } from "@/nawigacja/Odnosnik";
-import { ileDan, t, zakres, zloty } from "@/typografia";
+import { t, zakres, zloty } from "@/typografia";
 import { LISTA_POR, PORY, useStanEkranu, type Pora } from "./useStanEkranu";
 import s from "./Poludnie.module.css";
 import w from "./wspolne.module.css";
@@ -29,16 +29,14 @@ function Dzis({ pora }: { pora: Pora }) {
   return <Stan jest>{t(`Otwarte ${godziny.przedzialy.map((p) => zakres(p.od, p.do)).join(" i ")}`)}</Stan>;
 }
 
-/** Trzy zdjęcia z lokalu i jedna linia pod nimi. */
-function Karta({ karta, tytul, href, dopisek }: { karta: KartaWidok; tytul: string; href: string; dopisek: string }) {
-  const pozycje = karta.grupy.flatMap((g) => g.pozycje);
-  const zdjecia = pozycje.map((p) => p.danie).filter((d) => d.grupa === "dania" && d.zdjecie?.zrodlo === "poludnie").slice(0, 3);
+/** Trzy zdjęcia z lokalu. Wszystko inne jest w Restauracji. */
+function Karta({ karta, tytul, href }: { karta: KartaWidok; tytul: string; href: string }) {
+  const zdjecia = karta.grupy.flatMap((g) => g.pozycje.map((p) => p.danie)).filter((d) => d.grupa === "dania" && d.zdjecie?.zrodlo === "poludnie").slice(0, 3);
   return (
     <Sekcja tytul={tytul} href={href}>
       <div className={s.kolaz}>
         {zdjecia.map((d) => <ZdjecieDania key={d.id} danie={d} rozmiar="kafel" />)}
       </div>
-      <p className={s.linia}>{t(`${ileDan(pozycje.length)}, ${dopisek}`)}</p>
     </Sekcja>
   );
 }
@@ -62,14 +60,14 @@ function WKarcie({ pora }: { pora: Pora }) {
       </BezKarty>
     );
   if (pora === "wieczor" && jutro)
-    return <Karta karta={jutro} tytul="Jutro w karcie" href="/restauracja?stan=wieczor#jutro" dopisek={`karta na ${dzienMiesiac(jutro.data)}`} />;
+    return <Karta karta={jutro} tytul="Jutro w karcie" href="/restauracja?stan=wieczor#jutro" />;
   if (pora === "rano" || !dzis)
     return (
       <BezKarty tytul="Dziś w karcie" href="/restauracja?stan=rano" ikona={<CookingPotIcon size={72} />}>
         {t(`Menu pojawi się około ${dane.godzinaDzisiejszejKarty}`)}
       </BezKarty>
     );
-  return <Karta karta={dzis} tytul="Dziś w karcie" href="/restauracja" dopisek={`karta z ${dzis.ostatniaZmiana}`} />;
+  return <Karta karta={dzis} tytul="Dziś w karcie" href="/restauracja" />;
 }
 
 /** Nazwa i jedna linia pod obrazem, a na nim mała etykieta. */
