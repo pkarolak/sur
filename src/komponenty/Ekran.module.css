@@ -189,6 +189,14 @@
   animation: wstecz var(--ruch-ekran) var(--krzywa-ekran);
 }
 
+.otwarcie {
+  animation: otwarcie var(--ruch-ekran) var(--krzywa-ekran);
+}
+
+.zamkniecie {
+  animation: zamkniecie var(--ruch-ekran) var(--krzywa-ekran);
+}
+
 .zakladka {
   animation: pojawienie var(--ruch-szybki) ease-out;
 }
@@ -204,6 +212,20 @@
   from {
     opacity: 0;
     transform: translateX(-40px);
+  }
+}
+
+@keyframes otwarcie {
+  from {
+    opacity: 0;
+    transform: translateY(40vh);
+  }
+}
+
+@keyframes zamkniecie {
+  from {
+    opacity: 0.2;
+    transform: scale(0.94);
   }
 }
 

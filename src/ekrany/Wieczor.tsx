@@ -14,7 +14,7 @@ export function Wieczor({ wieczor }: { wieczor: WieczorWidok }) {
     <Ekran
       tytul={`${wielka(nazwaDnia(wieczor.data))}, ${dzienMiesiac(wieczor.data)}`}
       nadtytul="Milonga"
-      wyzej="/milonga"
+      karta="milonga"
       obraz={<div className={`${w.scena} ${w.nocna}`}><Plyta className={s.plyta} /></div>}
     >
       {wieczor.odwolany ? (

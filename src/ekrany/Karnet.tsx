@@ -17,7 +17,7 @@ export function Karnet() {
     <Ekran
       tytul={karnet.nazwa}
       nadtytul="Propozycja"
-      wyzej="/milonga"
+      karta="milonga"
       przypis="niczego nie kupujesz"
       obraz={<div className={s.scena}><ObrazTango wejscia={odbite} /></div>}
     >

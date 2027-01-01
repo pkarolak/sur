@@ -18,7 +18,7 @@ export function Roslina({ id }: { id: Id }) {
     <Ekran
       tytul={roslina.nazwa}
       nadtytul="Z naszych upraw"
-      wyzej="/gospodarstwo"
+      karta="gospodarstwo"
       obraz={<Rysunek wpis={roslina.id} duzy />}
       serce={<Serduszko naSzkle typ="roslina" id={roslina.id} nazwa={roslina.nazwa} />}
     >

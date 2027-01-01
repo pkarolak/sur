@@ -22,7 +22,7 @@ export function TytkaNaPiatek() {
     <Ekran
       tytul={paczka.nazwa}
       nadtytul="Propozycja"
-      wyzej="/sklep"
+      karta="sklep"
       przypis="niczego nie kupujesz"
       obraz={
         <div className={`${w.scena} ${w.ceglana}`} data-wspolny="tytka-na-piatek" data-duzy="">

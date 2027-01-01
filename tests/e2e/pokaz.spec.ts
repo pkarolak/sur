@@ -3,7 +3,7 @@ import { EKRANY, PIERWSZA_SOBOTA, SOBOTY } from "./ekrany";
 
 const tytul = (page: Page, nazwa: string) => expect(page.getByRole("heading", { level: 1, name: nazwa, exact: true })).toBeVisible();
 const zakladka = (page: Page, nazwa: string) => page.getByRole("navigation", { name: "Zakładki" }).getByRole("link", { name: nazwa });
-const wstecz = (page: Page) => page.getByRole("button", { name: "Wstecz" }).click();
+const zamknij = (page: Page) => page.getByRole("button", { name: "Zamknij", exact: true }).click();
 
 test("adres główny prowadzi do Restauracji", async ({ page }) => {
   await page.goto("/");
@@ -84,7 +84,7 @@ test("ścieżka rukoli działa w obie strony", async ({ page }) => {
   await page.getByRole("link", { name: /^W\ssklepie/ }).click();
   await expect(page).toHaveURL(/\/sklep\/rukola-peczek$/);
   for (const adres of [/przepisy\/salatka-z-rukola$/, /gospodarstwo\/rukola$/, /sklep\/rukola-peczek$/, /\/sklep$/]) {
-    await wstecz(page);
+    await zamknij(page);
     await expect(page).toHaveURL(adres);
   }
 });
@@ -96,18 +96,12 @@ test("ścieżka sałaty działa w obie strony", async ({ page }) => {
   await tytul(page, "Sałata");
   await page.getByRole("link", { name: /Sałata.*dostępna/ }).click();
   await expect(page).toHaveURL(/\/sklep\/salata-glowka$/);
-  await wstecz(page);
-  await wstecz(page);
-  await wstecz(page);
+  await zamknij(page);
+  await tytul(page, "Sałata");
+  await zamknij(page);
+  await expect(page).toHaveURL(/\/dorsz-w-pesto$/);
+  await zamknij(page);
   await tytul(page, "Restauracja");
-});
-
-test("wstecz z bezpośredniego linku wchodzi poziom wyżej", async ({ page }) => {
-  await page.goto("/gospodarstwo/przepisy/salatka-z-rukola");
-  await wstecz(page);
-  await tytul(page, "Rukola");
-  await wstecz(page);
-  await tytul(page, "Gospodarstwo");
 });
 
 test("Tytka na piątek potwierdza na niby i o nic nie pyta", async ({ page }) => {
@@ -275,7 +269,7 @@ test("przejścia: wspólny rysunek rośnie, a powrót i zakładki działają tak
   await page.getByRole("link", { name: "Cynamonki" }).click();
   await tytul(page, "Cynamonki");
   await expect.poll(() => page.evaluate(() => (window as unknown as { nazwy: string[] }).nazwy.join())).toContain("group(wspolny-rysunek)");
-  await wstecz(page);
+  await zamknij(page);
   await tytul(page, "Sklep i piekarnia");
 
   await page.addInitScript(() => Object.defineProperty(Document.prototype, "startViewTransition", { value: undefined, configurable: true }));
@@ -285,7 +279,7 @@ test("przejścia: wspólny rysunek rośnie, a powrót i zakładki działają tak
   expect(await page.evaluate(() => "startViewTransition" in document)).toBe(false);
   await page.getByRole("link", { name: "Cynamonki" }).click();
   await tytul(page, "Cynamonki");
-  await wstecz(page);
+  await zamknij(page);
   await tytul(page, "Sklep i piekarnia");
   await zakladka(page, "Milonga").click();
   await tytul(page, "Milonga");
@@ -299,12 +293,12 @@ test("powrót oddaje miejsce na liście", async ({ page }) => {
   await hummus.click();
   await tytul(page, "Hummus");
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
-  await wstecz(page);
+  await zamknij(page);
   await tytul(page, "Sklep i piekarnia");
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(przed);
 });
 
-test("danie: wiersz otwiera stronę, zdjęcie rośnie, a wstecz oddaje miejsce", async ({ page }) => {
+test("danie: wiersz otwiera stronę, zdjęcie rośnie, a zamknięcie oddaje miejsce", async ({ page }) => {
   await page.goto("/restauracja", { waitUntil: "networkidle" });
   const wiersz = page.locator("#dzis-makaron-carbonara");
   await wiersz.scrollIntoViewIfNeeded();
@@ -316,7 +310,7 @@ test("danie: wiersz otwiera stronę, zdjęcie rośnie, a wstecz oddaje miejsce",
   await expect(page.getByRole("img", { name: /^Makaron z boczkiem/ })).toBeVisible();
   await expect(page.getByText(/^42\szł/)).toBeVisible();
   await expect(page.getByRole("heading", { level: 2 })).toHaveText(["Skład", "Alergeny", "W karcie"]);
-  await wstecz(page);
+  await zamknij(page);
   await tytul(page, "Restauracja");
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(przed);
 });
@@ -345,14 +339,14 @@ test("danie: dwie wielkości, uprawy i niepełny skład zawsze z odesłaniem do 
 
 test("danie z bezpośredniego linku wraca do Restauracji, a z Ulubionych do Ulubionych", async ({ page }) => {
   await page.goto("/restauracja/knedle-ze-sliwkami");
-  await wstecz(page);
+  await zamknij(page);
   await tytul(page, "Restauracja");
   await page.evaluate(() => localStorage.setItem("poludnie.ulubione.v1", '[{"typ":"danie","id":"makaron-carbonara"}]'));
   await page.goto("/ulubione");
   await expect(page.getByRole("main").locator("img")).toHaveCount(1);
   await page.getByRole("link", { name: /carbonara/ }).click();
   await expect(page).toHaveURL(/\/restauracja\/makaron-carbonara$/);
-  await wstecz(page);
+  await zamknij(page);
   await tytul(page, "Ulubione");
 });
 

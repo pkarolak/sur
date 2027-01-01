@@ -41,7 +41,7 @@ test("ograniczony ruch: stempel i zmiana ekranu są od razu", async ({ page }) =
   await page.goto("/milonga/karnet");
   await page.getByRole("button", { name: "Odbij wejście" }).click();
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
-  await page.getByRole("button", { name: "Wstecz" }).click();
+  await page.getByRole("button", { name: "Zamknij", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Milonga" })).toBeVisible();
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
 });

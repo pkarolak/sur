@@ -62,7 +62,7 @@ export function Ulubione() {
   })).filter((g) => g.wpisy.length > 0);
 
   return (
-    <Ekran tytul="Ulubione" nadtytul="Na tym urządzeniu" wyzej="/restauracja">
+    <Ekran tytul="Ulubione" nadtytul="Na tym urządzeniu" wstecz="/restauracja">
       {gotowe && grupy.length === 0 && (
         <StanPusty ikona={<HeartIcon size={32} />} tytul="Jeszcze nic tu nie ma">
           <p>{t("Dotknij serca przy daniu, chlebie albo DJ-u. Tu sprawdzisz, kiedy znów będą.")}</p>

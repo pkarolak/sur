@@ -32,7 +32,7 @@ const W_SANITY = [
 ];
 
 export const Zespol = () => (
-  <Ekran tytul="Kto co uzupełnia" nadtytul="Dla zespołu" wyzej="/restauracja" przypis="wpisy są przykładowe">
+  <Ekran tytul="Kto co uzupełnia" nadtytul="Dla zespołu" wstecz="/restauracja" przypis="wpisy są przykładowe">
     <p>{t("Każdy ma własne konto i zmienia tylko swoje treści. To podgląd, nic się tu nie zapisuje.")}</p>
     {dane.pobierzPodgladZespolu().map(({ zakres, osoby, wpis }) => (
       <Sekcja key={zakres} tytul={ZAKRESY[zakres].nazwa} obok={wymien(osoby) || "do ustalenia"}>

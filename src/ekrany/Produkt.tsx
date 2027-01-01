@@ -24,7 +24,7 @@ export function Produkt({ id }: { id: Id }) {
     <Ekran
       tytul={produkt.nazwa}
       nadtytul={GRUPY[produkt.grupa]}
-      wyzej="/sklep"
+      karta="sklep"
       obraz={<Rysunek wpis={produkt.id} duzy />}
       serce={<Serduszko naSzkle typ="produkt" id={produkt.id} nazwa={produkt.nazwa} />}
     >

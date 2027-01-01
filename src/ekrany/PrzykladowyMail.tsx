@@ -20,7 +20,7 @@ export function PrzykladowyMail() {
     { href: dj.href!, nazwa: dj.nazwa, prawa: dj.stan },
   ];
   return (
-    <Ekran tytul="Wieczorny mail" nadtytul="Ulubione" wyzej="/ulubione" przypis="niczego nie wysyłamy">
+    <Ekran tytul="Wieczorny mail" nadtytul="Ulubione" wstecz="/ulubione" przypis="niczego nie wysyłamy">
       <article className={s.mail}>
         <div className={s.koperta}>
           <ZnakPoludnia className={s.znak} />

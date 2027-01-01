@@ -1,20 +1,24 @@
 "use client";
 
-import { CaretLeftIcon, HeartIcon } from "@phosphor-icons/react";
+import { CaretLeftIcon, HeartIcon, XIcon } from "@phosphor-icons/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Odnosnik } from "@/nawigacja/Odnosnik";
 import { kluczDuzego, przejdz, saPrzejscia, type Ruch } from "@/nawigacja/przejscia";
-import { cofnij, odczytajRuch } from "@/nawigacja/stan";
+import { cofnij, odczytajRuch, zacznijPowrot } from "@/nawigacja/stan";
+import { poczatekZakladki, type IdZakladki } from "@/nawigacja/zakladki";
 import { useUlubione } from "@/ulubione/stan";
 import { Przypis, type WyborStanu } from "./Przypis";
+import { useKarta } from "./useKarta";
 import s from "./Ekran.module.css";
 
 interface Wlasciwosci {
   tytul: string;
   nadtytul?: string;
-  /** Adres o poziom wyżej. Jego obecność oznacza ekran szczegółów z przyciskiem wstecz. */
-  wyzej?: string;
+  /** Karta wpisu i jej własna zakładka. Zamyka się krzyżykiem i odsłania ekran, z którego ją otwarto. */
+  karta?: IdZakladki;
+  /** Pełny ekran poza zakładkami, z przyciskiem wstecz. Tu jest adres na wypadek wejścia prosto z linku. */
+  wstecz?: string;
   /** Oznaczenia pod tytułem. */
   podTytulem?: ReactNode;
   /** Serduszko wpisu. Stoi w prawym górnym rogu, więc jest pod ręką także po przewinięciu. */
@@ -33,13 +37,14 @@ const ruchEkranu = (): Ruch => {
   return ruch !== "zakladka" && saPrzejscia() ? "brak" : ruch;
 };
 
-export function Ekran({ tytul, nadtytul, wyzej, podTytulem, serce, obraz, stany, przypis, children }: Wlasciwosci) {
+export function Ekran({ tytul, nadtytul, karta, wstecz, podTytulem, serce, obraz, stany, przypis, children }: Wlasciwosci) {
   const router = useRouter();
   const naglowek = useRef<HTMLHeadingElement>(null);
   const blok = useRef<HTMLDivElement>(null);
   const [zwiniety, setZwiniety] = useState(false);
   const [podTrescia, setPodTrescia] = useState(false);
   const [ruch] = useState(ruchEkranu);
+  const wyzej = karta ? poczatekZakladki(karta) : wstecz;
   const maUlubione = useUlubione().length > 0;
 
   useEffect(() => {
@@ -64,6 +69,17 @@ export function Ekran({ tytul, nadtytul, wyzej, podTytulem, serce, obraz, stany,
     return () => obserwator.disconnect();
   }, []);
 
+  const wroc = (sciagnieta = false) => {
+    if (!wyzej || !zacznijPowrot()) return;
+    const nawiguj = () => {
+      const dokad = cofnij(sciagnieta ? "brak" : karta ? "zamkniecie" : "wstecz", wyzej);
+      if (dokad) router.replace(dokad);
+    };
+    if (sciagnieta) nawiguj();
+    else przejdz("wstecz", nawiguj, { klucz: kluczDuzego(), karta: !!karta });
+  };
+  useKarta(!!karta, wroc);
+
   return (
     <>
       <header className={s.gora} data-naglowek="" data-brzeg={(wyzej ? podTrescia || zwiniety : zwiniety) || undefined} data-zwiniety={zwiniety || undefined}>
@@ -72,15 +88,10 @@ export function Ekran({ tytul, nadtytul, wyzej, podTytulem, serce, obraz, stany,
             type="button"
             className={`szklo ${s.okragly}`}
             data-ksztalt="kolo"
-            aria-label="Wstecz"
-            onClick={() =>
-              przejdz("wstecz", () => {
-                const dokad = cofnij(wyzej);
-                if (dokad) router.replace(dokad);
-              }, kluczDuzego())
-            }
+            aria-label={karta ? "Zamknij" : "Wstecz"}
+            onClick={() => wroc()}
           >
-            <CaretLeftIcon size={22} weight="bold" aria-hidden="true" />
+            {karta ? <XIcon size={22} weight="bold" aria-hidden="true" /> : <CaretLeftIcon size={22} weight="bold" aria-hidden="true" />}
           </button>
         ) : (
           <span />
@@ -95,7 +106,7 @@ export function Ekran({ tytul, nadtytul, wyzej, podTytulem, serce, obraz, stany,
         )}
       </header>
       <main id="tresc" tabIndex={-1} className={`${s.ekran} ${s[ruch] ?? ""}`}>
-        {obraz && <div className={`${s.scena} ${wyzej ? "" : s.niska}`}>{obraz}</div>}
+        {obraz && <div data-scena="" className={`${s.scena} ${wyzej ? "" : s.niska}`}>{obraz}</div>}
         <div className={`${s.tresc} ${obraz ? s.warstwa : ""}`} data-tresc-wpisu={(obraz && wyzej) || undefined}>
           <div ref={blok} className={`${s.tytulowy} ${wyzej || obraz ? "" : s.zakladkowy}`}>
             <p className={s.nadtytul}>{nadtytul ?? "Południe"}</p>

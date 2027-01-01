@@ -33,7 +33,7 @@ export function Danie({ id }: { id: Id }) {
       tytul={t(danie.nazwa)}
       nadtytul={grupa}
       podTytulem={<Etykiety danie={danie} pozycja={pozycja} />}
-      wyzej="/restauracja"
+      karta="restauracja"
       obraz={
         danie.zdjecie && (
           <figure className={s.zdjecie}>

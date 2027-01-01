@@ -14,7 +14,7 @@ export function Klub() {
     <Ekran
       tytul={klub.nazwa}
       nadtytul="Propozycja"
-      wyzej="/restauracja"
+      wstecz="/restauracja"
       przypis="nie prowadzimy zapisów"
       obraz={
         <div className={`${w.scena} ${w.ceglana}`} aria-hidden="true">

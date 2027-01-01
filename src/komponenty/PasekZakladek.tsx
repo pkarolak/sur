@@ -4,9 +4,9 @@ import { BreadIcon, ForkKnifeIcon, PlantIcon, VinylRecordIcon, type Icon } from 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, type CSSProperties } from "react";
-import { przejdz, spokojnyRuch } from "@/nawigacja/przejscia";
-import { przygotujPowrotNaPoczatek, przygotujZakladke, useNawigacja } from "@/nawigacja/stan";
-import { ZAKLADKI, zakladkaAdresu, type IdZakladki } from "@/nawigacja/zakladki";
+import { kluczDuzego, przejdz, spokojnyRuch } from "@/nawigacja/przejscia";
+import { cofnij, przygotujZakladke, useNawigacja, zacznijPowrot, zamknijKarty } from "@/nawigacja/stan";
+import { ZAKLADKI, poczatekZakladki, zakladkaAdresu, type IdZakladki } from "@/nawigacja/zakladki";
 import s from "./PasekZakladek.module.css";
 
 const IKONY: Record<IdZakladki, Icon> = {
@@ -66,12 +66,31 @@ function useKropla(ktora: number) {
 export function PasekZakladek() {
   const sciezka = usePathname();
   const router = useRouter();
-  const { zakladka, ostatnie } = useNawigacja();
-  const aktywna = zakladkaAdresu(sciezka) ?? zakladka;
+  const { zakladka, ostatnie, karty, doPoczatku } = useNawigacja();
+  const aktywna = zakladka ?? zakladkaAdresu(sciezka);
   const ktora = ZAKLADKI.findIndex((z) => z.id === aktywna);
   const pasek = useMalyPrzyCzytaniu(sciezka);
   const kropla = useKropla(ktora);
   if (sciezka.startsWith("/zespol")) return null;
+
+  /** Dotknięcie zakładki zamyka otwarte karty. Własna zakładka odsłania przy tym swój początek. */
+  const przejdzDo = (id: IdZakladki) => {
+    const jest = id === aktywna;
+    const href = poczatekZakladki(id);
+    if (jest && sciezka === href) return window.scrollTo({ top: 0, behavior: spokojnyRuch() ? "instant" : "smooth" });
+    if (!zacznijPowrot()) return;
+    if (jest && doPoczatku) {
+      const karta = karty > 0;
+      return przejdz("wstecz", () => void cofnij(karta ? "zamkniecie" : "wstecz", href, doPoczatku), {
+        klucz: doPoczatku === 1 ? kluczDuzego() : undefined,
+        karta,
+      });
+    }
+    zamknijKarty((zastap) => {
+      przygotujZakladke(id);
+      router[zastap ? "replace" : "push"](jest ? href : ostatnie[id], { scroll: false });
+    });
+  };
 
   return (
     <nav ref={pasek} className={s.pasek} aria-label="Zakładki">
@@ -91,15 +110,7 @@ export function PasekZakladek() {
                 onClick={(e) => {
                   if (e.metaKey || e.ctrlKey || e.shiftKey) return;
                   e.preventDefault();
-                  if (!jest) {
-                    przygotujZakladke(id);
-                    router.push(ostatnie[id], { scroll: false });
-                  } else if (sciezka === href) {
-                    window.scrollTo({ top: 0, behavior: spokojnyRuch() ? "instant" : "smooth" });
-                  } else {
-                    przygotujPowrotNaPoczatek();
-                    przejdz("wstecz", () => router.push(href, { scroll: false }));
-                  }
+                  przejdzDo(id);
                 }}
               >
                 <Ikona size={24} weight={jest ? "fill" : "regular"} aria-hidden="true" />

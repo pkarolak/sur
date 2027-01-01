@@ -17,7 +17,7 @@ export function Przepis({ id }: { id: Id }) {
     <Ekran
       tytul={przepis.tytul}
       nadtytul="Przepis kuchni"
-      wyzej={`/gospodarstwo/${przepis.rosliny[0]}`}
+      karta="gospodarstwo"
       obraz={<div className={`${w.scena} ${w.polna}`}><Ksztalt nazwa="salatka" className={w.rysunekSceny} plan="10%" /></div>}
     >
       <p>{przepis.podpis}</p>

@@ -121,6 +121,43 @@
   }
 }
 
+/* Karta bez wspólnego rysunku wjeżdża w całości od dołu i tak samo zjeżdża. */
+[data-karta]:not([data-otwarcie])::view-transition-old(root),
+[data-karta]:not([data-otwarcie])::view-transition-new(root) {
+  transform-origin: 50% 40vh;
+  animation-duration: var(--ruch-otwarcie);
+  animation-timing-function: var(--krzywa-sprezyna-arkusz);
+}
+
+[data-karta][data-ruch="wglab"]:not([data-otwarcie])::view-transition-old(root) {
+  animation-name: w-glab-sceny;
+}
+
+[data-karta][data-ruch="wglab"]:not([data-otwarcie])::view-transition-new(root) {
+  animation-name: karta-wjezdza;
+}
+
+[data-karta][data-ruch="wstecz"]:not([data-otwarcie])::view-transition-old(root) {
+  z-index: 1;
+  animation-name: karta-zjezdza;
+}
+
+[data-karta][data-ruch="wstecz"]:not([data-otwarcie])::view-transition-new(root) {
+  animation-name: z-glebi-sceny;
+}
+
+@keyframes karta-wjezdza {
+  from {
+    transform: translateY(100vh);
+  }
+}
+
+@keyframes karta-zjezdza {
+  to {
+    transform: translateY(100vh);
+  }
+}
+
 ::view-transition-group(wspolny-rysunek) {
   z-index: 1;
 }
@@ -257,4 +294,49 @@
       opacity: 0.4;
     }
   }
+
+  @keyframes karta-wjezdza {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes karta-zjezdza {
+    to {
+      opacity: 0;
+    }
+  }
+}
+
+/* Karta ściągana palcem. Pod nią wychodzi z głębi ekran, z którego ją otwarto. */
+.kolumna[data-ciagnieta] {
+  border-radius: var(--zaokraglenie-arkusz) var(--zaokraglenie-arkusz) 0 0;
+  box-shadow: 0 -10px 30px -12px var(--kolor-glebia-cien);
+  overflow: clip;
+  user-select: none;
+}
+
+.pod-karta {
+  position: fixed;
+  inset: 0;
+  max-width: var(--wymiar-kolumna);
+  margin-inline: auto;
+  background: var(--kolor-tlo-ekran);
+  overflow: hidden;
+}
+
+.pod-karta > .kolumna {
+  transform-origin: 50% 40vh;
+  opacity: calc(0.2 + 0.8 * var(--ile, 0));
+  transform: scale(calc(0.94 + 0.06 * var(--ile, 0)));
+}
+
+.pod-karta[data-plynnie] > .kolumna {
+  transition:
+    opacity var(--ruch-ekran) var(--krzywa-ekran),
+    transform var(--ruch-ekran) var(--krzywa-ekran);
+}
+
+.pod-karta * {
+  animation: none !important;
 }

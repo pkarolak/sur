@@ -11,4 +11,7 @@ export type IdZakladki = (typeof ZAKLADKI)[number]["id"];
 export const zakladkaAdresu = (sciezka: string): IdZakladki | null =>
   ZAKLADKI.find((z) => sciezka === z.href || sciezka.startsWith(`${z.href}/`))?.id ?? null;
 
+/** Karta to wpis wewnątrz zakładki: danie, produkt, roślina, przepis, wieczór, karnet. Leży na ekranie, z którego ją otwarto. */
+export const czyKarta = (sciezka: string) => zakladkaAdresu(sciezka) !== null && !ZAKLADKI.some((z) => z.href === sciezka);
+
 export const poczatekZakladki = (id: IdZakladki) => ZAKLADKI.find((z) => z.id === id)!.href;

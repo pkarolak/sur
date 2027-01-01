@@ -4,7 +4,7 @@
  * żeby znacznik na pasku i szkło pozostały żywe.
  * Gdzie przeglądarka ich nie zna, `Ekran` animuje samo wejście. Przy ograniczonym ruchu zmiana jest od razu.
  */
-export type Ruch = "brak" | "wglab" | "wstecz" | "zakladka";
+export type Ruch = "brak" | "wglab" | "wstecz" | "otwarcie" | "zamkniecie" | "zakladka";
 
 const NAZWA = "wspolny-rysunek";
 /** Gdy nowy ekran się spóźnia, strona nie czeka na niego zamrożona. */
@@ -30,7 +30,7 @@ const znajdz = (klucz: string, duzy: boolean) =>
 
 export const kluczDuzego = () => document.querySelector<HTMLElement>("[data-wspolny][data-duzy]")?.dataset.wspolny;
 
-export function przejdz(ruch: "wglab" | "wstecz", nawiguj: () => void, klucz?: string) {
+export function przejdz(ruch: "wglab" | "wstecz", nawiguj: () => void, { klucz, karta }: { klucz?: string; karta?: boolean } = {}) {
   if (!saPrzejscia()) return nawiguj();
   const html = document.documentElement;
   const wglab = ruch === "wglab";
@@ -45,6 +45,7 @@ export function przejdz(ruch: "wglab" | "wstecz", nawiguj: () => void, klucz?: s
   html.dataset.ruch = ruch;
   delete html.dataset.wspolneZdjecie;
   delete html.dataset.otwarcie;
+  html.toggleAttribute("data-karta", !!karta);
   if (klucz) oznacz(znajdz(klucz, !wglab));
   if (oznaczone.length) html.dataset.otwarcie = "";
   const przejscie = document.startViewTransition(async () => {
@@ -75,6 +76,7 @@ export function przejdz(ruch: "wglab" | "wstecz", nawiguj: () => void, klucz?: s
     delete html.dataset.ruch;
     delete html.dataset.wspolneZdjecie;
     delete html.dataset.otwarcie;
+    delete html.dataset.karta;
     html.style.removeProperty("--kadr");
   });
 }
