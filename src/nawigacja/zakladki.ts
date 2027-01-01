@@ -9,7 +9,7 @@ export const ZAKLADKI = [
 export type IdZakladki = (typeof ZAKLADKI)[number]["id"];
 
 /** Zakładka Południe ma adres „/”, więc jej karty trzeba wymienić. */
-const KARTY_POLUDNIA = ["/mem-dnia", "/promocja-miesiaca"];
+const KARTY_POLUDNIA = ["/promocja-miesiaca"];
 
 /** Ulubione i klub nie mają własnej zakładki, dlatego zwracają null. */
 export const zakladkaAdresu = (sciezka: string): IdZakladki | null =>
@@ -19,7 +19,7 @@ export const zakladkaAdresu = (sciezka: string): IdZakladki | null =>
 
 export const czyPoczatekZakladki = (sciezka: string) => ZAKLADKI.some((z) => z.href === sciezka);
 
-/** Karta to wpis wewnątrz zakładki: danie, produkt, roślina, przepis, wieczór, karnet, mem. Leży na ekranie, z którego ją otwarto. */
+/** Karta to wpis wewnątrz zakładki: danie, produkt, roślina, przepis, wieczór, karnet. Leży na ekranie, z którego ją otwarto. */
 export const czyKarta = (sciezka: string) => zakladkaAdresu(sciezka) !== null && !czyPoczatekZakladki(sciezka);
 
 export const poczatekZakladki = (id: IdZakladki) => ZAKLADKI.find((z) => z.id === id)!.href;

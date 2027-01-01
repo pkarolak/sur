@@ -102,8 +102,13 @@ test.describe("arkusz idzie za palcem", () => {
     await palec(700, 500);
     await expect.poll(() => page.locator("dialog [data-tresc]").evaluate((e) => e.scrollTop)).toBeGreaterThan(20);
     await expect(arkusz(page)).toBeVisible();
-    await page.locator("dialog [data-tresc]").evaluate((e) => { e.scrollTop = 0; });
-    await page.waitForTimeout(300);
+    // Treść po puszczeniu jedzie jeszcze rozpędem.
+    const tresc = page.locator("dialog [data-tresc]");
+    await expect(async () => {
+      await tresc.evaluate((e) => { e.scrollTop = 0; });
+      await page.waitForTimeout(300);
+      expect(await tresc.evaluate((e) => e.scrollTop)).toBe(0);
+    }).toPass();
     await palec(300, 750);
     await expect(arkusz(page)).toBeHidden();
   });

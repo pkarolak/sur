@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Mem } from "@/ekrany/Mem";
+import { Memy } from "@/ekrany/Memy";
 
-export const metadata: Metadata = { title: "Mem dnia" };
+export const metadata: Metadata = { title: "Memy dnia" };
 
 export default function Strona() {
-  return <Mem />;
+  return <Memy />;
 }

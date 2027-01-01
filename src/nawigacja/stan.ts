@@ -177,6 +177,31 @@ export function cofnij(nowyRuch: Ruch, poziomWyzej: string, ile = 1): string | n
   return poziomWyzej;
 }
 
+/**
+ * Podgląd na pełnym ekranie ma w historii własny wpis pod tym samym adresem, więc powrót przeglądarki zamyka tylko jego.
+ * Wpis niesie identyfikator obrazka. Pola Next.js zostają, dzięki czemu router się nim nie zajmuje.
+ */
+type Podglad = (wskazany: string | undefined, odrazu: boolean) => void;
+let podglad: { reaguj: Podglad; adres: string } | null = null;
+
+export const otwartyPodglad = (): string | undefined => window.history.state?.podglad;
+export const dodajWpisPodgladu = (id: string) => window.history.pushState({ ...window.history.state, podglad: id }, "");
+export function ustawPodglad(reaguj: Podglad) {
+  const moj = { reaguj, adres: window.location.pathname };
+  podglad = moj;
+  return () => {
+    if (podglad === moj) podglad = null;
+  };
+}
+
+/** Czy powrót dotyczył tylko podglądu na tym samym ekranie. */
+export function odbierzPodglad(odrazu: boolean) {
+  if (!podglad || wlasnyPowrot || poPowrocie) return false;
+  const tenSam = window.location.pathname === podglad.adres && odczytajWpis()?.glebokosc === stan.glebokosc;
+  if (tenSam) podglad.reaguj(otwartyPodglad(), odrazu);
+  return tenSam;
+}
+
 /** Do kogo należy zdarzenie powrotu: do paska zakładek, do przycisku na ekranie czy do przeglądarki. */
 export function odbierzPowrot(): "pasek" | "ekran" | "przegladarka" {
   if (poPowrocie) {

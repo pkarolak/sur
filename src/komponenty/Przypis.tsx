@@ -46,9 +46,9 @@ export function Przypis({ stany, dopisek = "dane przykładowe" }: { stany?: Wybo
             </fieldset>
           )}
           <h3 className={s.podtytul}>Prawdziwe</h3>
-          <p>{t("Adres, telefon, godziny kuchni, sobotnie milongi i wejście za 25 zł, imiona zespołu i DJ-ów. Nazwy dań i ich zdjęcia, oprócz dwóch zup.")}</p>
+          <p>{t("Adres, telefon, godziny kuchni, sobotnie milongi i wejście za 25 zł, imiona zespołu i DJ-ów. Nazwy dań i ich zdjęcia, oprócz dwóch zup. Dzisiejszy mem.")}</p>
           <h3 className={s.podtytul}>Przykładowe</h3>
-          <p>{t("Zestaw dań na dziś i jutro, powitanie wzorowane na wpisie Południa, przerwa w kuchni, wypieki, stany w sklepie, uprawy, przepis i to, kto gra w którą sobotę.")}</p>
+          <p>{t("Zestaw dań na dziś i jutro, powitanie wzorowane na wpisie Południa, przerwa w kuchni, wypieki, stany w sklepie, uprawy, przepis i to, kto gra w którą sobotę. Sześć starszych memów to zdjęcia dań z Południa z dopisanym zdaniem.")}</p>
           <p>{t("Ceny dań są z wpisów Południa z różnych dni. Dorsz, ryba w tom-yum, szparagi, placki z cukinii, leniwe i knedle mają ceny podobnych dań. W sklepie prawdziwa jest tylko cena Tytki dobroci z pola.")}</p>
           <p>{t("Składy, alergeny i zdjęcia obu zup też są przykładowe.")}</p>
           <h3 className={s.podtytul}>Propozycje</h3>

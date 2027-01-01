@@ -36,11 +36,19 @@ Ten opis ma wystarczyć do zbudowania tych samych części w React Native albo F
 
 ## Karta wpisu
 
-- **Przeznaczenie:** danie, produkt, Tytka, roślina, przepis, wieczór, karnet, promocja miesiąca i mem dnia. Leży na ekranie, z którego ją otwarto.
+- **Przeznaczenie:** danie, produkt, Tytka, roślina, przepis, wieczór, karnet i promocja miesiąca. Leży na ekranie, z którego ją otwarto.
 - **Tokeny:** `zaokraglenie.arkusz`, `glebia.*`, `sprezyna.arkusz`, `ruch.otwarcie`.
 - **Zachowanie:** krzyżyk, ściągnięcie w dół, Escape i powrót przeglądarki robią to samo: odsłaniają ekran pod spodem, w tym samym miejscu i stanie. Karta otwarta z karty kładzie się na niej, a zaznaczona zakładka się nie zmienia. Karta otwarta z linku zamyka się do początku swojej zakładki.
 - **Ściąganie:** palcem od początku treści, myszą za zdjęcie albo rysunek. Zamyka po 28% wysokości ekranu albo przy szybkim ruchu, inaczej wraca.
 - **Czytnik ekranu:** przycisk „Zamknij”; po zamknięciu fokus trafia na treść odsłoniętego ekranu.
+
+## Podgląd obrazka
+
+- **Przeznaczenie:** mem na pełnym ekranie, ze strony Południe i z galerii „Memy dnia”.
+- **Tokeny:** `podglad.tlo`, `podglad.tekst`, `ruch.otwarcie`, `sprezyna.arkusz`, `szklo.*`.
+- **Wymiary:** obraz na środku, we własnych proporcjach, do 1024 szerokości. Galeria ma trzy kolumny kwadratów z odstępem 2.
+- **Zachowanie:** obraz wyrasta z miniatury i wraca do miniatury ostatnio oglądanego. Ruch w bok przechodzi do sąsiada po 40% szerokości albo przy szybkim ruchu, na końcach stawia opór. Zamyka krzyżyk, ściągnięcie w dół, Escape i powrót przeglądarki. Dotknięcie chowa i pokazuje krzyżyk z datą.
+- **Klawiatura i czytnik ekranu:** okno „Mem dnia”, strzałki w bok, przyciski „Nowszy mem” i „Starszy mem” widoczne po fokusie. Po zamknięciu fokus wraca na miniaturę.
 
 ## Przejścia między ekranami
 

@@ -105,6 +105,16 @@
         "$value": "{paleta.grafit.900}"
       }
     },
+    "podglad": {
+      "tlo": {
+        "$value": "{paleta.grafit.950}",
+        "$description": "Tło obrazka na pełnym ekranie"
+      },
+      "tekst": {
+        "$value": "{paleta.biel.0}",
+        "$description": "Data na tle podglądu"
+      }
+    },
     "powitanie": {
       "tlo": {
         "$value": "{paleta.terakota.75}",

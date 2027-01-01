@@ -38,6 +38,7 @@ export interface WypiekWidok {
 }
 
 export interface MemWidok {
+  id: Id;
   data: DataIso;
   obraz: Mem["obraz"];
 }
@@ -171,11 +172,9 @@ export function utworzWarstwe(zbior: Zbior, dzis: DataIso) {
     return { autor: znajdz(zbior.osoby, wpis.autor), tresc: wpis.tresc.replace("{zamkniecie}", g.przedzialy.at(-1)!.do), zakonczenie: wpis.zakonczenie };
   }
 
-  /** Najnowszy, więc w dzień bez wpisu zostaje poprzedni. */
-  function pobierzMem(): MemWidok | null {
-    const [mem] = zbior.memy.map((m) => ({ ...m, data: data(m.data) })).filter((m) => m.data <= dzis).sort((a, b) => b.data.localeCompare(a.data));
-    return mem ? { data: mem.data, obraz: mem.obraz } : null;
-  }
+  /** Od najnowszego. W dzień bez wpisu pierwszy jest więc poprzedni. */
+  const pobierzMemy = (): MemWidok[] =>
+    zbior.memy.map((m) => ({ id: m.id, data: data(m.data), obraz: m.obraz })).filter((m) => m.data <= dzis).sort((a, b) => b.data.localeCompare(a.data));
 
   function pobierzPromocje(): PromocjaWidok | null {
     for (const { tytul, sztuk, cena, ...p } of zbior.promocje) {
@@ -473,7 +472,7 @@ export function utworzWarstwe(zbior: Zbior, dzis: DataIso) {
     /** O tej godzinie pojawia się dzisiejsza karta, jeśli nie opublikowano jej wieczorem. */
     godzinaDzisiejszejKarty: ustawienia.godziny["ten-sam-dzien"].karta,
     pobierzPowitanie,
-    pobierzMem,
+    pobierzMemy,
     pobierzPromocje,
     pobierzKarte,
     pobierzDanie,

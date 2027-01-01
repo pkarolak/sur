@@ -1,4 +1,5 @@
 import type { Mem, Powitanie, Promocja } from "../typy";
+import { PRZYKLADOWE_MEMY } from "./memy";
 
 /** Wzorowane na wpisie Południa z ostatniego dnia 2026 roku. */
 export const powitania: Powitanie[] = [
@@ -11,7 +12,7 @@ export const powitania: Powitanie[] = [
   },
 ];
 
-/** Prawdziwy mem, nie przykład. */
+/** Dzisiejszy jest prawdziwy, starsze to przykłady. */
 export const memy: Mem[] = [
   {
     id: "mem-dzis",
@@ -24,6 +25,7 @@ export const memy: Mem[] = [
       wysokosc: 767,
     },
   },
+  ...PRZYKLADOWE_MEMY,
 ];
 
 /** Oferta przykładowa, w sklepie jej nie ma. */

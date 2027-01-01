@@ -1,0 +1,41 @@
+/* Nad odnośnikiem z nagłówka sekcji, który obejmuje całą sekcję. */
+.kafel,
+.pole {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+}
+
+.kafel {
+  border-radius: var(--zaokraglenie-arkusz);
+}
+
+.kafel img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
+/* Od brzegu do brzegu kolumny, jak w galerii telefonu. */
+.siatka {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  margin-inline: calc(-1 * var(--odstep-xl));
+}
+
+/* Podpis jest przy dolnej krawędzi, więc wysoki obrazek traci górę. `Podglad` liczy ruch z tego samego kadru. */
+.pole img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+
+.pole:focus-visible {
+  z-index: 3;
+}

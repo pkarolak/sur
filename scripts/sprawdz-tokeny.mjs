@@ -31,6 +31,7 @@ const PARY = [
   ["akcent-wcisniety", "akcent-tlo"],
   ["tekst-glowny", "powitanie-tlo"],
   ["tekst-drugi", "powitanie-tlo"],
+  ["podglad-tekst", "podglad-tlo"],
   ["stan-dostepny", "stan-dostepny-tlo"],
   ["stan-niedostepny", "stan-niedostepny-tlo"],
   ["tekst-na-akcencie", "akcent-podstawowy"],
@@ -76,7 +77,7 @@ for (const plik of globSync("src/**/*.{css,tsx,ts}")) {
   for (const m of tresc.matchAll(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/g)) bledy.push(`${plik}: kolor poza tokenami „${m[0]}”`);
 }
 const zdefiniowane = new Set([...css.matchAll(/--([\w-]+):/g)].map((m) => m[1]));
-const lokalne = new Set(["ton-tlo", "ton-tekst", "ton-drugi", "skad", "dokad", "kadr", "bok", "kolo", "znacznik", "kolumna", "nr", "dol", "plan", "ile", "szklo-kolor", "szklo-filtr"]);
+const lokalne = new Set(["ton-tlo", "ton-tekst", "ton-drugi", "skad", "dokad", "kadr", "bok", "kolo", "znacznik", "kolumna", "nr", "dol", "plan", "ile", "szklo-kolor", "szklo-filtr", "proporcje"]);
 for (const u of uzyte) if (!zdefiniowane.has(u) && !lokalne.has(u)) bledy.push(`użyty, a niezdefiniowany token --${u}`);
 
 if (bledy.length) {

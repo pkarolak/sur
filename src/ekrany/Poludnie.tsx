@@ -4,10 +4,10 @@ import { CookingPotIcon, MoonStarsIcon } from "@phosphor-icons/react";
 import { Suspense, type ReactNode } from "react";
 import { dane, dzienMiesiac, wDniu, type KartaWidok } from "@/dane";
 import { EkranZakladki } from "@/komponenty/EkranZakladki";
+import { GaleriaMemow } from "@/komponenty/GaleriaMemow";
 import { Sekcja } from "@/komponenty/Karta";
 import { KartaWyrozniona } from "@/komponenty/KartaWyrozniona";
 import { ObrazTango } from "@/komponenty/karnet/ObrazTango";
-import { ObrazMemu } from "@/komponenty/ObrazMemu";
 import { Ksztalt, Rysunek } from "@/komponenty/Rysunek";
 import { Stan } from "@/komponenty/Stan";
 import { Wiadomosc } from "@/komponenty/Wiadomosc";
@@ -108,7 +108,7 @@ function Oferty() {
 function Widok({ pora }: { pora: Pora }) {
   // Powitanie zaprasza do godziny zamknięcia, więc po niej już się nie pokazuje.
   const powitanie = pora === "dzien" || pora === "rano" ? dane.pobierzPowitanie() : null;
-  const mem = dane.pobierzMem();
+  const memy = dane.pobierzMemy();
   return (
     <EkranZakladki
       tytul="Południe"
@@ -120,9 +120,9 @@ function Widok({ pora }: { pora: Pora }) {
       {powitanie && <Wiadomosc {...powitanie} />}
       <WKarcie pora={pora} />
       <Oferty />
-      {mem && (
+      {memy.length > 0 && (
         <Sekcja tytul="Mem dnia" href="/mem-dnia">
-          <ObrazMemu obraz={mem.obraz} />
+          <GaleriaMemow memy={memy} />
         </Sekcja>
       )}
     </EkranZakladki>

@@ -1,0 +1,135 @@
+.okno {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  border: 0;
+  background: none;
+  color: var(--kolor-podglad-tekst);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.okno::backdrop {
+  background: none;
+}
+
+.tlo {
+  position: absolute;
+  inset: 0;
+  background: var(--kolor-podglad-tlo);
+}
+
+/* Palec prowadzi obrazek sam, bez przewijania strony pod spodem. */
+.scena {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.scena:active {
+  cursor: grabbing;
+}
+
+.tasma {
+  position: absolute;
+  inset: 0;
+}
+
+/* Otwarty obrazek stoi zawsze na zerze, a sąsiedzi obok niego, więc obrót telefonu niczego nie przesuwa. */
+.slajd {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform: translateX(calc(var(--nr) * (100% + 24px)));
+}
+
+.slajd img {
+  display: block;
+  width: min(100%, 1024px, calc(100dvh * var(--proporcje)));
+  height: auto;
+  background-size: cover;
+  -webkit-touch-callout: none;
+}
+
+.sterowanie {
+  transition: opacity var(--ruch-szybki);
+  pointer-events: none;
+}
+
+.sterowanie > * {
+  pointer-events: auto;
+}
+
+.okno[data-schowane] .sterowanie {
+  opacity: 0;
+}
+
+.okno[data-schowane] .sterowanie > * {
+  pointer-events: none;
+}
+
+.zamknij,
+.obok {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: var(--wymiar-dotyk);
+  height: var(--wymiar-dotyk);
+  border-radius: var(--zaokraglenie-pelne);
+  color: var(--kolor-tekst-glowny);
+}
+
+.zamknij {
+  top: calc(env(safe-area-inset-top) + var(--odstep-s));
+  left: max(var(--odstep-l), env(safe-area-inset-left));
+}
+
+/* Dla klawiatury i czytnika ekranu. Palcem i myszą obrazki się przesuwa. */
+.obok {
+  top: calc(50% - var(--wymiar-dotyk) / 2);
+}
+
+.obok:not(:focus-visible) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nowszy {
+  left: var(--odstep-l);
+}
+
+.starszy {
+  right: var(--odstep-l);
+}
+
+.okno :focus-visible {
+  border-radius: var(--zaokraglenie-pelne);
+  outline-color: var(--kolor-podglad-tekst);
+}
+
+.sterowanie > .data {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + var(--odstep-s) + var(--wymiar-dotyk) / 2);
+  left: 50%;
+  padding: var(--odstep-xs) var(--odstep-m);
+  border-radius: var(--zaokraglenie-pelne);
+  background: color-mix(in srgb, var(--kolor-podglad-tlo) 64%, transparent);
+  font: var(--typografia-drobny);
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .slajd img {
+    width: min(100%, 1024px, calc((100dvh - 128px) * var(--proporcje)));
+  }
+}

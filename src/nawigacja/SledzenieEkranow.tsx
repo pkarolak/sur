@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect } from "react";
 import { kluczDuzego, przejdz, saPrzejscia } from "./przejscia";
-import { odbierzPowrot, przygotujPowrot, ustawRuch, zamknietoKarte, zapiszEkran } from "./stan";
+import { odbierzPodglad, odbierzPowrot, przygotujPowrot, ustawRuch, zamknietoKarte, zapiszEkran } from "./stan";
 
 const useEfektUkladu = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
@@ -19,6 +19,7 @@ export function SledzenieEkranow() {
       if (e === powtorzone) return;
       // Drugie cofnięcie w trakcie pierwszego: czekające przejście i tak odczyta najnowszy wpis.
       if (czeka) return e.stopImmediatePropagation();
+      if (odbierzPodglad(e.hasUAVisualTransition === true)) return e.stopImmediatePropagation();
       const czyje = odbierzPowrot();
       if (czyje === "pasek") return e.stopImmediatePropagation();
       przygotujPowrot();

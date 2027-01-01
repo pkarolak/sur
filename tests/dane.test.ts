@@ -48,7 +48,7 @@ describe("strona Południe", () => {
 
   it("mem zostaje do następnego, a promocja kończy się z miesiącem", () => {
     const memy = zbiorPrzykladowy.memy.map((m) => ({ ...m, data: { za: -3 } }));
-    expect(warstwa({ memy }).pobierzMem()?.data).toBe("2027-01-02");
+    expect(warstwa({ memy }).pobierzMemy()[0].data).toBe("2027-01-02");
     const promocje = zbiorPrzykladowy.promocje.map((p) => ({ ...p, data: { data: "2027-01-10" } }));
     expect(warstwa({ promocje }, "2027-01-31").pobierzPromocje()).toMatchObject({ cena: 36, cenaOsobno: 48, doDnia: "2027-01-31" });
     expect(warstwa({ promocje }, "2027-02-01").pobierzPromocje()).toBeNull();
