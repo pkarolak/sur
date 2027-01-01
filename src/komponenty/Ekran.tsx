@@ -15,6 +15,8 @@ interface Wlasciwosci {
   nadtytul?: string;
   /** Adres o poziom wyżej. Jego obecność oznacza ekran szczegółów z przyciskiem wstecz. */
   wyzej?: string;
+  /** Oznaczenia pod tytułem. */
+  podTytulem?: ReactNode;
   /** Serduszko wpisu obok tytułu. */
   przyTytule?: ReactNode;
   /** Duży rysunek nad tytułem, od brzegu do brzegu. */
@@ -25,7 +27,7 @@ interface Wlasciwosci {
   children: ReactNode;
 }
 
-export function Ekran({ tytul, nadtytul, wyzej, przyTytule, obraz, stany, przypis, children }: Wlasciwosci) {
+export function Ekran({ tytul, nadtytul, wyzej, podTytulem, przyTytule, obraz, stany, przypis, children }: Wlasciwosci) {
   const router = useRouter();
   const naglowek = useRef<HTMLHeadingElement>(null);
   const blok = useRef<HTMLDivElement>(null);
@@ -90,6 +92,7 @@ export function Ekran({ tytul, nadtytul, wyzej, przyTytule, obraz, stany, przypi
           <div className={s.tytuly}>
             <p className={s.nadtytul}>{nadtytul ?? "Południe"}</p>
             <h1 className={s.tytul} ref={naglowek}>{tytul}</h1>
+            {podTytulem && <div className={s.podTytulem}>{podTytulem}</div>}
           </div>
           {przyTytule}
         </div>

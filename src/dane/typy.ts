@@ -100,8 +100,6 @@ export interface Danie extends Wpis {
   skladniki?: string[];
   /** Czego w składzie nie ma, choć musi być w daniu, np. „ciasta”. Dopełniacz, bo strona pisze „brakuje w nim…”. */
   brakuje?: string;
-  /** Linijka pod nazwą w menu, gdy kuchnia pisze ją inaczej niż listę składników. */
-  dopisek?: string;
   alergeny?: AlergenyDania;
   grupa: GrupaDania;
   cechy: CechaDania[];

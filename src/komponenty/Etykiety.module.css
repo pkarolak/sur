@@ -1,0 +1,35 @@
+.etykiety {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.etykiety li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--odstep-xs);
+  padding: 2px 10px;
+  border-radius: var(--zaokraglenie-pelne);
+  font: var(--typografia-drobny);
+  font-weight: 700;
+}
+
+.limit {
+  background: var(--kolor-etykieta-limit-tlo);
+  color: var(--kolor-etykieta-limit-tekst);
+}
+
+.ostatnie {
+  background: var(--kolor-etykieta-ostatnie-tlo);
+  color: var(--kolor-etykieta-ostatnie-tekst);
+}
+
+.jarskie {
+  background: var(--kolor-etykieta-jarskie-tlo);
+  color: var(--kolor-etykieta-jarskie-tekst);
+}
+
+.zwykla {
+  background: var(--kolor-etykieta-zwykla-tlo);
+  color: var(--kolor-etykieta-zwykla-tekst);
+}

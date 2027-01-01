@@ -19,6 +19,14 @@
   --kolor-stan-dostepny-tlo: #edf4ea;
   --kolor-stan-niedostepny: #6b5d50;
   --kolor-stan-niedostepny-tlo: #f3ece2;
+  --kolor-etykieta-limit-tlo: #ebc481;
+  --kolor-etykieta-limit-tekst: #2b2118;
+  --kolor-etykieta-ostatnie-tlo: #a63d1e;
+  --kolor-etykieta-ostatnie-tekst: #ffffff;
+  --kolor-etykieta-jarskie-tlo: #dcead8;
+  --kolor-etykieta-jarskie-tekst: #1f4b2b;
+  --kolor-etykieta-zwykla-tlo: #e9dfd1;
+  --kolor-etykieta-zwykla-tekst: #2b2118;
   --kolor-ceglana-tlo: #a63d1e;
   --kolor-ceglana-tekst: #ffffff;
   --kolor-ceglana-drugi: #f6ddd2;

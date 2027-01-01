@@ -21,6 +21,14 @@ abstract final class Tokeny {
   static const kolorStanDostepnyTlo = Color(0xFFEDF4EA);
   static const kolorStanNiedostepny = Color(0xFF6B5D50);
   static const kolorStanNiedostepnyTlo = Color(0xFFF3ECE2);
+  static const kolorEtykietaLimitTlo = Color(0xFFEBC481);
+  static const kolorEtykietaLimitTekst = Color(0xFF2B2118);
+  static const kolorEtykietaOstatnieTlo = Color(0xFFA63D1E);
+  static const kolorEtykietaOstatnieTekst = Color(0xFFFFFFFF);
+  static const kolorEtykietaJarskieTlo = Color(0xFFDCEAD8);
+  static const kolorEtykietaJarskieTekst = Color(0xFF1F4B2B);
+  static const kolorEtykietaZwyklaTlo = Color(0xFFE9DFD1);
+  static const kolorEtykietaZwyklaTekst = Color(0xFF2B2118);
   static const kolorCeglanaTlo = Color(0xFFA63D1E);
   static const kolorCeglanaTekst = Color(0xFFFFFFFF);
   static const kolorCeglanaDrugi = Color(0xFFF6DDD2);

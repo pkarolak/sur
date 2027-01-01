@@ -1,8 +1,9 @@
 "use client";
 
 import { Fragment } from "react";
-import { CECHY, dane, slowoUprawy, wielka, type Id, type PozycjaWidok } from "@/dane";
+import { dane, slowoUprawy, wielka, type Id, type PozycjaWidok } from "@/dane";
 import { Ekran } from "@/komponenty/Ekran";
+import { Etykiety } from "@/komponenty/Etykiety";
 import { Fakty } from "@/komponenty/Fakty";
 import { Lista, Sekcja, WierszOdnosnik } from "@/komponenty/Karta";
 import { Rysunek } from "@/komponenty/Rysunek";
@@ -20,6 +21,7 @@ const wKarcie = (pozycja: PozycjaWidok | undefined, kiedy: string) => {
 };
 
 const UWAGI = { LIMIT: "mała liczba porcji", OSTATNI: "ostatnie porcje", NOWOŚĆ: "nowość" };
+const uwaga = (p?: PozycjaWidok) => (p?.stan === "jest" && p.oznaczenie ? UWAGI[p.oznaczenie] : undefined);
 
 export function Danie({ id }: { id: Id }) {
   const { danie, grupa, dzis, jutro, zUpraw, alergeny } = dane.pobierzDanie(id)!;
@@ -32,7 +34,8 @@ export function Danie({ id }: { id: Id }) {
   return (
     <Ekran
       tytul={t(danie.nazwa)}
-      nadtytul={[grupa, ...danie.cechy.map((c) => CECHY[c])].join(", ")}
+      nadtytul={grupa}
+      podTytulem={<Etykiety danie={danie} pozycja={pozycja} />}
       wyzej="/restauracja"
       obraz={
         danie.zdjecie && (
@@ -127,9 +130,9 @@ export function Danie({ id }: { id: Id }) {
               {
                 nazwa: "Dziś",
                 wartosc: wKarcie(dzis, "dziś"),
-                dopisek: dzis?.stan === "jest" && dzis.oznaczenie && UWAGI[dzis.oznaczenie],
+                dopisek: uwaga(dzis),
               },
-              { nazwa: "Jutro", wartosc: wKarcie(jutro, "jutro"), dopisek: jutro && "może się zmienić" },
+              { nazwa: "Jutro", wartosc: wKarcie(jutro, "jutro"), dopisek: jutro && [uwaga(jutro), "może się zmienić"].filter(Boolean).join(", ") },
             ]}
           />
         </div>

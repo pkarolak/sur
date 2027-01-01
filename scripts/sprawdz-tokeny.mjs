@@ -34,6 +34,7 @@ const PARY = [
   ["tekst-na-akcencie", "akcent-podstawowy"],
   ["tekst-drugi", "tlo-otoczenie"],
   ["akcent-na-ciemnym", "nocna-tlo"],
+  ...["limit", "ostatnie", "jarskie", "zwykla"].map((e) => [`etykieta-${e}-tekst`, `etykieta-${e}-tlo`]),
   ...["ceglana", "zielona", "nocna"].flatMap((t) => [[`${t}-tekst`, `${t}-tlo`], [`${t}-drugi`, `${t}-tlo`]]),
 ];
 

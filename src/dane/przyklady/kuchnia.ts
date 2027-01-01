@@ -129,7 +129,10 @@ export const dania: Danie[] = [
     zdjecie: { plik: "ciasto-ze-sliwkami", alt: "Okrągłe ciasto z połówkami śliwek, jeszcze w tortownicy", zrodlo: "poludnie", kadr: 42 },
     skladniki: ["orzechy", "migdały", "śliwki"],
     brakuje: "reszty składników ciasta",
-    alergeny: wstepne(["orzechy", "orzechy"], ["orzechy", "migdały"]),
+    alergeny: wstepne(
+      ["orzechy", "orzechy", "Poza migdałami nie wiadomo jeszcze, jakie to orzechy. Mogą to być orzeszki ziemne."],
+      ["orzechy", "migdały"],
+    ),
   },
 ];
 

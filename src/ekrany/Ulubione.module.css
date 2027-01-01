@@ -1,3 +1,7 @@
+.etykiety:not(:empty) {
+  margin-block: 6px;
+}
+
 .maile {
   margin-bottom: var(--odstep-l);
   border: 0;

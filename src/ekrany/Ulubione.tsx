@@ -4,6 +4,7 @@ import { HeartIcon } from "@phosphor-icons/react";
 import { useSyncExternalStore } from "react";
 import { DOMYSLNY_TRYB_MAILI, dane, type TrybMaili, type TypUlubionego } from "@/dane";
 import { Ekran } from "@/komponenty/Ekran";
+import { Etykiety } from "@/komponenty/Etykiety";
 import { Lista, Sekcja, WierszOdnosnik } from "@/komponenty/Karta";
 import { Serduszko } from "@/komponenty/Serduszko";
 import { Stan } from "@/komponenty/Stan";
@@ -68,21 +69,25 @@ export function Ulubione() {
       {gotowe && grupy.map((g) => (
         <Sekcja key={g.typ} tytul={g.nazwa}>
           <Lista>
-            {g.wpisy.map((u) => (
-              <li key={u.id}>
-                <div className={p.wiersz}>
-                  {u.typ === "danie" && <ZdjecieDania danie={dane.pobierzDanie(u.id)!.danie} />}
-                  <div className={p.srodek}>
-                    <p className={p.nazwa}>
-                      {u.href ? <Odnosnik href={u.href} className={p.odnosnik}>{t(u.nazwa)}</Odnosnik> : t(u.nazwa)}
-                    </p>
-                    <p className={p.opis}><Stan jest={u.jest}>{u.stan}</Stan></p>
+            {g.wpisy.map((u) => {
+              const danie = u.typ === "danie" ? dane.pobierzDanie(u.id) : null;
+              return (
+                <li key={u.id}>
+                  <div className={p.wiersz}>
+                    {danie && <ZdjecieDania danie={danie.danie} />}
+                    <div className={p.srodek}>
+                      <p className={p.nazwa}>
+                        {u.href ? <Odnosnik href={u.href} className={p.odnosnik}>{t(u.nazwa)}</Odnosnik> : t(u.nazwa)}
+                      </p>
+                      {danie && <div className={s.etykiety}><Etykiety danie={danie.danie} pozycja={danie.dzis ?? danie.jutro} /></div>}
+                      <p className={p.opis}><Stan jest={u.jest}>{u.stan}</Stan></p>
+                    </div>
+                    <Serduszko typ={u.typ} id={u.id} nazwa={u.nazwa} />
                   </div>
-                  <Serduszko typ={u.typ} id={u.id} nazwa={u.nazwa} />
-                </div>
-                {u.typ === "danie" && <WyborMaili id={u.id} nazwa={u.nazwa} tryb={u.maile ?? DOMYSLNY_TRYB_MAILI} />}
-              </li>
-            ))}
+                  {u.typ === "danie" && <WyborMaili id={u.id} nazwa={u.nazwa} tryb={u.maile ?? DOMYSLNY_TRYB_MAILI} />}
+                </li>
+              );
+            })}
           </Lista>
         </Sekcja>
       ))}

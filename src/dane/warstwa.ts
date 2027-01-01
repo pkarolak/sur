@@ -2,7 +2,7 @@ import {
   dodajDni, dzienMiesiac, dzienTygodnia, naDate, najblizszy, nazwaDnia, roznicaDni, wielka,
 } from "./daty";
 import type {
-  Alergen, CechaDania, DataIso, Danie, Dj, Forma, Godzina, GrupaDania, GrupaProduktu, Id, KartaDnia, Miejsce, Osoba, Paczka,
+  Alergen, DataIso, Danie, Dj, Forma, Godzina, GrupaDania, GrupaProduktu, Id, KartaDnia, Miejsce, Osoba, Paczka,
   PozycjaKarty, Produkt, Przedzial, Przepis, Roslina, StanUprawy, TrybMaili, TypUlubionego,
   WydarzenieGospodarstwa, Zakres, Zbior,
 } from "./typy";
@@ -79,9 +79,6 @@ const GRUPY_DAN: { grupa: GrupaDania; nazwa: string }[] = [
   { grupa: "dania", nazwa: "Dania" },
   { grupa: "slodkie", nazwa: "Na słodko" },
 ];
-
-/** Wielkimi literami, tak jak we wpisach Południa. */
-export const CECHY: Record<CechaDania, string> = { jarskie: "JARSKIE", weganskie: "WEGAŃSKIE", ostre: "OSTRE" };
 
 const NAZWY_ALERGENOW: Record<Alergen, string> = {
   gluten: "gluten",

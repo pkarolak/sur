@@ -22,7 +22,6 @@
 .roslina {
   position: relative;
   color: var(--kolor-stan-dostepny);
-  font-weight: 600;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
@@ -94,40 +93,48 @@
 }
 
 .opis {
-  flex: 1 1 7rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 9rem;
+  gap: var(--odstep-s);
   min-width: 0;
+  min-height: 76px;
 }
 
 .nazwa {
-  font: var(--typografia-naglowek);
+  font: var(--typografia-tytul);
+  letter-spacing: var(--typografia-tytul-swiatlo);
+  overflow-wrap: break-word;
   text-wrap: pretty;
 }
 
-.skladniki,
-.cechy {
-  margin-top: 2px;
+/* Cena stoi przy dolnym brzegu wiersza, więc w krótkim wierszu równa się z dołem zdjęcia. */
+.dol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--odstep-s) var(--odstep-m);
+  margin-top: auto;
+}
+
+.lewa {
+  display: grid;
+  gap: var(--odstep-xs);
+  min-width: 0;
   color: var(--kolor-tekst-drugi);
+  font: var(--typografia-drobny);
+  font-variant-numeric: tabular-nums;
+}
+
+.pora {
   font: var(--typografia-pomocniczy);
-  text-wrap: pretty;
-}
-
-/* Pełny skład jest na stronie dania. */
-.skrot {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
-
-.cechy {
-  color: var(--kolor-tekst-glowny);
+  font-variant-numeric: tabular-nums;
 }
 
 .prawa {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--odstep-s);
-  flex: none;
   margin-left: auto;
 }
 
@@ -137,7 +144,10 @@
 }
 
 .ceny {
-  text-align: right;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 var(--odstep-m);
 }
 
 .cena {
@@ -150,12 +160,6 @@
   margin-right: 6px;
   color: var(--kolor-tekst-drugi);
   font: var(--typografia-drobny);
-  font-variant-numeric: tabular-nums;
-}
-
-.pod {
-  color: var(--kolor-tekst-drugi);
-  font: var(--typografia-pomocniczy);
   font-variant-numeric: tabular-nums;
 }
 

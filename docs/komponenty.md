@@ -68,6 +68,24 @@ Ten opis ma wystarczyć do zbudowania tych samych części w React Native albo F
 - **Zachowanie:** cały wiersz otwiera ekran wpisu, serduszko działa osobno. Przy daniu po lewej jest kwadratowa miniatura zdjęcia 76 × 76 z `zaokraglenie.etykieta`, na każdej liście ta sama. Po dotknięciu rośnie do dużego zdjęcia 4:3, bez rozciągania. Przy dużym tekście dane schodzą pod nazwę i zostają po prawej.
 - **Czytnik ekranu:** lista z liczbą pozycji; odnośnik ma nazwę wpisu, a potem czytany jest opis i stan.
 
+## Wiersz dania w menu
+
+- **Przeznaczenie:** danie na karcie na dziś albo jutro. Nazwa jest najmocniejsza, a składu tu nie ma.
+- **Tokeny:** `typografia.tytul` (nazwa), `typografia.naglowek` (cena), `typografia.drobny` i `tekst.drugi` (wielkość porcji, uprawy).
+- **Wymiary:** miniatura 76, obok nazwa na całą szerokość. Pod nazwą po lewej etykiety i uprawy, po prawej cena i serce.
+- **Stany:** zwykły, wciśnięty, od godziny, wyprzedany (przekreślona nazwa i cena, słowo „wyprzedane”, bez LIMIT i OSTATNIE PORCJE).
+- **Zachowanie:** dwie wielkości porcji stoją obok siebie, a gdy brakuje miejsca, jedna pod drugą. Gdy etykiety się nie mieszczą, cena schodzi niżej i zostaje po prawej. Przy bardzo dużym tekście nazwa schodzi pod miniaturę.
+- **Czytnik ekranu:** nazwa, etykiety, uprawy, cena, przełącznik „Ulubione”.
+
+## Etykieta dania
+
+- **Przeznaczenie:** LIMIT, OSTATNIE PORCJE, JARSKIE i pozostałe oznaczenia. Wszędzie wygląda tak samo: w menu, na stronie dania i w Ulubionych.
+- **Tokeny:** `etykieta.limit-*` (bursztynowa), `etykieta.ostatnie-*` (czerwona), `etykieta.jarskie-*` (zielona), `etykieta.zwykla-*` (NOWOŚĆ i OSTRE); `typografia.drobny` pogrubiona, `zaokraglenie.pelne`.
+- **Wymiary:** wnętrze 2 × 10, odstęp między etykietami 6. Liść przy JARSKIE i WEGAŃSKIE rośnie z tekstem.
+- **Stany:** brak. Najpierw stoi oznaczenie dnia, potem cechy dania.
+- **Zachowanie:** nie reaguje na dotyk, etykiety się zawijają.
+- **Czytnik ekranu:** lista słów, liść jest pomijany.
+
 ## Stan
 
 - **Przeznaczenie:** dostępność jednym słowem, np. „dostępny”, „brak”, „rośnie”.

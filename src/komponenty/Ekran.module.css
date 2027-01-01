@@ -122,6 +122,10 @@
   min-width: 0;
 }
 
+.podTytulem:not(:empty) {
+  margin-top: var(--odstep-m);
+}
+
 .nadtytul {
   font: var(--typografia-pomocniczy);
   color: var(--kolor-tekst-drugi);

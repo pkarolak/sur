@@ -2,8 +2,9 @@
 
 import { ArrowDownIcon, CookingPotIcon, MoonStarsIcon } from "@phosphor-icons/react";
 import { Suspense } from "react";
-import { CECHY, dane, pelnaData, wDniu, type KartaWidok, type KtoryDzien, type Oznaczenie, type PozycjaWidok } from "@/dane";
+import { dane, pelnaData, wDniu, type KartaWidok, type KtoryDzien, type PozycjaWidok } from "@/dane";
 import { EkranZakladki } from "@/komponenty/EkranZakladki";
+import { Etykiety } from "@/komponenty/Etykiety";
 import { GodzinyKuchni } from "@/komponenty/GodzinyKuchni";
 import { Lista, Sekcja } from "@/komponenty/Karta";
 import { Serduszko } from "@/komponenty/Serduszko";
@@ -26,14 +27,10 @@ const LISTA_STANOW = [
   { id: "zamkniete", nazwa: "Dzień wolny" },
 ];
 
-/** Wielkimi literami, tak jak we wpisach Południa. */
-const OZNACZENIA: Record<Oznaczenie, string> = { LIMIT: "LIMIT", OSTATNI: "OSTATNIE PORCJE", NOWOŚĆ: "NOWOŚĆ" };
-
 function Pozycja({ pozycja, dzien }: { pozycja: PozycjaWidok; dzien: KtoryDzien }) {
-  const { danie, cena, wielkosc, druga, oznaczenie, odGodziny, zUpraw } = pozycja;
+  const { danie, cena, wielkosc, druga, odGodziny, zUpraw } = pozycja;
   const wyprzedane = pozycja.stan === "wyprzedane";
-  const cechy = [...danie.cechy.map((c) => CECHY[c]), oznaczenie && !wyprzedane && OZNACZENIA[oznaczenie]].filter(Boolean).join(", ");
-  const sklad = danie.dopisek ?? danie.skladniki?.join(", ");
+  const ceny = [...(cena === undefined ? [] : [{ cena, wielkosc }]), ...(druga ? [druga] : [])];
   return (
     <li id={`${dzien}-${danie.id}`} className={`${s.pozycja} ${wyprzedane ? s.wyprzedana : ""}`}>
       <ZdjecieDania danie={danie} />
@@ -41,37 +38,34 @@ function Pozycja({ pozycja, dzien }: { pozycja: PozycjaWidok; dzien: KtoryDzien 
         <h4 className={s.nazwa}>
           <Odnosnik href={`/restauracja/${danie.id}`} className={s.odnosnik}>{t(danie.nazwa)}</Odnosnik>
         </h4>
-        {sklad && <p className={`${s.skladniki} ${s.skrot}`}>{t(sklad)}</p>}
-        {cechy && <p className={s.cechy}>{cechy}</p>}
-        {zUpraw.length > 0 && (
-          <p className={s.skladniki}>
-            z&nbsp;upraw:{" "}
-            {zUpraw.map((r, i) => (
-              <span key={r.id}>
-                {i > 0 && ", "}
-                <Odnosnik href={`/gospodarstwo/${r.id}`} className={s.roslina}>{r.nazwa.toLowerCase()}</Odnosnik>
-              </span>
-            ))}
-          </p>
-        )}
-      </div>
-      <div className={s.prawa}>
-        <div className={s.ceny}>
-          {cena !== undefined && (
-            <p className={s.cena}>
-              {wielkosc && <small>{wielkosc}</small>}
-              {zloty(cena)}
-            </p>
-          )}
-          {druga && (
-            <p className={s.cena}>
-              <small>{druga.wielkosc}</small>
-              {zloty(druga.cena)}
-            </p>
-          )}
-          {wyprzedane ? <p className={s.pod}>wyprzedane</p> : odGodziny && <p className={s.pod}>{`od ${odGodziny}`}</p>}
+        <div className={s.dol}>
+          <div className={s.lewa}>
+            <Etykiety danie={danie} pozycja={pozycja} />
+            {wyprzedane ? <p className={s.pora}>wyprzedane</p> : odGodziny && <p className={s.pora}>{`od ${odGodziny}`}</p>}
+            {zUpraw.length > 0 && (
+              <p>
+                z&nbsp;upraw:{" "}
+                {zUpraw.map((r, i) => (
+                  <span key={r.id}>
+                    {i > 0 && ", "}
+                    <Odnosnik href={`/gospodarstwo/${r.id}`} className={s.roslina}>{r.nazwa.toLowerCase()}</Odnosnik>
+                  </span>
+                ))}
+              </p>
+            )}
+          </div>
+          <div className={s.prawa}>
+            <div className={s.ceny}>
+              {ceny.map((c) => (
+                <p key={c.cena} className={s.cena}>
+                  {c.wielkosc && <small>{c.wielkosc}</small>}
+                  {zloty(c.cena)}
+                </p>
+              ))}
+            </div>
+            <Serduszko typ="danie" id={danie.id} nazwa={danie.nazwa} />
+          </div>
         </div>
-        <Serduszko typ="danie" id={danie.id} nazwa={danie.nazwa} />
       </div>
     </li>
   );

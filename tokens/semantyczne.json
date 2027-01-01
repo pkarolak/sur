@@ -104,6 +104,36 @@
         "$value": "{paleta.piasek.100}"
       }
     },
+    "etykieta": {
+      "limit-tlo": {
+        "$value": "{paleta.ochra.300}",
+        "$description": "LIMIT"
+      },
+      "limit-tekst": {
+        "$value": "{paleta.sepia.900}"
+      },
+      "ostatnie-tlo": {
+        "$value": "{paleta.terakota.600}",
+        "$description": "OSTATNIE PORCJE"
+      },
+      "ostatnie-tekst": {
+        "$value": "{paleta.biel.0}"
+      },
+      "jarskie-tlo": {
+        "$value": "{paleta.zielen.100}",
+        "$description": "JARSKIE i WEGAŃSKIE, z ikoną liścia"
+      },
+      "jarskie-tekst": {
+        "$value": "{paleta.zielen.800}"
+      },
+      "zwykla-tlo": {
+        "$value": "{paleta.piasek.200}",
+        "$description": "Pozostałe oznaczenia"
+      },
+      "zwykla-tekst": {
+        "$value": "{paleta.sepia.900}"
+      }
+    },
     "ceglana": {
       "tlo": {
         "$value": "{paleta.terakota.600}",

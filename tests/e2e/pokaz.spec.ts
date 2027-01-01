@@ -384,3 +384,46 @@ test("wstęp dnia jest wiadomością z jednym podpisem i mieści długi tekst", 
   });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
+
+test("menu nie pokazuje składu, a etykiety są takie same na każdym ekranie", async ({ page }) => {
+  const wyglad = async (adres: string, tekst: string) => {
+    await page.goto(adres, { waitUntil: "networkidle" });
+    const etykieta = page.getByRole("main").getByRole("listitem").filter({ hasText: new RegExp(`^${tekst}$`) }).first();
+    await expect(etykieta).toBeVisible();
+    await expect(etykieta.locator("svg")).toHaveCount(tekst === "JARSKIE" ? 1 : 0);
+    return etykieta.evaluate((e) => {
+      const { backgroundColor, color, font, padding, height } = getComputedStyle(e);
+      return { backgroundColor, color, font, padding, height };
+    });
+  };
+  await page.goto("/restauracja?stan=wieczor");
+  await expect(page.getByRole("heading", { name: "Knedle ze śliwkami" })).toBeVisible();
+  await expect(page.getByRole("main")).not.toContainText(/redukcja cynamonowa|boczek|mozzarella/);
+  await expect(page.getByText(/^Skład i\salergeny są na stronie dania/)).toBeVisible();
+  await page.evaluate(() =>
+    localStorage.setItem("poludnie.ulubione.v1", JSON.stringify(["makaron-carbonara", "dorsz-w-pesto", "placki-ziemniaczane"].map((id) => ({ typ: "danie", id })))),
+  );
+  for (const [id, tekst] of [["makaron-carbonara", "OSTATNIE PORCJE"], ["dorsz-w-pesto", "LIMIT"], ["placki-ziemniaczane", "JARSKIE"]]) {
+    const wMenu = await wyglad("/restauracja", tekst);
+    expect(await wyglad(`/restauracja/${id}`, tekst)).toEqual(wMenu);
+    expect(await wyglad("/ulubione", tekst)).toEqual(wMenu);
+  }
+});
+
+test("wiersz dania z dwiema etykietami zawija się, a cena zostaje w kolumnie", async ({ page }) => {
+  for (const [szerokosc, tekst] of [[390, "100%"], [320, "106.25%"], [390, "200%"]] as const) {
+    await page.setViewportSize({ width: szerokosc, height: 844 });
+    await page.goto("/restauracja", { waitUntil: "networkidle" });
+    const wiersz = page.locator("#dzis-placki-ziemniaczane");
+    await wiersz.evaluate((e, rozmiar) => {
+      document.documentElement.style.fontSize = rozmiar;
+      e.querySelector("ul")!.prepend(document.querySelector("#dzis-makaron-carbonara ul li")!.cloneNode(true));
+    }, tekst);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(szerokosc);
+    const prawy = async (id: string) => {
+      const r = (await page.locator(`#dzis-${id}`).getByText(/^\d+\szł$/).boundingBox())!;
+      return Math.round(r.x + r.width);
+    };
+    expect(await prawy("placki-ziemniaczane")).toBe(await prawy("kao-pad"));
+  }
+});

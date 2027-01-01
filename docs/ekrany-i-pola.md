@@ -4,7 +4,7 @@ Nazwy pól są w `src/dane/typy.ts`. Ważny komunikat (`dzien`, `od`, `do`, `tre
 
 | Ekran | Adres | Pola |
 | --- | --- | --- |
-| Restauracja | `/restauracja` | karta dnia: `data`, `stan`, `ostatniaZmiana`, `wstep`, `zNaszychUpraw`; pozycja: `cena`, `wielkosc`, `druga`, `oznaczenie`, `odGodziny`, `stan`; danie: `nazwa`, `zdjecie`, `dopisek` albo `skladniki`, `grupa`, `cechy`, `rosliny`; godziny kuchni; godzina publikacji karty |
+| Restauracja | `/restauracja` | karta dnia: `data`, `stan`, `ostatniaZmiana`, `wstep`, `zNaszychUpraw`; pozycja: `cena`, `wielkosc`, `druga`, `oznaczenie`, `odGodziny`, `stan`; danie: `nazwa`, `zdjecie`, `grupa`, `cechy`, `rosliny`; godziny kuchni; godzina publikacji karty |
 | Danie | `/restauracja/[danie]` | danie: `nazwa`, `zdjecie`, `skladniki`, `brakuje`, `alergeny`, `cechy`, `cena`, `rosliny`; pozycja w karcie na dziś i jutro: `cena`, `wielkosc`, `druga`, `oznaczenie`, `odGodziny`, `stan` |
 | Sklep | `/sklep` | produkt: `nazwa`, `opis`, `grupa`, `cena`, `dostepny`, `uwaga`; lista wypieków: `data`, `stan`, `ostatniaZmiana`, `wypieki`; paczka: `nazwa`, `zawartosc`, `cena`, `przyklad`; godziny sklepu: `wyjatki` |
 | Produkt | `/sklep/[produkt]` | pola produktu, `roslina`, najbliższy `zbior` uprawy |
@@ -30,9 +30,9 @@ Pole `forma` (rodzaj gramatyczny) nie jest treścią. Służy do odmiany: „dos
 
 - `wstep` pisze konkretna osoba o swoim dniu. Nie wylicza dań, od tego jest karta. Pole `autor` wskazuje osobę z zespołu, a imię i awatar strona bierze od niej.
 - Awatar to `osoba.zdjecie`: kwadrat 120 × 120 px w WebP, bez metadanych, w `public/zdjecia/osoby`. Większy oryginał zostaje poza repozytorium. Bez zdjęcia awatar pokazuje inicjał.
-- Danie nie ma opisu. Pod nazwą stoją same `skladniki`, małą literą, po przecinku.
+- Danie nie ma opisu. Na jego stronie stoją same `skladniki`, małą literą, po przecinku. W menu ich nie ma.
 - Opis produktu i rośliny to też krótki rzeczowy wiersz. Gdy nie ma czego podać, zostaje pusty.
-- JARSKIE, LIMIT i pozostałe oznaczenia są pisane tak jak we wpisach Południa.
+- JARSKIE, LIMIT i pozostałe oznaczenia są pisane tak jak we wpisach Południa. W menu, na stronie dania i w Ulubionych to te same kolorowe etykiety.
 
 ## Zdjęcie dania
 
