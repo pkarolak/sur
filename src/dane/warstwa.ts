@@ -164,11 +164,11 @@ export function utworzWarstwe(zbior: Zbior, dzis: DataIso) {
   const jutroJestPublikowane = ustawienia.tryb === "dzien-wczesniej";
 
   /** W dzień wolny nie ma godziny do wstawienia, więc powitania też nie ma. */
-  function pobierzPowitanie(): { autor: Osoba; tresc: string } | null {
+  function pobierzPowitanie(): { autor: Osoba; tresc: string; zakonczenie?: string } | null {
     const wpis = zbior.powitania.find((p) => data(p.data) === dzis);
     const g = godzinyDnia("kuchnia", dzis);
     if (!wpis || !g || g.zamkniete) return null;
-    return { autor: znajdz(zbior.osoby, wpis.autor), tresc: wpis.tresc.replace("{zamkniecie}", g.przedzialy.at(-1)!.do) };
+    return { autor: znajdz(zbior.osoby, wpis.autor), tresc: wpis.tresc.replace("{zamkniecie}", g.przedzialy.at(-1)!.do), zakonczenie: wpis.zakonczenie };
   }
 
   /** Najnowszy, więc w dzień bez wpisu zostaje poprzedni. */

@@ -186,9 +186,9 @@ Ten opis ma wystarczyć do zbudowania tych samych części w React Native albo F
 ## Wiadomość dnia
 
 - **Przeznaczenie:** kilka zdań od osoby z zespołu na stronie Południe. To najmocniejszy tekst na tym ekranie.
-- **Tokeny:** `nocna.*` (dymek), `zaokraglenie.arkusz`; imię `typografia.naglowek`; inicjał `akcent.tlo` i `akcent.podstawowy`.
-- **Wymiary:** dymek na całą szerokość treści, wnętrze 24, tekst 1,25rem średniej grubości. Zdjęcie 56 i imię stoją w dymku pod tekstem, jak podpis.
-- **Stany:** ze zdjęciem, z inicjałem. Dymek rośnie z tekstem.
+- **Tokeny:** `powitanie.tlo`, `tekst.glowny`, `tekst.drugi` (pożegnanie), `zaokraglenie.arkusz`; inicjał `tlo.karta` i `akcent.podstawowy`.
+- **Wymiary:** wnętrze i odstęp między treścią a podpisem 24. Treść 22/30. W podpisie awatar 64, odstęp 16, pożegnanie 15/20 i imię 20/24, wyśrodkowane do awatara.
+- **Stany:** ze zdjęciem albo z inicjałem, z pożegnaniem albo bez. Dymek rośnie z tekstem.
 - **Zachowanie:** nie jest przyciskiem i nie ma animacji.
 - **Czytnik ekranu:** najpierw treść, potem imię. Awatar jest pomijany.
 

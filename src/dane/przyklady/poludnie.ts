@@ -6,7 +6,8 @@ export const powitania: Powitanie[] = [
     id: "powitanie-dzis",
     autor: "kamila",
     data: { za: 0 },
-    tresc: "Lecę na śniadanko, a Was zapraszam do Południa do godziny... hmm, Fabri mówi, że do {zamkniecie}. Ale zobaczymy.\nŚciskam Was",
+    tresc: "Lecę na śniadanko, a Was zapraszam do Południa do godziny... hmm, Fabri mówi, że do {zamkniecie}. Ale zobaczymy.",
+    zakonczenie: "Ściskam Was",
   },
 ];
 

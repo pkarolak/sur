@@ -1,40 +1,54 @@
-/* Najmocniejszy tekst na stronie startowej. Ciaśniejszy lewy dolny róg, przy autorze, zastępuje ogonek. */
+/* Ciepła karteczka. Odstępy są wielokrotnością 8, a wiersze 4. Ciaśniejszy róg przy autorze zastępuje ogonek. */
 .dymek {
+  display: grid;
+  gap: var(--odstep-xl);
   margin-top: var(--odstep-l);
-  padding: var(--odstep-xl) var(--odstep-xl) 20px;
+  padding: var(--odstep-xl);
   border-radius: var(--zaokraglenie-arkusz) var(--zaokraglenie-arkusz) var(--zaokraglenie-arkusz) var(--odstep-s);
-  background: var(--kolor-nocna-tlo);
-  color: var(--kolor-nocna-tekst);
+  background: var(--kolor-powitanie-tlo);
 }
 
+/* 22/30 */
 .tresc {
-  font-size: 1.25rem;
-  font-weight: 500;
-  line-height: 1.35;
-  letter-spacing: var(--typografia-tytul-swiatlo);
+  max-width: 34ch;
+  font-size: 1.2941rem;
+  font-weight: 450;
+  line-height: 1.3636;
+  letter-spacing: -0.012em;
   white-space: pre-line;
   overflow-wrap: anywhere;
   text-wrap: pretty;
 }
 
 .podpis {
-  display: flex;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: var(--odstep-l);
   align-items: center;
-  gap: var(--odstep-m);
-  margin-top: var(--odstep-l);
-  font: var(--typografia-naglowek);
+}
+
+/* 15/20 */
+.zakonczenie {
+  color: var(--kolor-tekst-drugi);
+  font: var(--typografia-pomocniczy);
+}
+
+/* 20/24 */
+.imie {
+  font-size: 1.1765rem;
+  font-weight: 600;
+  line-height: 1.2;
 }
 
 .awatar {
   display: grid;
-  flex: none;
   place-items: center;
-  width: 56px;
-  height: 56px;
+  width: 64px;
+  height: 64px;
   border-radius: var(--zaokraglenie-pelne);
-  background: var(--kolor-akcent-tlo);
+  background: var(--kolor-tlo-karta);
   color: var(--kolor-akcent-podstawowy);
   /* Koło ma stały rozmiar, więc litera też. */
-  font: 600 23px/1 var(--kroj-systemowy);
+  font: 600 26px/1 var(--kroj-systemowy);
   object-fit: cover;
 }

@@ -29,6 +29,8 @@ const PARY = [
   ...["tekst-glowny", "tekst-drugi", "akcent-podstawowy", "stan-dostepny", "stan-niedostepny"].flatMap((t) => TLA.map((tlo) => [t, tlo])),
   ["akcent-podstawowy", "akcent-tlo"],
   ["akcent-wcisniety", "akcent-tlo"],
+  ["tekst-glowny", "powitanie-tlo"],
+  ["tekst-drugi", "powitanie-tlo"],
   ["stan-dostepny", "stan-dostepny-tlo"],
   ["stan-niedostepny", "stan-niedostepny-tlo"],
   ["tekst-na-akcencie", "akcent-podstawowy"],

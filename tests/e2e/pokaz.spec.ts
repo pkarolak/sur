@@ -424,7 +424,8 @@ test("powitanie jest wiadomością z jednym podpisem i mieści długi tekst", as
   const wiadomosc = page.getByRole("figure", { name: "Kamila" });
   await expect(wiadomosc).toBeVisible();
   await expect(wiadomosc.getByText("Kamila")).toHaveCount(1);
-  await expect(wiadomosc.getByRole("blockquote")).toContainText(/Ale zobaczymy\.\nŚciskam Was$/);
+  await expect(wiadomosc.getByRole("blockquote")).toHaveText(/Ale zobaczymy\.$/);
+  await expect(wiadomosc.getByText("Ściskam Was", { exact: true })).toBeVisible();
   await wiadomosc.getByRole("blockquote").evaluate((e) => {
     document.documentElement.style.fontSize = "200%";
     e.textContent = `${e.textContent} ${"bardzodlugieslowo".repeat(6)} `.repeat(4);

@@ -105,6 +105,12 @@
         "$value": "{paleta.grafit.900}"
       }
     },
+    "powitanie": {
+      "tlo": {
+        "$value": "{paleta.terakota.75}",
+        "$description": "Karteczka z powitaniem na stronie Południe"
+      }
+    },
     "ceglana": {
       "tlo": {
         "$value": "{paleta.terakota.600}",

@@ -142,6 +142,8 @@ export interface Powitanie extends Wpis {
   autor: Id;
   data: DzienWpisu;
   tresc: string;
+  /** Pożegnanie. Stoi w podpisie, nad imieniem. */
+  zakonczenie?: string;
 }
 
 /** Gotowy obrazek z podpisem w środku. Pliki leżą w `public/zdjecia/memy` w szerokościach 640 i 1024. */

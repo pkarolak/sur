@@ -6,18 +6,21 @@ import s from "./Wiadomosc.module.css";
 const Awatar = ({ osoba }: { osoba: Osoba }) =>
   osoba.zdjecie ? (
     // eslint-disable-next-line @next/next/no-img-element
-    <img className={s.awatar} src={`/zdjecia/osoby/${osoba.zdjecie}.webp`} width={56} height={56} alt="" />
+    <img className={s.awatar} src={`/zdjecia/osoby/${osoba.zdjecie}.webp`} width={64} height={64} alt="" />
   ) : (
     <span className={s.awatar} aria-hidden="true">{[...osoba.imie][0]}</span>
   );
 
-/** Kilka zdań od osoby z zespołu. Zdjęcie i imię są w dymku pod tekstem, jak podpis pod listem. */
-export const Wiadomosc = ({ autor, tresc }: { autor: Osoba; tresc: string }) => (
+/** Kilka zdań od osoby z zespołu, jak karteczka: najpierw treść, pod nią zdjęcie i podpis. */
+export const Wiadomosc = ({ autor, tresc, zakonczenie }: { autor: Osoba; tresc: string; zakonczenie?: string }) => (
   <figure className={s.dymek}>
     <blockquote className={s.tresc}>{t(tresc)}</blockquote>
     <figcaption className={s.podpis}>
       <Awatar osoba={autor} />
-      <span>{autor.imie}</span>
+      <div>
+        {zakonczenie && <p className={s.zakonczenie}>{t(zakonczenie)}</p>}
+        <p className={s.imie}>{autor.imie}</p>
+      </div>
     </figcaption>
   </figure>
 );

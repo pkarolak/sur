@@ -24,6 +24,7 @@ export const tokeny = {
   "kolorEtykietaJarskieTekst": "#1f4b2b",
   "kolorEtykietaZwyklaTlo": "#dcdfd9",
   "kolorEtykietaZwyklaTekst": "#1b1e1a",
+  "kolorPowitanieTlo": "#f9e5da",
   "kolorCeglanaTlo": "#a63d1e",
   "kolorCeglanaTekst": "#ffffff",
   "kolorCeglanaDrugi": "#f6ddd2",
