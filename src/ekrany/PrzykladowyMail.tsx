@@ -12,12 +12,12 @@ export function PrzykladowyMail() {
   const danie = dane.pobierzKarte("jutro")!.grupy.flatMap((g) => g.pozycje).find((p) => p.danie.id === "poledwiczka-z-salata")!;
   const wypiek = dane.pobierzWypieki("jutro")!.wypieki.find((x) => x.produkt.id === "chachalki")!;
   const dymka = dane.stanUlubionego("roslina", "dymka")!;
-  const mila = dane.stanUlubionego("dj", "mila")!;
+  const dj = dane.stanUlubionego("dj", "m-and-ms")!;
   const pozycje = [
     { href: `/restauracja?stan=wieczor#jutro-${danie.danie.id}`, nazwa: danie.danie.nazwa, prawa: zloty(danie.cena) },
     { href: `/sklep/${wypiek.produkt.id}`, nazwa: wypiek.produkt.nazwa, prawa: wypiek.uwaga },
     { href: dymka.href!, nazwa: dymka.nazwa, prawa: dymka.stan },
-    { href: mila.href!, nazwa: mila.nazwa, prawa: mila.stan },
+    { href: dj.href!, nazwa: dj.nazwa, prawa: dj.stan },
   ];
   return (
     <Ekran tytul="Wieczorny mail" nadtytul="Ulubione" wyzej="/ulubione" przypis="niczego nie wysyłamy">

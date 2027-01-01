@@ -26,8 +26,8 @@ export interface Osoba {
 
 interface Wpis {
   id: Id;
-  /** Identyfikator osoby, która dodała wpis. Widzi go zespół, a nie gość. */
-  autor: Id;
+  /** Identyfikator osoby, która dodała wpis. Widzi go zespół, a nie gość. `null`, dopóki nikt nie ma tego zakresu. */
+  autor: Id | null;
 }
 
 export interface Roslina extends Wpis {
@@ -207,7 +207,7 @@ export interface Godziny extends Wpis {
 
 export interface Dj extends Wpis {
   pseudonim: string;
-  opis: string;
+  opis?: string;
 }
 
 export interface Wieczor extends Wpis {

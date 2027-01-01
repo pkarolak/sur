@@ -15,7 +15,7 @@ describe("sprawdzian danych", () => {
   it("wykrywa zerwane powiązanie i autora bez zakresu", () => {
     const bledy = sprawdzZbior({
       ...zbiorPrzykladowy,
-      uprawy: [{ id: "x", autor: "bartek", roslina: "nie-ma", stan: "rosnie" }],
+      uprawy: [{ id: "x", autor: "szymi", roslina: "nie-ma", stan: "rosnie" }],
     });
     expect(bledy).toHaveLength(2);
   });
@@ -116,6 +116,12 @@ describe("milonga", () => {
     expect(warstwa().pobierzWieczory().filter((w) => !w.dje.length)).toHaveLength(1);
   });
 
+  it("każdy z siedmiu DJ-ów gra raz, a pseudonimy są bez opisów", () => {
+    const grajacy = warstwa().pobierzWieczory().flatMap((w) => w.dje);
+    expect(grajacy.map((d) => d.pseudonim)).toEqual(["M&M's", "Darek", "Paweł", "Patryk", "Marek", "Maryna", "Sly"]);
+    expect(grajacy.some((d) => d.opis)).toBe(false);
+  });
+
   it("karnet to 5 wejść za 110 zł zamiast 125 zł, ważny 2 miesiące", () => {
     expect(warstwa().pobierzWieczory()[0].cenaWejscia).toBe(25);
     expect(warstwa().pobierzKarnet()).toMatchObject({ liczbaWejsc: 5, cena: 110, cenaOsobno: 125, waznoscMiesiecy: 2 });
@@ -129,15 +135,28 @@ describe("milonga", () => {
     const wieczory = zbiorPrzykladowy.wieczory.map((w, i) => (i === 0 ? { ...w, stan: "odwolany" as const } : w));
     const w = warstwa({ wieczory });
     expect(w.pobierzWieczory()[0].odwolany).toBe(true);
-    expect(w.stanUlubionego("dj", "mila")?.stan).toBe("gra 30\u00a0stycznia");
+    expect(w.stanUlubionego("dj", "m-and-ms")).toMatchObject({ stan: "nie ma w grafiku", href: null });
   });
 });
 
 describe("podgląd zespołu", () => {
-  it("ma pięć zakresów, a Ewa jest w dwóch", () => {
+  it("ma pięć zakresów, a przy obsadzie milongi nie ma jeszcze nikogo", () => {
     const zakresy = warstwa().pobierzPodgladZespolu();
-    expect(zakresy).toHaveLength(5);
-    expect(zakresy.filter((z) => z.osoby.includes("Ewa")).map((z) => z.zakres)).toEqual(["informacje-dnia", "kuchnia"]);
-    expect(zakresy.every((z) => z.osoby.includes(z.wpis.imieAutora))).toBe(true);
+    expect(Object.fromEntries(zakresy.map((z) => [z.zakres, z.osoby]))).toEqual({
+      "informacje-dnia": ["Kamila", "Emka"],
+      sklep: ["Szymi"],
+      gospodarstwo: ["Sly"],
+      "obsada-milongi": [],
+      kuchnia: ["Fabri", "Małysz", "Kasia", "Michu"],
+    });
+    for (const z of zakresy) {
+      if (z.osoby.length) expect(z.osoby).toContain(z.wpis.imieAutora);
+      else expect(z.wpis.imieAutora).toBeUndefined();
+    }
+  });
+
+  it("wpis bez autora przechodzi tylko wtedy, gdy nikt nie ma tego zakresu", () => {
+    const produkty = zbiorPrzykladowy.produkty.map((p, i) => (i === 0 ? { ...p, autor: null } : p));
+    expect(sprawdzZbior({ ...zbiorPrzykladowy, produkty })).toHaveLength(1);
   });
 });

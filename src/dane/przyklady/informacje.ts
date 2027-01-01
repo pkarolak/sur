@@ -3,7 +3,7 @@ import type { Godziny, InformacjaPraktyczna, Klub, UstawieniaPublikacji, WaznyKo
 export const komunikaty: WaznyKomunikat[] = [
   {
     id: "przerwa-dzis",
-    autor: "ewa",
+    autor: "kamila",
     dzien: { za: 0 },
     od: "00:00",
     do: "18:00",
@@ -12,10 +12,10 @@ export const komunikaty: WaznyKomunikat[] = [
 ];
 
 export const informacje: InformacjaPraktyczna[] = [
-  { id: "wynos", autor: "ewa", temat: "Na wynos", tresc: "Opakowanie na wynos 2 zł.", potwierdzona: true },
-  { id: "rezerwacje", autor: "ewa", temat: "Rezerwacje", tresc: "Rezerwacje. W ruchu możemy nie odebrać.", potwierdzona: true },
-  { id: "platnosc", autor: "ewa", temat: "Płatność", tresc: "Sposób płatności: do uzupełnienia.", potwierdzona: false },
-  { id: "wejscie", autor: "ewa", temat: "Wejście", tresc: "Schody i dostęp z wózkiem: do uzupełnienia.", potwierdzona: false },
+  { id: "wynos", autor: "kamila", temat: "Na wynos", tresc: "Opakowanie na wynos 2 zł.", potwierdzona: true },
+  { id: "rezerwacje", autor: "kamila", temat: "Rezerwacje", tresc: "Rezerwacje. W ruchu możemy nie odebrać.", potwierdzona: true },
+  { id: "platnosc", autor: "kamila", temat: "Płatność", tresc: "Sposób płatności: do uzupełnienia.", potwierdzona: false },
+  { id: "wejscie", autor: "kamila", temat: "Wejście", tresc: "Schody i dostęp z wózkiem: do uzupełnienia.", potwierdzona: false },
 ];
 
 const dzienPowszedni = { od: "12:15", do: "20:00" };
@@ -23,7 +23,7 @@ const dzienPowszedni = { od: "12:15", do: "20:00" };
 export const godziny: Godziny[] = [
   {
     id: "godziny-kuchnia",
-    autor: "ewa",
+    autor: "kamila",
     miejsce: "kuchnia",
     tydzien: {
       1: dzienPowszedni,
@@ -43,7 +43,7 @@ export const godziny: Godziny[] = [
   },
   {
     id: "godziny-sklep",
-    autor: "bartek",
+    autor: "szymi",
     miejsce: "sklep",
     wyjatki: [
       { dzien: { data: "2027-01-01" }, doDnia: { data: "2027-01-04" }, zamkniete: true, powod: "przerwa po Nowym Roku" },
@@ -54,7 +54,7 @@ export const godziny: Godziny[] = [
 export const kluby: Klub[] = [
   {
     id: "klub-poludnia",
-    autor: "ewa",
+    autor: "kamila",
     nazwa: "Klub Południa",
     cenaRoczna: 99,
     korzysci: [
@@ -70,7 +70,7 @@ export const kluby: Klub[] = [
 export const ustawienia: UstawieniaPublikacji[] = [
   {
     id: "publikacja",
-    autor: "ewa",
+    autor: "kamila",
     tryb: "dzien-wczesniej",
     godziny: {
       "dzien-wczesniej": { karta: "20:30", wypieki: "20:30", mailGlowny: "21:00", mailUzupelniajacy: "08:00" },

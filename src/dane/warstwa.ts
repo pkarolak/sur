@@ -61,7 +61,7 @@ export interface StanUlubionego {
 export interface PodgladZakresu {
   zakres: Zakres;
   osoby: string[];
-  wpis: { rodzaj: string; tresc: string; imieAutora: string; href: string; gdzie: string };
+  wpis: { rodzaj: string; tresc: string; imieAutora?: string; href: string; gdzie: string };
 }
 
 const GRUPY_DAN: { grupa: GrupaDania; nazwa: string }[] = [
@@ -350,7 +350,7 @@ export function utworzWarstwe(zbior: Zbior, dzis: DataIso) {
     const wieczor = zbior.wieczory[0];
     const przepis = zbior.przepisy[0];
     const roslina = znajdz(zbior.rosliny, uprawa.roslina);
-    const wpisy: Record<Zakres, Omit<PodgladZakresu["wpis"], "imieAutora"> & { autor: Id }> = {
+    const wpisy: Record<Zakres, Omit<PodgladZakresu["wpis"], "imieAutora"> & { autor: Id | null }> = {
       "informacje-dnia": { rodzaj: "Ważny komunikat", tresc: komunikat.tresc, autor: komunikat.autor, href: "/restauracja", gdzie: "Restauracja" },
       sklep: {
         rodzaj: "Lista wypieków na dziś",
@@ -364,14 +364,14 @@ export function utworzWarstwe(zbior: Zbior, dzis: DataIso) {
       },
       "obsada-milongi": {
         rodzaj: "Wieczór",
-        tresc: `${wielka(nazwaDnia(data(wieczor.data)))}, ${dzienMiesiac(data(wieczor.data))}: ${wieczor.dje.map((id) => `DJ ${znajdz(zbior.dje, id).pseudonim}`).join(", ")}. ${wieczor.muzyka ?? ""}`,
+        tresc: [`${wielka(nazwaDnia(data(wieczor.data)))}, ${dzienMiesiac(data(wieczor.data))}: ${wieczor.dje.map((id) => `DJ ${znajdz(zbior.dje, id).pseudonim}`).join(", ")}.`, wieczor.muzyka].filter(Boolean).join(" "),
         autor: wieczor.autor, href: `/milonga/${data(wieczor.data)}`, gdzie: "karta wieczoru",
       },
       kuchnia: { rodzaj: "Przepis", tresc: `${przepis.tytul}, ${przepis.czas}, podpis „${przepis.podpis}”.`, autor: przepis.autor, href: `/gospodarstwo/przepisy/${przepis.id}`, gdzie: "przepis" },
     };
     return (Object.keys(wpisy) as Zakres[]).map((zakres) => {
       const { autor, ...wpis } = wpisy[zakres];
-      return { zakres, osoby: osobyZakresu(zakres).map((o) => o.imie), wpis: { ...wpis, imieAutora: znajdz(zbior.osoby, autor).imie } };
+      return { zakres, osoby: osobyZakresu(zakres).map((o) => o.imie), wpis: { ...wpis, imieAutora: autor === null ? undefined : znajdz(zbior.osoby, autor).imie } };
     });
   }
 
@@ -403,6 +403,7 @@ export function utworzWarstwe(zbior: Zbior, dzis: DataIso) {
     pobierzKomunikat,
     informacja,
     pobierzWieczory,
+    pobierzDjow: () => zbior.dje,
     pobierzWieczor,
     pobierzPaczke,
     pobierzKarnet,

@@ -1,39 +1,44 @@
-import type { Dj, Karnet, Wieczor } from "../typy";
+import type { Dj, Id, Karnet, Wieczor } from "../typy";
 
-/** DJ-e i opisy muzyki są zmyśleni na potrzeby pokazu. */
+/** Prawdziwe pseudonimy. Sly to ta sama osoba co w zespole, stąd wspólny identyfikator. */
 export const dje: Dj[] = [
-  { id: "mila", autor: "darek", pseudonim: "Mila", opis: "Walce i orkiestry lat czterdziestych." },
-  { id: "olek", autor: "darek", pseudonim: "Olek", opis: "Szybki rytm i pełny parkiet." },
-  { id: "tamara", autor: "darek", pseudonim: "Tamara", opis: "Klasyka i nowsze nagrania." },
+  { id: "m-and-ms", autor: null, pseudonim: "M&M's" },
+  { id: "darek", autor: null, pseudonim: "Darek" },
+  { id: "pawel", autor: null, pseudonim: "Paweł" },
+  { id: "patryk", autor: null, pseudonim: "Patryk" },
+  { id: "marek", autor: null, pseudonim: "Marek" },
+  { id: "maryna", autor: null, pseudonim: "Maryna" },
+  { id: "sly", autor: null, pseudonim: "Sly" },
 ];
 
 /** Prawdziwa cena wejścia od stycznia 2027, a nie przykład. */
 const CENA_WEJSCIA = 25;
 
-const wieczor = (sobota: number, reszta: Pick<Wieczor, "dje" | "muzyka">): Wieczor => ({
+const wieczor = (sobota: number, dje: Id[]): Wieczor => ({
   id: `wieczor-${sobota + 1}`,
-  autor: "darek",
+  autor: null,
   data: { sobota },
   od: "19:00",
   do: "23:00",
   stan: "planowany",
   cenaWejscia: CENA_WEJSCIA,
-  ...reszta,
+  dje,
 });
 
+/** Kto gra w którą sobotę, to przykład. */
 export const wieczory: Wieczor[] = [
-  wieczor(0, { dje: ["mila"], muzyka: "Di Sarli, Troilo i dużo walców" }),
-  wieczor(1, { dje: ["olek"], muzyka: "D’Arienzo, Biagi i milongi" }),
-  wieczor(2, { dje: ["tamara"], muzyka: "Klasyka, a po 22:00 tango nuevo" }),
-  wieczor(3, { dje: ["mila"], muzyka: "Caló, Fresedo, Di Sarli" }),
-  wieczor(4, { dje: [] }),
+  wieczor(0, ["m-and-ms"]),
+  wieczor(1, ["darek", "pawel"]),
+  wieczor(2, ["patryk", "marek"]),
+  wieczor(3, ["maryna", "sly"]),
+  wieczor(4, []),
 ];
 
 /** Oferta przykładowa, karnetu nie ma w sprzedaży. */
 export const karnety: Karnet[] = [
   {
     id: "karnet-milongowy",
-    autor: "darek",
+    autor: null,
     nazwa: "Karnet milongowy",
     liczbaWejsc: 5,
     cena: 110,

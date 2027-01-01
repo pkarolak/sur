@@ -40,7 +40,11 @@ export function sprawdzZbior(zbior: Zbior): string[] {
         if (typeof wartosc === "string" && !wartosc.trim()) bledy.push(`${nazwa}/${wpis.id}: puste pole „${pole}”`);
   }
 
-  const sprawdzAutora = (gdzie: string, autor: Id, zakres: Zakres) => {
+  const sprawdzAutora = (gdzie: string, autor: Id | null, zakres: Zakres) => {
+    if (autor === null) {
+      if (zbior.osoby.some((o) => o.aktywna && o.zakresy.includes(zakres))) bledy.push(`${gdzie}: brak autora, a zakres „${zakres}” ma kto uzupełniać`);
+      return;
+    }
     const osoba = zbior.osoby.find((o) => o.id === autor);
     if (!osoba) bledy.push(`${gdzie}: nie ma autora „${autor}”`);
     else if (!osoba.zakresy.includes(zakres)) bledy.push(`${gdzie}: ${osoba.imie} nie ma zakresu „${zakres}”`);

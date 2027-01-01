@@ -1,6 +1,6 @@
 # Południe, wersja pokazowa
 
-Strona pokazuje jeden pomysł: kuchnia, sklep z piekarnią, gospodarstwo i sobotnie milongi poznańskiego Południa w jednym miejscu. Działa w przeglądarce telefonu. Menu na dany dzień, stany sklepu, uprawy i DJ-e są przykładowe. Strona niczego nie sprzedaje i niczego nie wysyła.
+Strona pokazuje jeden pomysł: kuchnia, sklep z piekarnią, gospodarstwo i sobotnie milongi poznańskiego Południa w jednym miejscu. Działa w przeglądarce telefonu. Menu na dany dzień, stany sklepu, uprawy i terminy DJ-ów są przykładowe. Imiona zespołu i DJ-ów są prawdziwe. Strona niczego nie sprzedaje i niczego nie wysyła.
 
 Główne repozytorium: <https://github.com/pkarolak/sur> (gałąź `main`).
 

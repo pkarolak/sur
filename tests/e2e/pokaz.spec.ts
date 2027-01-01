@@ -80,7 +80,7 @@ test("ścieżka rukoli działa w obie strony", async ({ page }) => {
   await expect(page).toHaveURL(/\/gospodarstwo\/rukola$/);
   await expect(page.getByText("4 skrzynki")).toBeVisible();
   await page.getByRole("link", { name: /Sałatka z\srukolą/ }).click();
-  await expect(page.getByText("Ania, kuchnia Południa")).toBeVisible();
+  await expect(page.getByText("Fabri, kuchnia Południa")).toBeVisible();
   await page.getByRole("link", { name: /^W\ssklepie/ }).click();
   await expect(page).toHaveURL(/\/sklep\/rukola-peczek$/);
   for (const adres of [/przepisy\/salatka-z-rukola$/, /gospodarstwo\/rukola$/, /sklep\/rukola-peczek$/, /\/sklep$/]) {
@@ -187,7 +187,7 @@ test("ulubione czterech typów i tryb maili zostają po odświeżeniu", async ({
     ["/restauracja", "Ulubione: Ciasto czekoladowe"],
     ["/sklep", "Ulubione: Chleb południowy"],
     ["/gospodarstwo", "Ulubione: Rukola"],
-    [`/milonga/${PIERWSZA_SOBOTA}`, "Ulubione: DJ Mila"],
+    [`/milonga/${PIERWSZA_SOBOTA}`, "Ulubione: DJ M&M's"],
   ]) {
     await page.goto(adres);
     await page.getByRole("button", { name: nazwa }).click();
@@ -212,6 +212,32 @@ test("danie spoza karty nie ma odnośnika", async ({ page }) => {
   await expect(page.getByText("Ciasto czekoladowe").first()).toBeVisible();
   await expect(page.getByRole("button", { name: /^Ulubione: / })).toHaveCount(1);
   await expect(page.getByText("stare")).toHaveCount(0);
+});
+
+test("serduszko przy DJ-u, którego już nie ma, nie psuje Ulubionych", async ({ page }) => {
+  await page.goto("/ulubione");
+  await page.evaluate(() => localStorage.setItem("poludnie.ulubione.v1", '[{"typ":"dj","id":"mila"},{"typ":"dj","id":"olek"}]'));
+  await page.reload();
+  await expect(page.getByText("Jeszcze nic tu nie ma")).toBeVisible();
+  // Serce w nagłówku jest puste także po wczytaniu zapisu, czyli po ożywieniu strony.
+  const serce = page.getByRole("link", { name: "Ulubione", exact: true }).locator("path");
+  await page.goto("/restauracja", { waitUntil: "networkidle" });
+  const zeStarymZapisem = await serce.getAttribute("d");
+  await page.evaluate(() => localStorage.removeItem("poludnie.ulubione.v1"));
+  await page.reload({ waitUntil: "networkidle" });
+  await expect(serce).toHaveAttribute("d", zeStarymZapisem!);
+  await page.goto(`/milonga/${PIERWSZA_SOBOTA}`);
+  await page.getByRole("button", { name: "Ulubione: DJ M&M's" }).click();
+  await page.goto("/ulubione");
+  await expect(page.getByRole("button", { name: /^Ulubione: / })).toHaveCount(1);
+  await expect(page.getByRole("link", { name: "DJ M&M's", exact: true })).toBeVisible();
+});
+
+test("M&M's ma ten sam zapis na liście, w mailu i na stronie zespołu", async ({ page }) => {
+  for (const adres of ["/milonga", `/milonga/${PIERWSZA_SOBOTA}`, "/ulubione/przykladowy-mail", "/zespol"]) {
+    await page.goto(adres);
+    await expect(page.getByRole("main"), adres).toContainText("M&M's");
+  }
 });
 
 test("strona dla zespołu nie jest podlinkowana z ekranów gościa", async ({ page }) => {

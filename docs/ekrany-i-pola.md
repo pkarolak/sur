@@ -17,10 +17,10 @@ Nazwy pól są w `src/dane/typy.ts`. Ważny komunikat (`dzien`, `od`, `do`, `tre
 | Klub Południa | `/klub` | `nazwa`, `cenaRoczna`, `korzysci`, `przyklad` |
 | Ulubione | `/ulubione` | typ i identyfikator wpisu oraz tryb maili z pamięci przeglądarki; stan wpisu z warstwy danych |
 | Wieczorny mail | `/ulubione/przykladowy-mail` | stała treść pokazu, godzina `mailGlowny` z ustawień publikacji |
-| Zespół | `/zespol` | osoba: `imie`, `zakresy`, `aktywna`; po jednym wpisie z każdego zakresu |
+| Zespół | `/zespol` | osoba: `imie`, `zakresy`, `aktywna`; po jednym wpisie z każdego zakresu; DJ: `pseudonim` |
 
 Porę dnia na Restauracji i w Sklepie zmienia dopisek `?stan=` w adresie: `wieczor` (jest już jutro), `zamkniete` (dzień wolny), a na Restauracji także `rano` (przed publikacją menu).
 
-Pole `autor` ma każdy wpis. Pokazuje je tylko ekran zespołu. Gość widzi podpis wyłącznie przy wstępie dnia i przepisie.
+Pole `autor` ma każdy wpis. Wartość `null` oznacza, że nikt nie ma jeszcze danego zakresu. Pokazuje je tylko ekran zespołu. Gość widzi podpis wyłącznie przy wstępie dnia i przepisie.
 
 Pole `forma` (rodzaj gramatyczny) nie jest treścią. Służy do odmiany: „dostępny”, „dostępna”, „dostępne”.

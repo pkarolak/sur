@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import type { Id, TrybMaili, TypUlubionego } from "@/dane";
+import { dane, type Id, type TrybMaili, type TypUlubionego } from "@/dane";
 
 export interface Ulubione {
   typ: TypUlubionego;
@@ -19,6 +19,9 @@ const sluchacze = new Set<() => void>();
 const poprawne = (w: unknown): w is Ulubione =>
   typeof w === "object" && w !== null && TYPY.includes((w as Ulubione).typ) && typeof (w as Ulubione).id === "string";
 
+/** Zapis z telefonu może wskazywać wpis, którego już nie ma na stronie. */
+const istnieje = (u: Ulubione) => dane.stanUlubionego(u.typ, u.id) !== null;
+
 function odczytaj(): Ulubione[] {
   let zapis: string | null = null;
   try {
@@ -29,8 +32,8 @@ function odczytaj(): Ulubione[] {
   if (zapis === surowe) return lista;
   surowe = zapis;
   try {
-    const dane: unknown = JSON.parse(zapis ?? "[]");
-    lista = Array.isArray(dane) ? dane.filter(poprawne) : PUSTE;
+    const wpisy: unknown = JSON.parse(zapis ?? "[]");
+    lista = Array.isArray(wpisy) ? wpisy.filter(poprawne).filter(istnieje) : PUSTE;
   } catch {
     lista = PUSTE;
   }

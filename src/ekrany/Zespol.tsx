@@ -19,6 +19,8 @@ const ZAKRESY: Record<Zakres, { nazwa: string; obejmuje: string }> = {
   kuchnia: { nazwa: "Kuchnia", obejmuje: "Wspólna lista dań i przepisy." },
 };
 
+const wymien = (imiona: string[]) => new Intl.ListFormat("pl", { type: "conjunction" }).format(imiona);
+
 const W_SANITY = [
   ["Dania i karty dnia", "lista dań, z której codziennie układa się kartę"],
   ["Sklep", "produkty, wypieki, Tytka na piątek"],
@@ -30,13 +32,14 @@ const W_SANITY = [
 ];
 
 export const Zespol = () => (
-  <Ekran tytul="Kto co uzupełnia" nadtytul="Dla zespołu" wyzej="/restauracja" przypis="imiona i wpisy są zmyślone">
+  <Ekran tytul="Kto co uzupełnia" nadtytul="Dla zespołu" wyzej="/restauracja" przypis="wpisy są przykładowe">
     <p>{t("Każdy ma własne konto i zmienia tylko swoje treści. To podgląd, nic się tu nie zapisuje.")}</p>
     {dane.pobierzPodgladZespolu().map(({ zakres, osoby, wpis }) => (
-      <Sekcja key={zakres} tytul={ZAKRESY[zakres].nazwa} obok={osoby.join(" i ")}>
+      <Sekcja key={zakres} tytul={ZAKRESY[zakres].nazwa} obok={wymien(osoby) || "do ustalenia"}>
         <p className={s.obejmuje}>{t(ZAKRESY[zakres].obejmuje)}</p>
+        {zakres === "obsada-milongi" && <p className={s.obejmuje}>{`DJ-e: ${wymien(dane.pobierzDjow().map((d) => d.pseudonim))}.`}</p>}
         <div className={s.wpis}>
-          <p className={s.rodzaj}>{wpis.rodzaj}, {wpis.imieAutora}</p>
+          <p className={s.rodzaj}>{[wpis.rodzaj, wpis.imieAutora].filter(Boolean).join(", ")}</p>
           <p>{t(wpis.tresc)}</p>
           <Odnosnik href={wpis.href}>Zobacz u gościa: {wpis.gdzie}</Odnosnik>
         </div>

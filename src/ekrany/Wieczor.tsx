@@ -36,7 +36,7 @@ export function Wieczor({ wieczor }: { wieczor: WieczorWidok }) {
                   <li key={d.id} className={s.dj}>
                     <div className={s.opis}>
                       <h3>DJ {d.pseudonim}</h3>
-                      <p>{t(d.opis)}</p>
+                      {d.opis && <p>{t(d.opis)}</p>}
                     </div>
                     <Serduszko typ="dj" id={d.id} nazwa={`DJ ${d.pseudonim}`} />
                   </li>

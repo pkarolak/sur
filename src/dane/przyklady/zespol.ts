@@ -1,10 +1,13 @@
 import type { Osoba } from "../typy";
 
-/** Osoby zmyślone na potrzeby pokazu. */
+/** Prawdziwe imiona zespołu. Przy obsadzie milongi nie ma jeszcze nikogo. */
 export const osoby: Osoba[] = [
-  { id: "ania", imie: "Ania", zakresy: ["kuchnia"], aktywna: true },
-  { id: "bartek", imie: "Bartek", zakresy: ["sklep"], aktywna: true },
-  { id: "celina", imie: "Celina", zakresy: ["gospodarstwo"], aktywna: true },
-  { id: "darek", imie: "Darek", zakresy: ["obsada-milongi"], aktywna: true },
-  { id: "ewa", imie: "Ewa", zakresy: ["informacje-dnia", "kuchnia"], aktywna: true },
+  { id: "kamila", imie: "Kamila", zakresy: ["informacje-dnia"], aktywna: true },
+  { id: "emka", imie: "Emka", zakresy: ["informacje-dnia"], aktywna: true },
+  { id: "szymi", imie: "Szymi", zakresy: ["sklep"], aktywna: true },
+  { id: "sly", imie: "Sly", zakresy: ["gospodarstwo"], aktywna: true },
+  { id: "fabri", imie: "Fabri", zakresy: ["kuchnia"], aktywna: true },
+  { id: "malysz", imie: "Małysz", zakresy: ["kuchnia"], aktywna: true },
+  { id: "kasia", imie: "Kasia", zakresy: ["kuchnia"], aktywna: true },
+  { id: "michu", imie: "Michu", zakresy: ["kuchnia"], aktywna: true },
 ];
