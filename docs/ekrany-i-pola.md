@@ -28,7 +28,8 @@ Pole `forma` (rodzaj gramatyczny) nie jest treścią. Służy do odmiany: „dos
 
 ## Teksty
 
-- `wstep` pisze konkretna osoba o swoim dniu i podpisuje imieniem. Nie wylicza dań, od tego jest karta.
+- `wstep` pisze konkretna osoba o swoim dniu. Nie wylicza dań, od tego jest karta. Pole `autor` wskazuje osobę z zespołu, a imię i awatar strona bierze od niej.
+- Awatar to `osoba.zdjecie`: kwadrat 120 × 120 px w WebP, bez metadanych, w `public/zdjecia/osoby`. Większy oryginał zostaje poza repozytorium. Bez zdjęcia awatar pokazuje inicjał.
 - Danie nie ma opisu. Pod nazwą stoją same `skladniki`, małą literą, po przecinku.
 - Opis produktu i rośliny to też krótki rzeczowy wiersz. Gdy nie ma czego podać, zostaje pusty.
 - JARSKIE, LIMIT i pozostałe oznaczenia są pisane tak jak we wpisach Południa.

@@ -8,6 +8,7 @@ import { GodzinyKuchni } from "@/komponenty/GodzinyKuchni";
 import { Lista, Sekcja } from "@/komponenty/Karta";
 import { Serduszko } from "@/komponenty/Serduszko";
 import { StanPusty } from "@/komponenty/StanPusty";
+import { Wiadomosc } from "@/komponenty/Wiadomosc";
 import { ZdjecieDania } from "@/komponenty/ZdjecieDania";
 import { Odnosnik } from "@/nawigacja/Odnosnik";
 import { spokojnyRuch } from "@/nawigacja/przejscia";
@@ -133,12 +134,7 @@ function Widok({ stan }: { stan: Stan }) {
               <StanPusty ikona={<CookingPotIcon size={32} />} tytul={t(`Menu pojawi się około ${dane.godzinaDzisiejszejKarty}`)} />
             ) : (
               <>
-                {dzis.wstep && (
-                  <figure className={s.wstep}>
-                    <blockquote>{t(dzis.wstep.tresc)}</blockquote>
-                    <figcaption>{dzis.wstep.podpis}</figcaption>
-                  </figure>
-                )}
+                {dzis.wstep && <Wiadomosc autor={dzis.wstep.autor} tresc={dzis.wstep.tresc} />}
                 <Menu karta={dzis} dzien="dzis" />
                 <p className={s.podKarta}>
                   {t(`Skład i alergeny są na stronie dania, na razie niepełne. Przy alergii zapytaj w kuchni. Karta z ${dzis.ostatniaZmiana}.`)}

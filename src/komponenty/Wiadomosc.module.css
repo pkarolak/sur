@@ -1,0 +1,49 @@
+.wiadomosc {
+  display: grid;
+  grid-template-columns: 40px minmax(0, max-content);
+  gap: var(--odstep-xs) var(--odstep-m);
+  align-items: end;
+  margin-top: var(--odstep-l);
+}
+
+.imie {
+  grid-column: 2;
+  padding-left: var(--odstep-l);
+  color: var(--kolor-tekst-drugi);
+  font: var(--typografia-drobny);
+}
+
+.awatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--zaokraglenie-pelne);
+  background: var(--kolor-akcent-tlo);
+  color: var(--kolor-akcent-podstawowy);
+  /* Koło ma stały rozmiar, więc litera też. */
+  font: 600 17px/1 var(--kroj-systemowy);
+  object-fit: cover;
+}
+
+.dymek {
+  position: relative;
+  padding: 10px var(--odstep-l);
+  border-radius: var(--zaokraglenie-karta);
+  background: var(--kolor-tlo-zaglebienie);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+/* Ogonek po stronie awatara. */
+.dymek::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -6px;
+  width: 22px;
+  height: 18px;
+  background: inherit;
+  clip-path: path("M6 0C6 9 5 15 0 18C6 18.500 12 17 16 13L22 0Z");
+}

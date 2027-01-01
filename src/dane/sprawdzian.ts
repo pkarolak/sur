@@ -51,6 +51,7 @@ export function sprawdzZbior(zbior: Zbior): string[] {
   };
   for (const [nazwa, zakres] of Object.entries(ZAKRES_TYPU) as [keyof typeof ZAKRES_TYPU, Zakres][])
     for (const wpis of zbior[nazwa]) sprawdzAutora(`${nazwa}/${wpis.id}`, wpis.autor, zakres);
+  for (const k of zbior.karty) if (k.wstep) sprawdzAutora(`karty/${k.id}: wstęp`, k.wstep.autor, "informacje-dnia");
   for (const g of zbior.godziny)
     sprawdzAutora(`godziny/${g.id}`, g.autor, g.miejsce === "sklep" ? "sklep" : "informacje-dnia");
 

@@ -28,6 +28,14 @@ describe("karta dnia", () => {
     expect(pozycje(warstwa().pobierzKarte("jutro"))).toHaveLength(8);
   });
 
+  it("wstęp bierze imię i awatar od swojego autora", () => {
+    const emka = zbiorPrzykladowy.osoby.find((o) => o.id === "emka")!;
+    const karty = zbiorPrzykladowy.karty.map((k) => (k.wstep ? { ...k, wstep: { ...k.wstep, autor: "emka" } } : k));
+    expect(utworzWarstwe({ ...zbiorPrzykladowy, karty }, "2027-01-05").pobierzKarte("dzis")?.wstep?.autor).toEqual(emka);
+    for (const { imie, zdjecie } of zbiorPrzykladowy.osoby)
+      if (zdjecie) expect(existsSync(`public/zdjecia/osoby/${zdjecie}.webp`), imie).toBe(true);
+  });
+
   it("godzina we wstępie zgadza się z godzinami kuchni w każdy dzień tygodnia", () => {
     for (const dzien of ["2027-01-05", "2027-01-06", "2027-01-09", "2027-01-10"]) {
       const warstwa = utworzWarstwe(zbiorPrzykladowy, dzien);

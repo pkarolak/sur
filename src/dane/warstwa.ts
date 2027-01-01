@@ -2,7 +2,7 @@ import {
   dodajDni, dzienMiesiac, dzienTygodnia, naDate, najblizszy, nazwaDnia, roznicaDni, wielka,
 } from "./daty";
 import type {
-  Alergen, CechaDania, DataIso, Danie, Dj, Forma, Godzina, GrupaDania, GrupaProduktu, Id, Miejsce, Osoba, Paczka,
+  Alergen, CechaDania, DataIso, Danie, Dj, Forma, Godzina, GrupaDania, GrupaProduktu, Id, KartaDnia, Miejsce, Osoba, Paczka,
   PozycjaKarty, Produkt, Przedzial, Przepis, Roslina, StanUprawy, TrybMaili, TypUlubionego,
   WydarzenieGospodarstwa, Zakres, Zbior,
 } from "./typy";
@@ -17,7 +17,7 @@ export interface PozycjaWidok extends Omit<PozycjaKarty, "danie"> {
 export interface KartaWidok {
   data: DataIso;
   ostatniaZmiana: Godzina;
-  wstep?: { tresc: string; podpis: string };
+  wstep?: { tresc: string; autor: Osoba };
   grupy: { grupa: GrupaDania; nazwa: string; pozycje: PozycjaWidok[] }[];
   zNaszychUpraw: Roslina[];
 }
@@ -145,10 +145,10 @@ export function utworzWarstwe(zbior: Zbior, dzis: DataIso) {
   const jutroJestPublikowane = ustawienia.tryb === "dzien-wczesniej";
 
   /** W dzień wolny nie ma godziny do wstawienia, więc wstępu też nie ma. */
-  function wstepNaDzien(wstep: KartaWidok["wstep"], dzien: DataIso): KartaWidok["wstep"] {
+  function wstepNaDzien(wstep: KartaDnia["wstep"], dzien: DataIso): KartaWidok["wstep"] {
     const g = godzinyDnia("kuchnia", dzien);
     if (!wstep || !g || g.zamkniete) return undefined;
-    return { ...wstep, tresc: wstep.tresc.replace("{zamkniecie}", g.przedzialy.at(-1)!.do) };
+    return { autor: znajdz(zbior.osoby, wstep.autor), tresc: wstep.tresc.replace("{zamkniecie}", g.przedzialy.at(-1)!.do) };
   }
 
   function pobierzKarte(k: KtoryDzien): KartaWidok | null {

@@ -140,6 +140,15 @@ Ten opis ma wystarczyć do zbudowania tych samych części w React Native albo F
 - **Zachowanie:** może zawierać jeden odnośnik.
 - **Czytnik ekranu:** tytuł jest nagłówkiem, ikona jest pomijana.
 
+## Wiadomość dnia
+
+- **Przeznaczenie:** kilka zdań od osoby z zespołu nad dzisiejszą kartą, w układzie przychodzącej wiadomości.
+- **Tokeny:** `tlo.zaglebienie` (dymek), `zaokraglenie.karta`, `typografia.tekst`; imię `typografia.drobny` i `tekst.drugi`; inicjał `akcent.tlo` i `akcent.podstawowy`.
+- **Wymiary:** awatar 40, odstęp 12, wnętrze dymka 10 × 16. Ogonek jest przy lewym dolnym rogu, obok awatara.
+- **Stany:** ze zdjęciem, z inicjałem. Dymek rośnie z tekstem, a awatar trzyma się dołu.
+- **Zachowanie:** nie jest przyciskiem i nie ma animacji.
+- **Czytnik ekranu:** najpierw imię, potem treść. Awatar jest pomijany.
+
 ## Adres i godziny
 
 - **Przeznaczenie:** dół każdej zakładki: adres, telefon, godziny kuchni i klub.

@@ -19,19 +19,6 @@
   transform: scale(0.97);
 }
 
-.wstep {
-  margin-top: var(--odstep-l);
-  text-wrap: pretty;
-}
-
-.wstep blockquote {
-  white-space: pre-line;
-}
-
-.wstep figcaption {
-  color: var(--kolor-tekst-drugi);
-}
-
 .roslina {
   position: relative;
   color: var(--kolor-stan-dostepny);

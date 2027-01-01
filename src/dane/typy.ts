@@ -20,6 +20,8 @@ export type Forma = "meska" | "zenska" | "mnoga";
 export interface Osoba {
   id: Id;
   imie: string;
+  /** Nazwa pliku w `public/zdjecia/osoby`, bez rozszerzenia. Bez zdjęcia awatar pokazuje inicjał. */
+  zdjecie?: string;
   zakresy: Zakres[];
   aktywna: boolean;
 }
@@ -137,7 +139,7 @@ export interface KartaDnia extends Wpis {
   stan: StanPublikacji;
   ostatniaZmiana: Godzina;
   /** Kilka zdań od osoby z zespołu. `{zamkniecie}` zamienia się w godzinę zamknięcia kuchni tego dnia. */
-  wstep?: { tresc: string; podpis: string };
+  wstep?: { tresc: string; autor: Id };
   pozycje: PozycjaKarty[];
   zNaszychUpraw: Id[];
 }

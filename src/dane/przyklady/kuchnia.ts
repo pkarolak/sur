@@ -142,7 +142,7 @@ export const karty: KartaDnia[] = [
     ostatniaZmiana: "12:40",
     wstep: {
       tresc: "Lecę na śniadanko, a Was zapraszam do Południa do godziny... hmm, Fabri mówi, że do {zamkniecie}. Ale zobaczymy.\nŚciskam Was",
-      podpis: "Kamila",
+      autor: "kamila",
     },
     pozycje: [
       { danie: "zupa-tom-ka", cena: 22, wielkosc: "350 ml", druga: { wielkosc: "550 ml", cena: 36 }, stan: "jest" },

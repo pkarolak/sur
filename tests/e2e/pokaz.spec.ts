@@ -370,3 +370,17 @@ test("miniatury dań są kwadratowe i jednakowe na każdej liście", async ({ pa
   await page.evaluate(() => localStorage.setItem("poludnie.ulubione.v1", '[{"typ":"danie","id":"kao-pad"},{"typ":"danie","id":"ryba-tom-yum"}]'));
   await sprawdz("/ulubione");
 });
+
+test("wstęp dnia jest wiadomością z jednym podpisem i mieści długi tekst", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/restauracja", { waitUntil: "networkidle" });
+  const wiadomosc = page.getByRole("figure", { name: "Kamila" });
+  await expect(wiadomosc).toBeVisible();
+  await expect(wiadomosc.getByText("Kamila")).toHaveCount(1);
+  await expect(wiadomosc.getByRole("blockquote")).toContainText(/Ale zobaczymy\.\nŚciskam Was$/);
+  await wiadomosc.getByRole("blockquote").evaluate((e) => {
+    document.documentElement.style.fontSize = "200%";
+    e.textContent = `${e.textContent} ${"bardzodlugieslowo".repeat(6)} `.repeat(4);
+  });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
