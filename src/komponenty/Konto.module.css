@@ -1,0 +1,40 @@
+.tresc {
+  display: grid;
+  gap: var(--odstep-xl);
+  padding: var(--odstep-s) var(--odstep-xl) calc(env(safe-area-inset-bottom) + var(--odstep-xl));
+}
+
+.gora {
+  display: flex;
+  align-items: center;
+  gap: var(--odstep-l);
+}
+
+.tytul {
+  font: var(--typografia-tytul);
+  letter-spacing: var(--typografia-tytul-swiatlo);
+}
+
+.opis {
+  margin-top: var(--odstep-xs);
+  color: var(--kolor-tekst-drugi);
+  font: var(--typografia-pomocniczy);
+  text-wrap: pretty;
+}
+
+.awatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--zaokraglenie-pelne);
+  background: var(--kolor-akcent-tlo);
+  color: var(--kolor-akcent-podstawowy);
+  /* Koło ma stały rozmiar, więc litera też. */
+  font: 600 24px/1 var(--kroj-systemowy);
+}
+
+.lista {
+  border-bottom: 1px solid var(--kolor-linia);
+}

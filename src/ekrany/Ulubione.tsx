@@ -2,9 +2,10 @@
 
 import { HeartIcon } from "@phosphor-icons/react";
 import { useSyncExternalStore } from "react";
-import { DOMYSLNY_TRYB_MAILI, dane, type DanieWidok, type TrybMaili, type TypUlubionego } from "@/dane";
+import { dane, type DanieWidok, type TrybMaili, type TypUlubionego } from "@/dane";
 import { Ekran } from "@/komponenty/Ekran";
 import { Lista, Sekcja, WierszOdnosnik } from "@/komponenty/Karta";
+import { Przelacznik } from "@/komponenty/Przelacznik";
 import { Serduszko } from "@/komponenty/Serduszko";
 import { Stan } from "@/komponenty/Stan";
 import { StanPusty } from "@/komponenty/StanPusty";
@@ -12,6 +13,7 @@ import { WierszDania } from "@/komponenty/WierszDania";
 import { WierszProduktu } from "@/komponenty/WierszProduktu";
 import p from "@/komponenty/WierszWpisu.module.css";
 import { Odnosnik } from "@/nawigacja/Odnosnik";
+import { useTrybMaili } from "@/pamiec/maile";
 import { t } from "@/typografia";
 import { ustawMaile, useUlubione } from "@/ulubione/stan";
 import s from "./Ulubione.module.css";
@@ -24,26 +26,10 @@ const GRUPY: { typ: TypUlubionego; nazwa: string }[] = [
   { typ: "dj", nazwa: "DJ-e" },
 ];
 
-const TRYBY: { id: TrybMaili; nazwa: string }[] = [
+export const TRYBY_MAILI: { id: TrybMaili; nazwa: string }[] = [
   { id: "codziennie", nazwa: "Mail, gdy jest" },
   { id: "gdy-wraca", nazwa: "Mail, gdy wraca" },
 ];
-
-function WyborMaili({ id, nazwa, tryb }: { id: string; nazwa: string; tryb: TrybMaili }) {
-  return (
-    <fieldset className={s.maile}>
-      <legend className="tylko-czytnik">{`Mail o daniu: ${nazwa}`}</legend>
-      <div className={s.przelacznik}>
-        {TRYBY.map((x) => (
-          <label key={x.id} className={s.tryb}>
-            <input type="radio" className="tylko-czytnik" name={`maile-${id}`} checked={tryb === x.id} onChange={() => ustawMaile(id, x.id)} />
-            <span>{x.nazwa}</span>
-          </label>
-        ))}
-      </div>
-    </fieldset>
-  );
-}
 
 /** Obok etykiety mieści się tylko krótkie słowo. */
 const wKarcie = ({ dzis, jutro }: DanieWidok) => (dzis && jutro ? "dziś i jutro" : dzis ? "dziś" : jutro ? "jutro" : "poza kartą");
@@ -52,6 +38,7 @@ const bezSubskrypcji = () => () => {};
 
 export function Ulubione() {
   const ulubione = useUlubione();
+  const trybMaili = useTrybMaili();
   // Zapis z urządzenia znamy dopiero w przeglądarce. Do tego czasu nie pokazujemy pustej listy.
   const gotowe = useSyncExternalStore(bezSubskrypcji, () => true, () => false);
   const grupy = GRUPY.map((g) => ({
@@ -97,7 +84,11 @@ export function Ulubione() {
                       <Serduszko typ={u.typ} id={u.id} nazwa={u.nazwa} />
                     </div>
                   )}
-                  {u.typ === "danie" && <WyborMaili id={u.id} nazwa={u.nazwa} tryb={u.maile ?? DOMYSLNY_TRYB_MAILI} />}
+                  {u.typ === "danie" && (
+                    <div className={s.maile}>
+                      <Przelacznik opis={`Mail o daniu: ${u.nazwa}`} nazwa={`maile-${u.id}`} opcje={TRYBY_MAILI} wybrana={u.maile ?? trybMaili} zmien={(tryb) => ustawMaile(u.id, tryb)} />
+                    </div>
+                  )}
                 </li>
               );
             })}

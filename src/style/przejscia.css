@@ -8,8 +8,13 @@
   view-transition-name: szklo-lewe;
 }
 
-[data-ruch] [data-naglowek] > :last-child:is(button, a) {
+[data-ruch] [data-naglowek] > :last-child:is(button),
+[data-ruch] [data-przycisk="wiecej"] {
   view-transition-name: szklo-prawe;
+}
+
+[data-ruch] [data-przycisk="konto"] {
+  view-transition-name: szklo-konto;
 }
 
 [data-ruch] [data-naglowek][data-zwiniety]:not([data-logo]) > :nth-child(2) {
@@ -230,6 +235,7 @@
 /* Szkło stoi nad przejściem. Zdjęcie ekranu nie pamięta rozmycia, więc dokładamy je tu na żywo. */
 ::view-transition-group(szklo-lewe),
 ::view-transition-group(szklo-prawe),
+::view-transition-group(szklo-konto),
 ::view-transition-group(szklo-tytul),
 ::view-transition-group(szklo-pasek) {
   z-index: 3;
@@ -237,6 +243,7 @@
 
 ::view-transition-new(szklo-lewe),
 ::view-transition-new(szklo-prawe),
+::view-transition-new(szklo-konto),
 ::view-transition-new(szklo-tytul),
 ::view-transition-new(szklo-pasek) {
   border-radius: var(--zaokraglenie-pelne);
@@ -247,6 +254,7 @@
 
 ::view-transition-old(szklo-lewe),
 ::view-transition-old(szklo-prawe),
+::view-transition-old(szklo-konto),
 ::view-transition-old(szklo-tytul),
 ::view-transition-old(szklo-pasek) {
   display: none;
@@ -254,6 +262,7 @@
 
 ::view-transition-old(szklo-lewe):only-child,
 ::view-transition-old(szklo-prawe):only-child,
+::view-transition-old(szklo-konto):only-child,
 ::view-transition-old(szklo-tytul):only-child {
   display: block;
   animation: gasnie var(--ruch-szybki) both;
@@ -261,6 +270,7 @@
 
 ::view-transition-new(szklo-lewe):only-child,
 ::view-transition-new(szklo-prawe):only-child,
+::view-transition-new(szklo-konto):only-child,
 ::view-transition-new(szklo-tytul):only-child {
   animation: gasnie var(--ruch-ekran) reverse both;
 }

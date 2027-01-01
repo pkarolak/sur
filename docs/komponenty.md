@@ -10,6 +10,7 @@ Ten opis ma wystarczyć do zbudowania tych samych części w React Native albo F
 - Fokus klawiatury to obrys grubości 3 w kolorze `akcent.podstawowy`, a na ciemnym tle w kolorze tekstu.
 - Przy włączonym ograniczeniu ruchu wszystkie zmiany są natychmiastowe.
 - Margines boczny 24, między sekcjami 40. Treść leży wprost na tle ekranu, a dzielą ją cienkie linie. Cena, status i godzina stoją przy prawym brzegu.
+- Jasny i ciemny wygląd mają te same nazwy tokenów. Ciemne wartości są w `tokens/ciemny/`, a komponent nie sprawdza, który wygląd jest włączony.
 - Ceny, godziny i liczniki mają cyfry równej szerokości.
 - Wciśnięty przycisk zmniejsza się do 97%, wiersz do 98,5%.
 - O tym, że dane są przykładowe, mówi tylko przypis na dole ekranu. O tym, że oferta jest propozycją, mówi jedno słowo na ekran.
@@ -27,12 +28,30 @@ Ten opis ma wystarczyć do zbudowania tych samych części w React Native albo F
 
 ## Nagłówek z dużym tytułem
 
-- **Przeznaczenie:** mówi, gdzie jest gość. Zamyka kartę, prowadzi wstecz albo do Ulubionych.
+- **Przeznaczenie:** mówi, gdzie jest gość. Zamyka kartę, prowadzi wstecz, a na zakładce otwiera konto i menu.
 - **Tokeny:** `typografia.duzy-tytul`, `typografia.drobny` (wiersz nad tytułem), `typografia.naglowek` (mały tytuł), `szklo.*`.
 - **Wymiary:** okrągłe przyciski 44, ikona 22.
 - **Stany:** rozwinięty; zwinięty, gdy duży tytuł wyjechał poza ekran. Wtedy między przyciskami pojawia się mały tytuł na własnym szkle. Strona Południe ma zamiast tytułu logo lokalu na środku, szerokości do 240, a po zwinięciu szklany pasek na całą szerokość z logo wysokości 64. Pasek obejmuje też bezpieczny obszar u góry i niczego nie przesuwa.
-- **Zachowanie:** na zakładce po prawej jest serce Ulubionych, tylko na stronie Południe go nie ma. Karta ma po lewej krzyżyk, a po prawej serce wpisu. Ulubione, Klub i inne pełne ekrany mają po lewej „Wstecz”, które wraca tam, skąd gość przyszedł.
-- **Czytnik ekranu:** duży tytuł jest nagłówkiem pierwszego poziomu, mały jest pomijany. Przyciski: „Zamknij”, „Wstecz”, „Ulubione”.
+- **Zachowanie:** na zakładce po prawej są dwa przyciski, „Zaloguj” i trzy kropki, w odstępie 8. Strona Południe ich nie ma. Karta ma po lewej krzyżyk, a po prawej serce wpisu. Ulubione, Klub i inne pełne ekrany mają po lewej „Wstecz”, które wraca tam, skąd gość przyszedł.
+- **Czytnik ekranu:** duży tytuł jest nagłówkiem pierwszego poziomu, mały jest pomijany. Przyciski: „Zamknij”, „Wstecz”, „Zaloguj” albo „Konto”, „Więcej”.
+
+Ciemne logo na przezroczystym tle odwraca w ciemnym wyglądzie styl, więc plik jest jeden i można go podmienić.
+
+## Konto
+
+- **Przeznaczenie:** pokazowe logowanie, a po nim konto. Stąd wchodzi się do Ulubionych, także bez logowania.
+- **Tokeny:** arkusz jak inne, `akcent.tlo`, `akcent.podstawowy` (kółko z inicjałem), `typografia.tytul`.
+- **Stany:** niezalogowany ma pustą ikonę osoby, przycisk „Zaloguj jako Ola” i wiersz Ulubione. Zalogowany ma ikonę wypełnioną, wiersze Ulubione i Klub Południa oraz „Wyloguj”.
+- **Zachowanie:** nie ma pól do wpisania i niczego nie wysyła. Ulubione zostają po wylogowaniu.
+- **Czytnik ekranu:** po zalogowaniu i wylogowaniu fokus przechodzi na tytuł arkusza.
+
+## Menu pod trzema kropkami
+
+- **Przeznaczenie:** ciemny wygląd, polityka prywatności i ustawienia.
+- **Tokeny:** `szklo.geste`, `zaokraglenie.arkusz`, `akcent.wypelnienie` (włączony), `linia-mocna` (wyłączony), `sprezyna.arkusz`.
+- **Wymiary:** szerokość 276, wiersz co najmniej 48, suwak 50 × 30.
+- **Zachowanie:** wyrasta z przycisku. Zamyka je dotknięcie obok, Escape i powrót przeglądarki. Przełącznik zapisuje wybór od razu i nie zamyka menu. Dopóki gość nic nie wybierze, wygląd jest taki jak w systemie.
+- **Czytnik ekranu:** okno „Więcej”, przełącznik „Ciemny wygląd” i dwa odnośniki.
 
 ## Karta wpisu
 
@@ -146,19 +165,19 @@ Ten opis ma wystarczyć do zbudowania tych samych części w React Native albo F
 - **Zachowanie:** działa od razu, bez otwierania wpisu. Po zmianie pojawia się potwierdzenie.
 - **Czytnik ekranu:** przełącznik „Ulubione: [nazwa]”, wciśnięty albo nie.
 
-## Wybór trybu maili
+## Przełącznik
 
-- **Przeznaczenie:** mówi, kiedy pisać o ulubionym daniu.
-- **Tokeny:** `tlo.zaglebienie`, zaznaczone `tlo.karta`, `typografia.drobny`.
-- **Wymiary:** dwa równe pola, wysokość co najmniej 44.
-- **Stany:** „Mail, gdy jest” (domyślny), „Mail, gdy wraca”.
+- **Przeznaczenie:** dwie albo trzy możliwości obok siebie: kiedy pisać o ulubionym daniu i jaki ma być wygląd.
+- **Tokeny:** `tlo.zaglebienie`, zaznaczone `tlo.wybor`, `typografia.drobny`.
+- **Wymiary:** równe pola, wysokość co najmniej 44.
+- **Stany:** „Mail, gdy jest” (domyślny) i „Mail, gdy wraca”; „Systemowy” (domyślny), „Jasny” i „Ciemny”.
 - **Zachowanie:** zawsze wybrana jest jedna możliwość; wybór zapisuje się od razu.
-- **Czytnik ekranu:** grupa „Mail o daniu: [nazwa]” z dwiema opcjami.
+- **Czytnik ekranu:** grupa opcji z nazwą, np. „Mail o daniu: [nazwa]”.
 
 ## Przycisk główny
 
 - **Przeznaczenie:** jedno najważniejsze działanie na ekranie. Odmiana druga, jaśniejsza, służy prowadzącemu na karnecie.
-- **Tokeny:** `akcent.podstawowy`, `tekst.na-akcencie`, wciśnięty `akcent.wcisniety`; odmiana druga `akcent.tlo`.
+- **Tokeny:** `akcent.wypelnienie`, `tekst.na-akcencie`, wciśnięty `akcent.wypelnienie-wcisniete`; odmiana druga `akcent.tlo`.
 - **Wymiary:** pełna szerokość, wysokość co najmniej 50, kształt kapsuły.
 - **Stany:** zwykły, wciśnięty, wyłączony (`tlo.zaglebienie`, `tekst.drugi`).
 - **Zachowanie:** nie pokazuje ładowania, bo niczego nie wysyła.

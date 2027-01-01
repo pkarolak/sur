@@ -1,0 +1,27 @@
+.tekst {
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.tekst + .tekst,
+.lista + .tekst {
+  margin-top: var(--odstep-m);
+}
+
+.lista {
+  display: grid;
+  gap: var(--odstep-s);
+  margin-top: var(--odstep-m);
+  padding-left: 1.2em;
+  list-style: disc;
+}
+
+.lista ::marker {
+  color: var(--kolor-linia-mocna);
+}
+
+.odnosnik {
+  color: var(--kolor-akcent-podstawowy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

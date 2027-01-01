@@ -1,0 +1,46 @@
+/* Plik wygenerowany z tokens/*.json poleceniem `npm run tokeny`. Nie edytuj ręcznie. */
+:root[data-motyw="ciemny"] {
+  --kolor-tlo-ekran: #1c1a18;
+  --kolor-tlo-karta: #312d29;
+  --kolor-tlo-otoczenie: #131210;
+  --kolor-tlo-zaglebienie: #272420;
+  --kolor-tlo-wybor: #4a443d;
+  --kolor-tlo-zaslona: #0a090899;
+  --kolor-linia-mocna: #857d74;
+  --kolor-linia: #3b3732;
+  --kolor-tekst-glowny: #f3efe9;
+  --kolor-tekst-drugi: #b9b1a7;
+  --kolor-akcent-podstawowy: #ee9f80;
+  --kolor-akcent-wcisniety: #e8b19b;
+  --kolor-akcent-wypelnienie: #b8482a;
+  --kolor-akcent-wypelnienie-wcisniete: #a63d1e;
+  --kolor-akcent-tlo: #3e2921;
+  --kolor-stan-dostepny: #9bcba3;
+  --kolor-stan-dostepny-tlo: #25352a;
+  --kolor-stan-niedostepny: #b9b1a7;
+  --kolor-stan-niedostepny-tlo: #272420;
+  --kolor-etykieta-limit-tlo: #b8482a;
+  --kolor-etykieta-jarskie-tlo: #2d4a35;
+  --kolor-etykieta-jarskie-tekst: #dcead8;
+  --kolor-etykieta-zwykla-tlo: #4a443d;
+  --kolor-etykieta-zwykla-tekst: #f3efe9;
+  --kolor-powitanie-tlo: #3e2921;
+  --kolor-nocna-tlo: #3b3732;
+  --kolor-nocna-tekst: #f3efe9;
+  --kolor-nocna-drugi: #c5c9c2;
+  --kolor-nocna-ozdoba: #4a443d;
+  --kolor-ilustracja-tlo-piec: #57452a;
+  --kolor-ilustracja-tlo-pole: #2d4a35;
+  --kolor-ilustracja-tlo-dom: #5a382b;
+  --kolor-szklo-tlo: #312d2970;
+  --kolor-szklo-srodek: #1c1a18a8;
+  --kolor-szklo-geste: #2c2825eb;
+  --kolor-szklo-pelne: #312d29;
+  --kolor-szklo-swiatlo: #ffffff42;
+  --kolor-szklo-swiatlo-slabe: #ffffff12;
+  --kolor-szklo-obrys: #0a090866;
+  --kolor-szklo-cien: #0a090899;
+  --kolor-szklo-kropla: #4a443deb;
+  --kolor-glebia-cien: #0a090880;
+  --kolor-glebia-przyciemnienie: #0a090870;
+}

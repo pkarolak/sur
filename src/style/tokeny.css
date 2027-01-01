@@ -4,6 +4,7 @@
   --kolor-tlo-karta: #ffffff;
   --kolor-tlo-otoczenie: #dcdfd9;
   --kolor-tlo-zaglebienie: #eaece8;
+  --kolor-tlo-wybor: #ffffff;
   --kolor-tlo-zaslona: #1b1e1a6b;
   --kolor-linia-mocna: #9ea39b;
   --kolor-linia: #dcdfd9;
@@ -12,6 +13,8 @@
   --kolor-tekst-na-akcencie: #ffffff;
   --kolor-akcent-podstawowy: #a63d1e;
   --kolor-akcent-wcisniety: #862f16;
+  --kolor-akcent-wypelnienie: #a63d1e;
+  --kolor-akcent-wypelnienie-wcisniete: #862f16;
   --kolor-akcent-tlo: #fbefe9;
   --kolor-akcent-na-ciemnym: #e8b19b;
   --kolor-stan-dostepny: #2e6b3e;

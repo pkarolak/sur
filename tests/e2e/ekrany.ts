@@ -10,5 +10,5 @@ export const EKRANY = [
   "/sklep", "/sklep?stan=wieczor", "/sklep?stan=zamkniete", "/sklep/rukola-peczek", "/sklep/chleb-poludniowy", "/sklep/tytka-na-piatek",
   "/gospodarstwo", "/gospodarstwo/rukola", "/gospodarstwo/szpinak", "/gospodarstwo/cukinia", "/gospodarstwo/przepisy/salatka-z-rukola",
   "/milonga", `/milonga/${SOBOTY[0]}`, `/milonga/${SOBOTY.at(-1)}`, "/milonga/karnet",
-  "/ulubione", "/ulubione/przykladowy-mail", "/klub", "/zespol",
+  "/ulubione", "/ulubione/przykladowy-mail", "/klub", "/ustawienia", "/prywatnosc", "/zespol",
 ];

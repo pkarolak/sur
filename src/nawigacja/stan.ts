@@ -113,7 +113,7 @@ export const ustawRuch = (nowy: Ruch) => {
   ruch = nowy;
 };
 
-function zapamietajPrzewiniecie() {
+export function zapamietajPrzewiniecie() {
   przewiniecia.set(adres(), window.scrollY);
   zapiszWpis({ ...obecny(), przewiniecie: window.scrollY });
 }
@@ -178,8 +178,8 @@ export function cofnij(nowyRuch: Ruch, poziomWyzej: string, ile = 1): string | n
 }
 
 /**
- * Podgląd na pełnym ekranie ma w historii własny wpis pod tym samym adresem, więc powrót przeglądarki zamyka tylko jego.
- * Wpis niesie identyfikator obrazka. Pola Next.js zostają, dzięki czemu router się nim nie zajmuje.
+ * Podgląd obrazka i menu mają w historii własny wpis pod tym samym adresem, więc powrót przeglądarki zamyka tylko je.
+ * Wpis niesie identyfikator obrazka albo menu. Pola Next.js zostają, dzięki czemu router się nim nie zajmuje.
  */
 type Podglad = (wskazany: string | undefined, odrazu: boolean) => void;
 let podglad: { reaguj: Podglad; adres: string } | null = null;

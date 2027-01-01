@@ -6,7 +6,7 @@
   min-height: 50px;
   padding: var(--odstep-m) var(--odstep-l);
   border-radius: var(--zaokraglenie-pelne);
-  background: var(--kolor-akcent-podstawowy);
+  background: var(--kolor-akcent-wypelnienie);
   color: var(--kolor-tekst-na-akcencie);
   font: var(--typografia-naglowek);
   text-align: center;
@@ -18,12 +18,12 @@
 
 @media (hover: hover) {
   .glowny:hover {
-    background: var(--kolor-akcent-wcisniety);
+    background: var(--kolor-akcent-wypelnienie-wcisniete);
   }
 }
 
 .glowny:active {
-  background: var(--kolor-akcent-wcisniety);
+  background: var(--kolor-akcent-wypelnienie-wcisniete);
   transform: scale(0.97);
 }
 

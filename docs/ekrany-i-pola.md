@@ -21,6 +21,8 @@ Nazwy pól są w `src/dane/typy.ts`. Każda zakładka kończy się adresem, tele
 | Klub Południa | `/klub` | `nazwa`, `cenaRoczna`, `korzysci`, `przyklad` |
 | Ulubione | `/ulubione` | typ i identyfikator wpisu oraz tryb maili z pamięci przeglądarki; stan wpisu z warstwy danych |
 | Wieczorny mail | `/ulubione/przykladowy-mail` | stała treść pokazu, godzina `mailGlowny` z ustawień publikacji |
+| Ustawienia | `/ustawienia` | wybór z pamięci przeglądarki: wygląd i domyślny tryb maili; wyczyszczenie zapisu |
+| Polityka prywatności | `/prywatnosc` | stała treść: co zapisuje przeglądarka i co wychodzi poza urządzenie |
 | Zespół | `/zespol` | osoba: `imie`, `zakresy`, `aktywna`; po jednym wpisie z każdego zakresu; DJ: `pseudonim` |
 
 Porę dnia na stronie Południe, w Restauracji i w Sklepie zmienia dopisek `?stan=` w adresie: `wieczor` (jest już jutro), `zamkniete` (dzień wolny), a na stronie Południe i w Restauracji także `rano` (przed publikacją menu).

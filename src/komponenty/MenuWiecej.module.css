@@ -1,0 +1,105 @@
+/* Menu wyrasta z przycisku. Przeglądarka bez `@starting-style` pokazuje je od razu. */
+.menu {
+  position: fixed;
+  inset: calc(env(safe-area-inset-top) + var(--wymiar-naglowek))
+    max(var(--odstep-l), env(safe-area-inset-right), calc(50% - var(--wymiar-kolumna) / 2 + var(--odstep-l))) auto auto;
+  width: min(276px, 100vw - 2 * var(--odstep-l));
+  max-height: calc(100dvh - env(safe-area-inset-top) - var(--wymiar-naglowek) - var(--odstep-l));
+  border: 0;
+  border-radius: var(--zaokraglenie-arkusz);
+  color: var(--kolor-tekst-glowny);
+  opacity: 0;
+  transform: scale(0.4);
+  transform-origin: calc(100% - 22px) -30px;
+  transition:
+    opacity var(--ruch-szybki),
+    transform var(--ruch-szybki) ease-in,
+    overlay var(--ruch-szybki) allow-discrete,
+    display var(--ruch-szybki) allow-discrete;
+}
+
+.menu[open] {
+  opacity: 1;
+  transform: none;
+  transition-duration: var(--ruch-szybki), var(--czas-sprezyna-arkusz);
+  transition-timing-function: ease-out, var(--krzywa-sprezyna-arkusz);
+}
+
+@starting-style {
+  .menu[open] {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+.menu::backdrop {
+  background: none;
+}
+
+.srodek {
+  padding: var(--odstep-s);
+}
+
+.wiersz {
+  display: flex;
+  align-items: center;
+  gap: var(--odstep-m);
+  width: 100%;
+  min-height: 48px;
+  padding: var(--odstep-xs) var(--odstep-m);
+  border-radius: calc(var(--zaokraglenie-arkusz) - var(--odstep-s));
+  font: var(--typografia-tekst);
+  text-align: start;
+  transition: background-color var(--ruch-szybki);
+}
+
+.wiersz:active {
+  background: var(--kolor-linia);
+}
+
+@media (hover: hover) {
+  .wiersz:hover {
+    background: var(--kolor-linia);
+  }
+}
+
+.wiersz:focus-visible {
+  border-radius: calc(var(--zaokraglenie-arkusz) - var(--odstep-s));
+  outline-offset: -3px;
+}
+
+.kreska {
+  margin: var(--odstep-xs) var(--odstep-m);
+  border: 0;
+  border-top: 1px solid var(--kolor-linia);
+}
+
+.suwak {
+  flex: none;
+  width: 50px;
+  height: 30px;
+  margin-left: auto;
+  padding: 2px;
+  border-radius: var(--zaokraglenie-pelne);
+  background: var(--kolor-linia-mocna);
+  transition: background-color var(--ruch-szybki);
+}
+
+.suwak::before {
+  content: "";
+  display: block;
+  width: 26px;
+  height: 26px;
+  border-radius: inherit;
+  background: var(--kolor-tekst-na-akcencie);
+  box-shadow: 0 1px 3px var(--kolor-glebia-cien);
+  transition: transform var(--czas-sprezyna-arkusz) var(--krzywa-sprezyna-arkusz);
+}
+
+[aria-checked="true"] > .suwak {
+  background: var(--kolor-akcent-wypelnienie);
+}
+
+[aria-checked="true"] > .suwak::before {
+  transform: translateX(20px);
+}

@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Dymek } from "@/komponenty/Dymek";
+import { Motyw } from "@/komponenty/Motyw";
 import { Soczewka } from "@/komponenty/Soczewka";
 import { PasekZakladek } from "@/komponenty/PasekZakladek";
 import { SledzenieEkranow } from "@/nawigacja/SledzenieEkranow";
+import { SKRYPT_MOTYWU } from "@/pamiec/skrypt-motywu";
 import "@/style/globalne.css";
 
 export const metadata: Metadata = {
@@ -18,13 +20,13 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#f5f6f4",
 };
 
 export default function Uklad({ children }: { children: ReactNode }) {
   return (
-    <html lang="pl">
+    <html lang="pl" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: SKRYPT_MOTYWU }} />
         {/* Zwykłe znaczniki, bo `metadata` dopisałoby do obrazka adres localhost. */}
         <meta property="og:title" content="Południe, wersja pokazowa" />
         <meta property="og:image" content="/og.jpg" />
@@ -40,6 +42,7 @@ export default function Uklad({ children }: { children: ReactNode }) {
         <PasekZakladek />
         <Dymek />
         <Soczewka />
+        <Motyw />
       </body>
     </html>
   );

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { TLO_EKRANU } from "@/style/tlo-ekranu";
 
 export const dynamic = "force-static";
 
@@ -9,8 +10,8 @@ export default function manifest(): MetadataRoute.Manifest {
     lang: "pl",
     start_url: "/",
     display: "standalone",
-    background_color: "#f5f6f4",
-    theme_color: "#f5f6f4",
+    background_color: TLO_EKRANU.jasny,
+    theme_color: TLO_EKRANU.jasny,
     icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml" }],
   };
 }

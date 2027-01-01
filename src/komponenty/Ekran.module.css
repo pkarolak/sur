@@ -1,4 +1,4 @@
-/* Nagłówek to trzy osobne szkła nad treścią: przycisk, tytuł i serce. Sam nie ma tła. */
+/* Nagłówek to trzy osobne szkła nad treścią: przycisk, tytuł i serce albo dwa przyciski zakładki. Sam nie ma tła. */
 .gora {
   position: sticky;
   z-index: var(--warstwa-naglowek);
@@ -10,6 +10,17 @@
   padding: calc(env(safe-area-inset-top) + var(--odstep-s)) max(var(--odstep-l), env(safe-area-inset-right)) var(--odstep-s)
     max(var(--odstep-l), env(safe-area-inset-left));
   pointer-events: none;
+}
+
+/* Po lewej nic nie ma, więc długi tytuł może się przesunąć ze środka, zamiast się ucinać. */
+.gora[data-zakladka] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(max-content, 1fr);
+}
+
+.akcje {
+  display: flex;
+  gap: var(--odstep-s);
+  justify-self: end;
 }
 
 .gora > * {
@@ -126,7 +137,7 @@
   border-radius: var(--zaokraglenie-pelne);
 }
 
-/* Na cienkim szkle akcent jest ciemniejszy, bo pod spodem może być czarne zdjęcie. */
+/* Na cienkim szkle akcent jest mocniejszy, bo pod spodem może być każde zdjęcie. */
 .pelne {
   color: var(--kolor-akcent-wcisniety);
 }
@@ -200,10 +211,14 @@
   margin-bottom: var(--odstep-xl);
 }
 
-/* Na zakładce po lewej nie ma przycisku, więc tytuł wsuwa się obok serca. */
+/* Na zakładce po lewej nie ma przycisku, więc mały wiersz stoi na wysokości przycisków, a pod nimi tytuł na całą szerokość. */
 .zakladkowy {
   margin-top: -40px;
-  padding-right: calc(var(--wymiar-dotyk) + var(--odstep-s));
+}
+
+.zakladkowy .nadtytul {
+  margin-bottom: var(--odstep-m);
+  padding-right: calc(2 * (var(--wymiar-dotyk) + var(--odstep-s)));
 }
 
 .podTytulem:not(:empty) {
@@ -234,6 +249,11 @@
   width: min(62vw, 240px);
   height: auto;
   margin-inline: auto;
+}
+
+/* Plik jest ciemny na przezroczystym tle. Odwrócenie jasności działa z każdym takim plikiem i zachowuje barwy. */
+:root[data-motyw="ciemny"] :is(.zLogo, .pasekLogo) img {
+  filter: invert(1) hue-rotate(180deg);
 }
 
 .wglab {

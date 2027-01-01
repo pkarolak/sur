@@ -1,4 +1,5 @@
 @import "./tokeny.css";
+@import "./tokeny-ciemne.css";
 @import "./szklo.css";
 @import "./glebia.css";
 @import "./przejscia.css";
@@ -15,6 +16,7 @@
 }
 
 html {
+  color-scheme: light;
   /* 1 rem = tekst podstawowy (17 pt). */
   font-size: 106.25%;
   -webkit-text-size-adjust: 100%;
@@ -23,6 +25,10 @@ html {
   color: var(--kolor-tekst-glowny);
   scroll-padding-top: 5rem;
   scroll-padding-bottom: 7rem;
+}
+
+html[data-motyw="ciemny"] {
+  color-scheme: dark;
 }
 
 /* Na iPhonie i iPadzie rozmiar pisma idzie za ustawieniem „Większy tekst”. */
@@ -109,7 +115,7 @@ svg {
   left: 50%;
   padding: var(--odstep-m) var(--odstep-l);
   border-radius: var(--zaokraglenie-pelne);
-  background: var(--kolor-akcent-podstawowy);
+  background: var(--kolor-akcent-wypelnienie);
   color: var(--kolor-tekst-na-akcencie);
   transform: translate(-50%, -200%);
 }

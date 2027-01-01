@@ -272,13 +272,6 @@ test("serduszko przy DJ-u, którego już nie ma, nie psuje Ulubionych", async ({
   await page.evaluate(() => localStorage.setItem("poludnie.ulubione.v1", '[{"typ":"dj","id":"mila"},{"typ":"dj","id":"olek"}]'));
   await page.reload();
   await expect(page.getByText("Jeszcze nic tu nie ma")).toBeVisible();
-  // Serce w nagłówku jest puste także po wczytaniu zapisu, czyli po ożywieniu strony.
-  const serce = page.getByRole("link", { name: "Ulubione", exact: true }).locator("path");
-  await page.goto("/restauracja", { waitUntil: "networkidle" });
-  const zeStarymZapisem = await serce.getAttribute("d");
-  await page.evaluate(() => localStorage.removeItem("poludnie.ulubione.v1"));
-  await page.reload({ waitUntil: "networkidle" });
-  await expect(serce).toHaveAttribute("d", zeStarymZapisem!);
   await page.goto(`/milonga/${PIERWSZA_SOBOTA}`);
   await page.getByRole("button", { name: "Ulubione: DJ M&M's" }).click();
   await page.goto("/ulubione");

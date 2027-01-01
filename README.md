@@ -35,11 +35,12 @@ Daty w przykładach są liczone od tego dnia, więc po ponownym zbudowaniu przyk
 
 | Miejsce | Zawartość |
 | --- | --- |
-| `tokens/` | kolory, odstępy, pismo i ruch: jedyne miejsce, w którym się je zmienia |
+| `tokens/` | kolory, odstępy, pismo i ruch: jedyne miejsce, w którym się je zmienia; ciemny wygląd w `tokens/ciemny/` |
 | `src/dane/przyklady/` | wszystkie treści |
 | `src/dane/warstwa.ts` | funkcje, z których czytają ekrany |
 | `src/dane/index.ts` | miejsce na przyszłe podłączenie Sanity |
 | `src/ekrany/`, `src/komponenty/` | ekrany i ich części |
+| `src/pamiec/` | wybory zapisane w przeglądarce: wygląd, konto pokazowe, maile |
 | `src/nawigacja/` | historia zakładek i przejścia między ekranami |
 | `src/app/` | adresy |
 

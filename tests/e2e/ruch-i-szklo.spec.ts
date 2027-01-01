@@ -9,9 +9,9 @@ const otworz = async (page: Page) => {
   await expect.poll(() => przesuniecie(page)).toBe(0);
 };
 const przesuniecie = (page: Page) =>
-  page.locator("dialog [data-uchwyt]").evaluate((e) => Math.round(new DOMMatrixReadOnly(getComputedStyle(e.parentElement!).transform).m42));
+  page.locator("dialog[open] [data-uchwyt]").evaluate((e) => Math.round(new DOMMatrixReadOnly(getComputedStyle(e.parentElement!).transform).m42));
 const zlap = async (page: Page) => {
-  const r = (await page.locator("dialog [data-uchwyt]").boundingBox())!;
+  const r = (await page.locator("dialog[open] [data-uchwyt]").boundingBox())!;
   const [x, y] = [r.x + r.width / 2, r.y + r.height / 2];
   await page.mouse.move(x, y);
   await page.mouse.down();
@@ -38,7 +38,7 @@ test.describe("arkusz idzie za palcem", () => {
 
   test("przeciągnięty daleko się zamyka i oddaje fokus", async ({ page }) => {
     const { x, y } = await zlap(page);
-    const wysokosc = (await page.locator("dialog [data-uchwyt]").evaluate((e) => e.parentElement!.offsetHeight));
+    const wysokosc = (await page.locator("dialog[open] [data-uchwyt]").evaluate((e) => e.parentElement!.offsetHeight));
     await page.mouse.move(x, y + wysokosc * 0.5, { steps: 10 });
     await page.waitForTimeout(150);
     await page.mouse.move(x, y + wysokosc * 0.5 + 1);
@@ -64,7 +64,7 @@ test.describe("arkusz idzie za palcem", () => {
 
   test("można go złapać w połowie zamykania", async ({ page }) => {
     await page.evaluate(() => {
-      const panel = document.querySelector<HTMLElement>("dialog [data-uchwyt]")!.parentElement!;
+      const panel = document.querySelector<HTMLElement>("dialog[open] [data-uchwyt]")!.parentElement!;
       const uchwyt = panel.querySelector<HTMLElement>("[data-uchwyt]")!;
       uchwyt.setPointerCapture = () => {};
       const zdarzenie = (typ: string) => uchwyt.dispatchEvent(new PointerEvent(typ, { clientY: 300, button: 0, pointerId: 1 }));
@@ -100,10 +100,10 @@ test.describe("arkusz idzie za palcem", () => {
       await c.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
     };
     await palec(700, 500);
-    await expect.poll(() => page.locator("dialog [data-tresc]").evaluate((e) => e.scrollTop)).toBeGreaterThan(20);
+    await expect.poll(() => page.locator("dialog[open] [data-tresc]").evaluate((e) => e.scrollTop)).toBeGreaterThan(20);
     await expect(arkusz(page)).toBeVisible();
     // Treść po puszczeniu jedzie jeszcze rozpędem.
-    const tresc = page.locator("dialog [data-tresc]");
+    const tresc = page.locator("dialog[open] [data-tresc]");
     await expect(async () => {
       await tresc.evaluate((e) => { e.scrollTop = 0; });
       await page.waitForTimeout(300);
@@ -192,7 +192,8 @@ test.describe("szkło", () => {
     return 0.2126 * x + 0.7152 * y + 0.0722 * z;
   };
 
-  test("tekst na nim ma 4,5:1 nad najjaśniejszym i najciemniejszym zdjęciem", async ({ page, browserName }) => {
+  for (const [motyw, colorScheme, kolor] of [["jasnym", "light", [0x1b, 0x1e, 0x1a]], ["ciemnym", "dark", [0xf3, 0xef, 0xe9]]] as const) test(`tekst na nim ma 4,5:1 nad najjaśniejszym i najciemniejszym zdjęciem w motywie ${motyw}`, async ({ page, browserName }) => {
+    await page.emulateMedia({ colorScheme });
     test.skip(browserName !== "chromium", "WebKit na Linuksie nie rysuje rozmycia tła");
     const katalog = "public/zdjecia/dania";
     const pliki = await Promise.all(
@@ -217,12 +218,15 @@ test.describe("szkło", () => {
         ...(await page.locator("nav[aria-label='Zakładki'] li span").all()),
         ...(await page.locator("header button svg").all()),
       ];
-      const pismo = jasnosc(0x1b, 0x1e, 0x1a);
+      const pismo = jasnosc(kolor[0], kolor[1], kolor[2]);
       for (const pole of pola) {
         const r = (await pole.boundingBox())!;
         const { data, info } = await sharp(await page.screenshot({ clip: r })).removeAlpha().raw().toBuffer({ resolveWithObject: true });
         let najgorszy = Infinity;
-        for (let i = 0; i < data.length; i += info.channels) najgorszy = Math.min(najgorszy, (jasnosc(data[i], data[i + 1], data[i + 2]) + 0.05) / (pismo + 0.05));
+        for (let i = 0; i < data.length; i += info.channels) {
+          const tlo = jasnosc(data[i], data[i + 1], data[i + 2]);
+          najgorszy = Math.min(najgorszy, (Math.max(tlo, pismo) + 0.05) / (Math.min(tlo, pismo) + 0.05));
+        }
         expect(najgorszy, `${p}, ${JSON.stringify(r)}`).toBeGreaterThanOrEqual(4.5);
       }
     }

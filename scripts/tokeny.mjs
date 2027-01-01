@@ -101,18 +101,35 @@ StyleDictionary.registerFormat({
   },
 });
 
+const TLO = "kolor-tlo-ekran";
+const barwa = (tokeny, sciezka) => kolorHex(wartosc(tokeny.find((t) => t.path.join("-") === sciezka)));
+
+/** Tryb ciemny podmienia tylko kolory. Tokeny, których tu nie ma, są w obu trybach takie same. */
+StyleDictionary.registerFormat({
+  name: "poludnie/css-ciemny",
+  format: ({ dictionary }) =>
+    `/* ${naglowek} */\n:root[data-motyw="ciemny"] {\n${dictionary.allTokens.flatMap(cssZTokena).map((l) => `  ${l}`).join("\n")}\n}\n`,
+});
+
+/** Pasek przeglądarki i manifest nie czytają zmiennych CSS. */
+StyleDictionary.registerFormat({
+  name: "poludnie/tlo",
+  format: ({ dictionary, options }) =>
+    `// ${naglowek}\nexport const TLO_EKRANU = ${JSON.stringify({ jasny: options.jasneTlo(), ciemny: barwa(dictionary.allTokens, TLO) })} as const;\n`,
+});
+
 StyleDictionary.registerFormat({
   name: "poludnie/react-native",
-  format: ({ dictionary }) => {
+  format: ({ dictionary, options }) => {
     const wynik = {};
     for (const token of dictionary.allTokens) wynik[wielblad(token.path)] = reactNativeZTokena(token);
-    return `// ${naglowek}\nexport const tokeny = ${JSON.stringify(wynik, null, 2)} as const;\n`;
+    return `// ${naglowek}\nexport const ${options.nazwa ?? "tokeny"} = ${JSON.stringify(wynik, null, 2)} as const;\n`;
   },
 });
 
 StyleDictionary.registerFormat({
   name: "poludnie/flutter",
-  format: ({ dictionary }) => {
+  format: ({ dictionary, options }) => {
     const linie = dictionary.allTokens.flatMap((token) => {
       const n = wielblad(token.path);
       const w = wartosc(token);
@@ -130,7 +147,7 @@ StyleDictionary.registerFormat({
         ];
       return [];
     });
-    return `// ${naglowek}\nimport 'package:flutter/widgets.dart';\n\nabstract final class Tokeny {\n${linie.join("\n")}\n}\n`;
+    return `// ${naglowek}\nimport 'package:flutter/widgets.dart';\n\nabstract final class ${options.nazwa ?? "Tokeny"} {\n${linie.join("\n")}\n}\n`;
   },
 });
 
@@ -158,3 +175,32 @@ const sd = new StyleDictionary({
 });
 
 await sd.buildAllPlatforms();
+
+const jasne = (await sd.getPlatformTokens("css")).allTokens;
+const zCiemnych = (token) => token.isSource;
+await new StyleDictionary({
+  include: ["tokens/*.json"],
+  source: ["tokens/ciemny/*.json"],
+  usesDtcg: true,
+  log: { verbosity: "verbose", warnings: "error" },
+  platforms: {
+    css: {
+      transforms: ["name/kebab"],
+      buildPath: "src/style/",
+      files: [
+        { destination: "tokeny-ciemne.css", format: "poludnie/css-ciemny", filter: zCiemnych },
+        { destination: "tlo-ekranu.ts", format: "poludnie/tlo", filter: zCiemnych, options: { jasneTlo: () => barwa(jasne, TLO) } },
+      ],
+    },
+    reactNative: {
+      transforms: ["name/kebab"],
+      buildPath: "eksport/",
+      files: [{ destination: "tokeny-ciemne.react-native.ts", format: "poludnie/react-native", filter: zCiemnych, options: { nazwa: "tokenyCiemne" } }],
+    },
+    flutter: {
+      transforms: ["name/kebab"],
+      buildPath: "eksport/",
+      files: [{ destination: "tokeny-ciemne.dart", format: "poludnie/flutter", filter: zCiemnych, options: { nazwa: "TokenyCiemne" } }],
+    },
+  },
+}).buildAllPlatforms();

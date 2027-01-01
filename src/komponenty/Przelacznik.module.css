@@ -1,0 +1,55 @@
+.grupa {
+  min-width: 0;
+  border: 0;
+}
+
+.przelacznik {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(var(--ile), minmax(0, 1fr));
+  padding: 2px;
+  border-radius: var(--zaokraglenie-karta);
+  background: var(--kolor-tlo-zaglebienie);
+}
+
+.przelacznik::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 2px auto 2px 2px;
+  width: calc((100% - 4px) / var(--ile));
+  border-radius: calc(var(--zaokraglenie-karta) - 2px);
+  background: var(--kolor-tlo-wybor);
+  box-shadow: 0 1px 3px var(--kolor-glebia-cien);
+  transform: translateX(calc(var(--ktora) * 100%));
+  transition: transform var(--czas-sprezyna-arkusz) var(--krzywa-sprezyna-arkusz);
+}
+
+.opcja {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: var(--wymiar-dotyk);
+  padding-inline: var(--odstep-s);
+  border-radius: calc(var(--zaokraglenie-karta) - 2px);
+  color: var(--kolor-tekst-drugi);
+  cursor: pointer;
+  font: var(--typografia-drobny);
+  font-weight: 600;
+  text-align: center;
+  transition: color var(--ruch-szybki), transform var(--ruch-szybki);
+}
+
+.opcja:active {
+  transform: scale(0.97);
+}
+
+.opcja:has(:checked) {
+  color: var(--kolor-tekst-glowny);
+}
+
+.opcja:has(:focus-visible) {
+  outline: 3px solid var(--kolor-akcent-podstawowy);
+  outline-offset: 1px;
+}

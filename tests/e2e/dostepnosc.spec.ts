@@ -6,9 +6,9 @@ const szerokoscTresci = (page: Page) => page.evaluate(() => document.documentEle
 const naruszenia = async (page: Page) =>
   (await new AxeBuilder({ page }).analyze()).violations.map((v) => `${page.url()} ${v.id}: ${v.nodes.map((n) => n.target).join(" | ")}`);
 
-test("skan dostępności wszystkich ekranów", async ({ page }) => {
+for (const [motyw, colorScheme] of [["jasnym", "light"], ["ciemnym", "dark"]] as const) test(`skan dostępności wszystkich ekranów w motywie ${motyw}`, async ({ page }) => {
   test.slow();
-  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.emulateMedia({ reducedMotion: "reduce", colorScheme });
   await page.addInitScript(() => localStorage.setItem("poludnie.ulubione.v1", '[{"typ":"danie","id":"ciasto-ze-sliwkami"},{"typ":"dj","id":"m-and-ms"}]'));
   const wszystkie: string[] = [];
   for (const adres of EKRANY) {
@@ -21,6 +21,14 @@ test("skan dostępności wszystkich ekranów", async ({ page }) => {
   wszystkie.push(...(await naruszenia(page)));
   await page.goto("/sklep");
   await page.getByRole("button", { name: /^Wersja pokazowa/ }).click();
+  wszystkie.push(...(await naruszenia(page)));
+  await page.goto("/sklep");
+  await page.getByRole("button", { name: "Więcej" }).click();
+  wszystkie.push(...(await naruszenia(page)));
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Zaloguj", exact: true }).click();
+  wszystkie.push(...(await naruszenia(page)));
+  await page.getByRole("button", { name: "Zaloguj jako Ola" }).click();
   wszystkie.push(...(await naruszenia(page)));
   expect(wszystkie).toEqual([]);
 });

@@ -56,6 +56,11 @@
   text-wrap: pretty;
 }
 
+/* Lista albo przycisk pod akapitem. */
+.podTekstem {
+  margin-top: var(--odstep-l);
+}
+
 /* Scena od brzegu do brzegu nad tytułem. */
 .scena {
   display: grid;

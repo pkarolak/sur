@@ -6,6 +6,7 @@ abstract final class Tokeny {
   static const kolorTloKarta = Color(0xFFFFFFFF);
   static const kolorTloOtoczenie = Color(0xFFDCDFD9);
   static const kolorTloZaglebienie = Color(0xFFEAECE8);
+  static const kolorTloWybor = Color(0xFFFFFFFF);
   static const kolorTloZaslona = Color(0x6B1B1E1A);
   static const kolorLiniaMocna = Color(0xFF9EA39B);
   static const kolorLinia = Color(0xFFDCDFD9);
@@ -14,6 +15,8 @@ abstract final class Tokeny {
   static const kolorTekstNaAkcencie = Color(0xFFFFFFFF);
   static const kolorAkcentPodstawowy = Color(0xFFA63D1E);
   static const kolorAkcentWcisniety = Color(0xFF862F16);
+  static const kolorAkcentWypelnienie = Color(0xFFA63D1E);
+  static const kolorAkcentWypelnienieWcisniete = Color(0xFF862F16);
   static const kolorAkcentTlo = Color(0xFFFBEFE9);
   static const kolorAkcentNaCiemnym = Color(0xFFE8B19B);
   static const kolorStanDostepny = Color(0xFF2E6B3E);

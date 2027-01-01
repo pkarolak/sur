@@ -1,21 +1,21 @@
 "use client";
 
-import { CaretLeftIcon, HeartIcon, XIcon } from "@phosphor-icons/react";
+import { CaretLeftIcon, XIcon } from "@phosphor-icons/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Odnosnik } from "@/nawigacja/Odnosnik";
 import { kluczDuzego, przejdz, saPrzejscia, type Ruch } from "@/nawigacja/przejscia";
 import { cofnij, odczytajRuch, zacznijPowrot } from "@/nawigacja/stan";
 import { poczatekZakladki, type IdZakladki } from "@/nawigacja/zakladki";
-import { useUlubione } from "@/ulubione/stan";
+import { Konto } from "./Konto";
 import { Logo } from "./Logo";
+import { MenuWiecej } from "./MenuWiecej";
 import { Przypis, type WyborStanu } from "./Przypis";
 import { useKarta } from "./useKarta";
 import s from "./Ekran.module.css";
 
 interface Wlasciwosci {
   tytul: string;
-  /** Samo logo lokalu na środku, bez serca i wiersza nad nim. Tytuł zostaje jego opisem. */
+  /** Samo logo lokalu na środku, bez przycisków i wiersza nad nim. Tytuł zostaje jego opisem. */
   logo?: boolean;
   nadtytul?: string;
   /** Karta wpisu i jej własna zakładka. Zamyka się krzyżykiem i odsłania ekran, z którego ją otwarto. */
@@ -50,7 +50,6 @@ export function Ekran({ tytul, logo, nadtytul, karta, wstecz, podTytulem, serce,
   const [podTrescia, setPodTrescia] = useState(false);
   const [ruch] = useState(ruchEkranu);
   const wyzej = karta ? poczatekZakladki(karta) : wstecz;
-  const maUlubione = useUlubione().length > 0;
 
   useEffect(() => {
     const cel = naglowek.current;
@@ -88,7 +87,7 @@ export function Ekran({ tytul, logo, nadtytul, karta, wstecz, podTytulem, serce,
 
   return (
     <>
-      <header ref={gora} className={s.gora} data-naglowek="" data-logo={logo || undefined} data-brzeg={(wyzej ? podTrescia || zwiniety : zwiniety) || undefined} data-zwiniety={zwiniety || undefined}>
+      <header ref={gora} className={s.gora} data-naglowek="" data-logo={logo || undefined} data-zakladka={(!wyzej && !logo) || undefined} data-brzeg={(wyzej ? podTrescia || zwiniety : zwiniety) || undefined} data-zwiniety={zwiniety || undefined}>
         {wyzej ? (
           <button
             type="button"
@@ -106,9 +105,10 @@ export function Ekran({ tytul, logo, nadtytul, karta, wstecz, podTytulem, serce,
         {wyzej || logo ? (
           serce ?? <span />
         ) : (
-          <Odnosnik href="/ulubione" className={`szklo ${s.okragly}`} data-ksztalt="kolo" aria-label="Ulubione">
-            <HeartIcon size={22} weight={maUlubione ? "fill" : "regular"} className={maUlubione ? s.pelne : undefined} aria-hidden="true" />
-          </Odnosnik>
+          <div className={s.akcje}>
+            <Konto />
+            <MenuWiecej />
+          </div>
         )}
       </header>
       <main id="tresc" tabIndex={-1} className={`${s.ekran} ${s[ruch] ?? ""}`}>

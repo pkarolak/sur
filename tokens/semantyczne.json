@@ -18,6 +18,10 @@
         "$value": "{paleta.porcelana.100}",
         "$description": "Tło wyboru i wciśniętego wiersza"
       },
+      "wybor": {
+        "$value": "{paleta.biel.0}",
+        "$description": "Wybrana możliwość na zagłębionym tle"
+      },
       "zaslona": {
         "$value": {
           "colorSpace": "srgb",
@@ -54,9 +58,16 @@
     "akcent": {
       "podstawowy": {
         "$value": "{paleta.terakota.600}",
-        "$description": "Odnośniki, przyciski, aktywna zakładka, serduszka"
+        "$description": "Odnośniki, aktywna zakładka, serduszka i obrys fokusu"
       },
       "wcisniety": {
+        "$value": "{paleta.terakota.700}"
+      },
+      "wypelnienie": {
+        "$value": "{paleta.terakota.600}",
+        "$description": "Pełne tło pod białym tekstem: przycisk główny, środkowe koło, włączony przełącznik"
+      },
+      "wypelnienie-wcisniete": {
         "$value": "{paleta.terakota.700}"
       },
       "tlo": {
