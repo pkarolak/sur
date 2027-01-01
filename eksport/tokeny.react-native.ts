@@ -139,7 +139,7 @@ export const tokeny = {
   "wymiarMiniatura": 56,
   "wymiarIkona": 24,
   "wymiarZakladkaTresci": 28,
-  "wymiarNaglowek": 60,
+  "wymiarNaglowek": 68,
   "ruchSzybki": 160,
   "ruchEkran": 320,
   "ruchOdsloniecie": 420,

@@ -30,8 +30,8 @@ Ten opis ma wystarczyć do zbudowania tych samych części w React Native albo F
 
 - **Przeznaczenie:** mówi, gdzie jest gość. Zamyka kartę, prowadzi wstecz, a na zakładce otwiera konto i menu.
 - **Tokeny:** `typografia.duzy-tytul`, `typografia.drobny` (wiersz nad tytułem), `typografia.naglowek` (mały tytuł), `szklo.*`.
-- **Wymiary:** okrągłe przyciski 44, ikona 22.
-- **Stany:** rozwinięty; zwinięty, gdy duży tytuł wyjechał poza ekran. Wtedy między przyciskami pojawia się mały tytuł na własnym szkle. Strona Południe ma zamiast tytułu logo lokalu przy lewej krawędzi, szerokości do 240, a po zwinięciu szklany pasek na całą szerokość: z lewej logo wysokości 64, z prawej te same dwa przyciski na środku wysokości paska. Pasek obejmuje też bezpieczny obszar u góry i niczego nie przesuwa.
+- **Wymiary:** okrągłe przyciski 44, ikona 22. Odstęp od góry, liczony pod bezpiecznym obszarem, jest taki sam jak od boku: 16.
+- **Stany:** rozwinięty; zwinięty, gdy duży tytuł wyjechał poza ekran. Wtedy między przyciskami pojawia się mały tytuł na własnym szkle. Strona Południe ma zamiast tytułu logo lokalu wysokości 64, przy lewej krawędzi treści i na wspólnej osi z przyciskami. Po przewinięciu logo i przyciski stoją w miejscu, a pod nimi pojawia się szkło na całą szerokość, także w bezpiecznym obszarze u góry.
 - **Zachowanie:** na zakładce po prawej są dwa przyciski, „Zaloguj” i trzy kropki, w odstępie 8, także na stronie Południe. Karta ma po lewej krzyżyk, a po prawej serce wpisu. Ulubione, Klub i inne pełne ekrany mają po lewej „Wstecz”, które wraca tam, skąd gość przyszedł.
 - **Czytnik ekranu:** duży tytuł jest nagłówkiem pierwszego poziomu, mały jest pomijany. Przyciski: „Zamknij”, „Wstecz”, „Zaloguj” albo „Konto”, „Więcej”.
 

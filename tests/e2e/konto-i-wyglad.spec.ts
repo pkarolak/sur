@@ -27,27 +27,41 @@ test("każda zakładka ma w rogu logowanie i menu", async ({ page }) => {
   }
 });
 
-test("przyciski na stronie Południe nie nachodzą na logo i zostają na pasku po przewinięciu", async ({ page }) => {
+test("przyciski są tak samo daleko od góry jak od boku", async ({ page }) => {
+  for (const szerokosc of [320, 390, 1280]) {
+    await page.setViewportSize({ width: szerokosc, height: 844 });
+    for (const adres of ZAKLADKI) {
+      await page.goto(adres);
+      const naglowek = (await page.locator("header[data-naglowek]").boundingBox())!;
+      const r = (await page.getByRole("button", { name: "Więcej" }).boundingBox())!;
+      expect(naglowek.x + naglowek.width - r.x - r.width, `${adres} ${szerokosc}`).toBe(r.y);
+    }
+  }
+});
+
+test("logo ma wspólną oś z przyciskami, a po przewinięciu dochodzi tylko szkło", async ({ page }) => {
   for (const szerokosc of [320, 390]) {
     await page.setViewportSize({ width: szerokosc, height: 844 });
     await page.goto("/", { waitUntil: "networkidle" });
+    await expect(page.getByRole("heading", { level: 1, name: "Południe" })).toBeAttached();
+    const logo = page.locator("header img");
     const konto = page.getByRole("button", { name: "Zaloguj", exact: true });
-    const obok = async (logo: string) => {
-      const [l, k] = [(await page.locator(logo).boundingBox())!, (await konto.boundingBox())!];
-      expect(l.x + l.width, `${logo} ${szerokosc}`).toBeLessThanOrEqual(k.x);
-    };
-    await obok("main h1 img");
+    const polozenie = async () => [(await logo.boundingBox())!, (await konto.boundingBox())!];
+    const przed = await polozenie();
+    const [l, k] = przed;
+    expect(l.x + l.width).toBeLessThan(k.x - 40);
+    expect(l.y + l.height / 2).toBeCloseTo(k.y + k.height / 2, 0);
+    const wysokosc = await page.evaluate(() => document.documentElement.scrollHeight);
+
+    const szklo = page.locator("header > .szklo");
+    await expect(szklo).toBeHidden();
     await page.evaluate(() => scrollTo(0, 400));
-    const male = page.locator("header img");
-    await expect(male).toBeVisible();
-    // Przyciski stoją na środku wysokości paska i dają się dotknąć.
-    await expect.poll(async () => {
-      const [l, k] = [(await male.boundingBox())!, (await konto.boundingBox())!];
-      return Math.round(l.y + l.height / 2 - k.y - k.height / 2);
-    }).toBe(0);
-    await obok("header img");
-    const r = (await page.getByRole("button", { name: "Więcej" }).boundingBox())!;
-    await page.mouse.click(r.x + r.width / 2, r.y + r.height / 2);
+    await expect(szklo).toBeVisible();
+    expect((await szklo.boundingBox())!).toMatchObject({ x: 0, y: 0, width: szerokosc });
+    expect(await polozenie()).toEqual(przed);
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(wysokosc);
+
+    await page.mouse.click(k.x + k.width + 30, k.y + k.height / 2);
     await expect(menu(page)).toBeVisible();
     expect(await page.evaluate(() => scrollY)).toBe(400);
   }

@@ -553,7 +553,7 @@
     },
     "naglowek": {
       "$value": {
-        "value": 60,
+        "value": 68,
         "unit": "px"
       }
     }

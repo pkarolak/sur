@@ -405,20 +405,6 @@ test("miniatury dań są kwadratowe i jednakowe na każdej liście", async ({ pa
   await sprawdz("/ulubione");
 });
 
-test("logo po przewinięciu jest na pasku całej szerokości i nie przesuwa treści", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 800 });
-  await page.goto("/", { waitUntil: "networkidle" });
-  const wysokosc = () => page.evaluate(() => document.documentElement.scrollHeight);
-  const przed = await wysokosc();
-  const male = page.locator("header img");
-  await expect(male).toBeHidden();
-  await page.evaluate(() => scrollTo(0, 400));
-  await expect(male).toBeVisible();
-  await expect.poll(async () => Math.round((await male.boundingBox())!.height)).toBe(64);
-  expect((await male.locator("..").boundingBox())!).toMatchObject({ x: 0, y: 0, width: 390 });
-  expect(await wysokosc()).toBe(przed);
-});
-
 test("powitanie jest wiadomością z jednym podpisem i mieści długi tekst", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto("/", { waitUntil: "networkidle" });

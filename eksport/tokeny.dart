@@ -93,7 +93,7 @@ abstract final class Tokeny {
   static const double wymiarMiniatura = 56.0;
   static const double wymiarIkona = 24.0;
   static const double wymiarZakladkaTresci = 28.0;
-  static const double wymiarNaglowek = 60.0;
+  static const double wymiarNaglowek = 68.0;
   static const ruchSzybki = Duration(milliseconds: 160);
   static const ruchEkran = Duration(milliseconds: 320);
   static const ruchOdsloniecie = Duration(milliseconds: 420);

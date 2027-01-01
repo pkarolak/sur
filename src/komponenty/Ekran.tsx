@@ -15,7 +15,7 @@ import s from "./Ekran.module.css";
 
 interface Wlasciwosci {
   tytul: string;
-  /** Logo lokalu w miejscu tytułu, bez wiersza nad nim. Tytuł zostaje jego opisem. */
+  /** Logo lokalu w nagłówku zamiast tytułu. Tytuł zostaje dla czytnika ekranu. */
   logo?: boolean;
   nadtytul?: string;
   /** Karta wpisu i jej własna zakładka. Zamyka się krzyżykiem i odsłania ekran, z którego ją otwarto. */
@@ -67,7 +67,8 @@ export function Ekran({ tytul, logo, nadtytul, karta, wstecz, podTytulem, serce,
     const cel = blok.current;
     if (!cel) return;
     const obserwator = new IntersectionObserver(([w]) => setPodTrescia(w.intersectionRatio < 1 && w.boundingClientRect.top < 200), {
-      rootMargin: "-52px 0px 0px 0px",
+      // Dolny brzeg przycisków.
+      rootMargin: `-${gora.current!.offsetHeight - 8}px 0px 0px 0px`,
       threshold: [0, 1],
     });
     obserwator.observe(cel);
@@ -98,10 +99,12 @@ export function Ekran({ tytul, logo, nadtytul, karta, wstecz, podTytulem, serce,
           >
             {karta ? <XIcon size={22} weight="bold" aria-hidden="true" /> : <CaretLeftIcon size={22} weight="bold" aria-hidden="true" />}
           </button>
+        ) : logo ? (
+          <Logo />
         ) : (
           <span />
         )}
-        <span ref={pasek} className={`szklo ${logo ? `szklo-geste ${s.pasekLogo}` : s.malyTytul}`} aria-hidden="true">{logo ? <Logo /> : <span>{tytul}</span>}</span>
+        <span ref={pasek} className={`szklo ${logo ? `szklo-geste ${s.pasekLogo}` : s.malyTytul}`} aria-hidden="true">{!logo && <span>{tytul}</span>}</span>
         {wyzej ? (
           serce ?? <span />
         ) : (
@@ -116,7 +119,7 @@ export function Ekran({ tytul, logo, nadtytul, karta, wstecz, podTytulem, serce,
         <div className={`${s.tresc} ${obraz ? s.warstwa : ""}`} data-tresc-wpisu={(obraz && wyzej) || undefined}>
           <div ref={blok} className={`${s.tytulowy} ${logo ? s.zLogo : wyzej || obraz ? "" : s.zakladkowy}`}>
             {!logo && <p className={s.nadtytul}>{nadtytul ?? "Południe"}</p>}
-            <h1 className={logo ? undefined : s.tytul} ref={naglowek}>{logo ? <Logo alt={tytul} /> : tytul}</h1>
+            <h1 className={logo ? "tylko-czytnik" : s.tytul} ref={naglowek}>{tytul}</h1>
             {podTytulem && <div className={s.podTytulem}>{podTytulem}</div>}
           </div>
           {children}
