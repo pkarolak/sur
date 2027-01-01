@@ -263,15 +263,15 @@
     "nazwa-dania": {
       "$value": {
         "fontFamily": "{kroj.systemowy}",
-        "fontSize": "{miara.19}",
-        "fontWeight": 700,
-        "lineHeight": 1.2632,
+        "fontSize": "{miara.17}",
+        "fontWeight": 600,
+        "lineHeight": 1.2941,
         "letterSpacing": {
-          "value": -0.1,
+          "value": 0,
           "unit": "px"
         }
       },
-      "$description": "Nazwa dania w menu"
+      "$description": "Nazwa dania na listach"
     },
     "naglowek": {
       "$value": {
@@ -336,7 +336,7 @@
           "unit": "px"
         }
       },
-      "$description": "Podpis zakładki"
+      "$description": "Podpis zakładki i etykieta dania"
     }
   },
   "odstep": {

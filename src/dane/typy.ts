@@ -93,8 +93,18 @@ export interface ZdjecieDania {
   kadr?: number;
 }
 
-export interface Danie extends Wpis {
+/** Cena porcji. Przy dwóch wielkościach obie mają swoją miarę, np. „350 ml”. */
+export interface Cennik {
+  /** Puste, dopóki kuchnia jej nie poda. */
+  cena?: number;
+  wielkosc?: string;
+  druga?: { wielkosc: string; cena: number };
+}
+
+export interface Danie extends Wpis, Cennik {
   nazwa: string;
+  /** Krótsza nazwa na listy, tylko ze słów pełnej. Potrzebna, gdy pełna nie mieści się w dwóch wierszach. */
+  nazwaNaLiscie?: string;
   zdjecie?: ZdjecieDania;
   /** Puste, gdy kuchnia nie podała jeszcze składników. */
   skladniki?: string[];
@@ -103,8 +113,6 @@ export interface Danie extends Wpis {
   alergeny?: AlergenyDania;
   grupa: GrupaDania;
   cechy: CechaDania[];
-  /** Puste, dopóki kuchnia jej nie poda. */
-  cena?: number;
   rosliny?: Id[];
 }
 
@@ -123,11 +131,8 @@ export type StanPublikacji = "szkic" | "opublikowana";
 /** LIMIT to mała liczba porcji, także wtedy, gdy zostały ostatnie. */
 export type Oznaczenie = "LIMIT" | "NOWOŚĆ";
 
-export interface PozycjaKarty {
+export interface PozycjaKarty extends Cennik {
   danie: Id;
-  cena?: number;
-  wielkosc?: string;
-  druga?: { wielkosc: string; cena: number };
   oznaczenie?: Oznaczenie;
   odGodziny?: Godzina;
   stan: "jest" | "wyprzedane" | "zamienione";

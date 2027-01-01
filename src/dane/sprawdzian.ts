@@ -1,4 +1,4 @@
-import type { Id, Zakres, Zbior } from "./typy";
+import type { Cennik, Id, Zakres, Zbior } from "./typy";
 
 const ZAKRES_TYPU = {
   rosliny: "gospodarstwo",
@@ -59,7 +59,13 @@ export function sprawdzZbior(zbior: Zbior): string[] {
   for (const u of zbior.uprawy) wskazuje(`uprawy/${u.id}`, "rosliny", [u.roslina]);
   for (const w of zbior.wydarzenia) wskazuje(`wydarzenia/${w.id}`, "rosliny", w.rosliny);
   for (const p of zbior.produkty) wskazuje(`produkty/${p.id}`, "rosliny", p.roslina ? [p.roslina] : []);
+  const sprawdzPorcje = (gdzie: string, { cena, wielkosc, druga }: Cennik) => {
+    if (druga && (cena === undefined || ![wielkosc, druga.wielkosc].every((w) => /^\d+ ml$/.test(w ?? "")))) bledy.push(`${gdzie}: dwie ceny bez wielkości w ml albo bez pierwszej ceny`);
+  };
+  const slowa = (nazwa: string) => nazwa.toLowerCase().split(/[\s,]+/);
   for (const d of zbior.dania) {
+    sprawdzPorcje(`dania/${d.id}`, d);
+    if (d.nazwaNaLiscie && !slowa(d.nazwaNaLiscie).every((w) => slowa(d.nazwa).includes(w))) bledy.push(`dania/${d.id}: nazwa na liście ma słowo spoza pełnej nazwy`);
     wskazuje(`dania/${d.id}`, "rosliny", d.rosliny);
     if (d.zdjecie && !d.zdjecie.alt.trim()) bledy.push(`dania/${d.id}: zdjęcie bez opisu`);
     if (d.alergeny?.lista.length === 0) bledy.push(`dania/${d.id}: pusta lista alergenów wygląda jak „nie zawiera”`);
@@ -74,7 +80,7 @@ export function sprawdzZbior(zbior: Zbior): string[] {
   for (const k of zbior.karty) {
     wskazuje(`karty/${k.id}`, "dania", k.pozycje.map((p) => p.danie));
     wskazuje(`karty/${k.id}`, "rosliny", k.zNaszychUpraw);
-    for (const p of k.pozycje) if (p.druga && (!p.wielkosc || p.cena === undefined)) bledy.push(`karty/${k.id}/${p.danie}: dwie ceny bez wielkości albo bez pierwszej ceny`);
+    for (const p of k.pozycje) sprawdzPorcje(`karty/${k.id}/${p.danie}`, p);
   }
   for (const l of zbior.listyWypiekow) wskazuje(`listyWypiekow/${l.id}`, "produkty", l.wypieki.map((w) => w.produkt));
   for (const p of zbior.paczki) {

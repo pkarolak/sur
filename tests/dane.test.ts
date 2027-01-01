@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { sprawdzZbior } from "@/dane/sprawdzian";
-import { utworzWarstwe } from "@/dane/warstwa";
+import { pelnaPorcja, utworzWarstwe } from "@/dane/warstwa";
 import { zbiorPrzykladowy } from "@/dane/przyklady";
 import type { Zbior } from "@/dane/typy";
 
@@ -94,6 +94,27 @@ describe("dania", () => {
       expect((widok.dzis ?? widok.jutro)?.cena, id).toBe(cena);
       expect(cena, id).toBeGreaterThan(0);
     }
+  });
+
+  it("cena na liście to cena największej porcji, niezależnie od kolejności", () => {
+    const tomKa = warstwa().pobierzDanie("zupa-tom-ka")!;
+    for (const cennik of [tomKa.danie, tomKa.dzis!]) {
+      expect([cennik.cena, cennik.druga?.cena]).toEqual([22, 36]);
+      expect(pelnaPorcja(cennik)).toEqual({ wielkosc: "550 ml", cena: 36 });
+    }
+    expect(pelnaPorcja({ cena: 36, wielkosc: "1000 ml", druga: { cena: 22, wielkosc: "350 ml" } })?.cena).toBe(36);
+    expect(pelnaPorcja({ cena: 42 })?.cena).toBe(42);
+    expect(pelnaPorcja({})).toBeUndefined();
+  });
+
+  it("krótka nazwa na listę ma tylko słowa z pełnej, a wielkości porcji są w ml", () => {
+    const [pierwsze, drugie, ...reszta] = zbiorPrzykladowy.dania;
+    const dania = [
+      { ...pierwsze, nazwaNaLiscie: "Zupa dnia" },
+      { ...drugie, cena: 20, wielkosc: "mała", druga: { cena: 30, wielkosc: "duża" } },
+      ...reszta,
+    ];
+    expect(sprawdzZbior({ ...zbiorPrzykladowy, dania })).toHaveLength(2);
   });
 
   it("poglądowe zdjęcia mają tylko obie zupy", () => {

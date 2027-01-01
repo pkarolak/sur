@@ -72,10 +72,10 @@ export const tokeny = {
     "letterSpacing": -0.2
   },
   "typografiaNazwaDania": {
-    "fontSize": 19,
-    "lineHeight": 24,
-    "fontWeight": "700",
-    "letterSpacing": -0.1
+    "fontSize": 17,
+    "lineHeight": 22,
+    "fontWeight": "600",
+    "letterSpacing": 0
   },
   "typografiaNaglowek": {
     "fontSize": 17,

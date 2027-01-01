@@ -13,7 +13,7 @@ const wstepne = (...wpisy: [Alergen, string, string?][]): AlergenyDania => ({
  */
 export const dania: Danie[] = [
   {
-    id: "zupa-tom-ka", autor: "fabri", grupa: "zupy", cechy: [], cena: 22,
+    id: "zupa-tom-ka", autor: "fabri", grupa: "zupy", cechy: [], cena: 22, wielkosc: "350 ml", druga: { wielkosc: "550 ml", cena: 36 },
     nazwa: "Zupa tom-ka z kurczakiem",
     zdjecie: { plik: "zupa-tom-ka", alt: "Jasna zupa kokosowa z kawałkami kurczaka, warzywami i kolendrą", zrodlo: "pogladowe" },
     skladniki: ["warzywa", "mleko kokosowe", "galangal", "kolendra", "trawa cytrynowa"],
@@ -62,6 +62,7 @@ export const dania: Danie[] = [
   {
     id: "empanady-z-wolowina", autor: "fabri", grupa: "dania", cechy: [], cena: 40,
     nazwa: "Argentyńskie empanady z wołowiną",
+    nazwaNaLiscie: "Empanady z wołowiną",
     zdjecie: { plik: "empanady-z-wolowina", alt: "Upieczone na złoto empanady z zaplecionym brzegiem na blasze", zrodlo: "poludnie" },
     skladniki: ["wołowina", "oliwki", "papryka", "mozzarella", "oregano", "salsa pomidorowa"],
     brakuje: "ciasta",
@@ -78,6 +79,7 @@ export const dania: Danie[] = [
   {
     id: "szparagi", autor: "fabri", grupa: "dania", cechy: [], cena: 40,
     nazwa: "Szparagi z ziemniakami dauphinoise i mizerią",
+    nazwaNaLiscie: "Szparagi z ziemniakami",
     zdjecie: { plik: "szparagi", alt: "Zielone szparagi, chutney z rabarbaru, kawałek zapiekanych ziemniaków i miseczka mizerii", zrodlo: "poludnie" },
     skladniki: ["szparagi", "chutney z rabarbaru", "ziemniaki dauphinoise", "mizeria z ogórków i rzodkiewek"],
     brakuje: "składu ziemniaków dauphinoise i mizerii",
@@ -85,6 +87,7 @@ export const dania: Danie[] = [
   {
     id: "makaron-kastylijski", autor: "fabri", grupa: "dania", cechy: [], cena: 46,
     nazwa: "Nasz makaron kastylijski z polędwiczką wieprzową",
+    nazwaNaLiscie: "Makaron kastylijski z polędwiczką",
     zdjecie: { plik: "makaron-kastylijski", alt: "Makaron w pomarańczowym sosie z plastrami mięsa, oliwkami, serem w słupkach i natką", zrodlo: "poludnie" },
     skladniki: ["nasz makaron", "polędwiczka wieprzowa", "sos śmietanowo-pomidorowy", "pieczarki", "borowik", "tymianek", "owczy ser Manchego", "oliwki hiszpańskie", "natka"],
     brakuje: "pełnego składu sosu",
@@ -102,6 +105,7 @@ export const dania: Danie[] = [
   {
     id: "ryba-tom-yum", autor: "fabri", grupa: "dania", cechy: [], cena: 58,
     nazwa: "Ryba w bulionie tom-yum z pieczonymi warzywami",
+    nazwaNaLiscie: "Ryba w bulionie tom-yum",
     zdjecie: { plik: "ryba-tom-yum", alt: "Ryż z kawałkiem ryby, jarmużem, burakiem i pieczonymi warzywami w żółtym bulionie", zrodlo: "poludnie", kadr: 64 },
     skladniki: ["ryba", "pieczone warzywa", "bulion tom-yum", "jarmuż", "burak", "ryż jaśminowy"],
     brakuje: "składu bulionu",
@@ -126,6 +130,7 @@ export const dania: Danie[] = [
   {
     id: "ciasto-ze-sliwkami", autor: "fabri", grupa: "slodkie", cechy: [], cena: 20,
     nazwa: "Ciasto orzechowo-migdałowe ze śliwkami",
+    nazwaNaLiscie: "Ciasto orzechowo-migdałowe",
     zdjecie: { plik: "ciasto-ze-sliwkami", alt: "Okrągłe ciasto z połówkami śliwek, jeszcze w tortownicy", zrodlo: "poludnie", kadr: 42 },
     skladniki: ["orzechy", "migdały", "śliwki"],
     brakuje: "reszty składników ciasta",

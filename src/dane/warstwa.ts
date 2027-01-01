@@ -2,7 +2,7 @@ import {
   dodajDni, dzienMiesiac, dzienTygodnia, naDate, najblizszy, nazwaDnia, roznicaDni, wielka,
 } from "./daty";
 import type {
-  Alergen, DataIso, Danie, Dj, Forma, Godzina, GrupaDania, GrupaProduktu, Id, KartaDnia, Miejsce, Osoba, Paczka,
+  Alergen, Cennik, DataIso, Danie, Dj, Forma, Godzina, GrupaDania, GrupaProduktu, Id, KartaDnia, Miejsce, Osoba, Paczka,
   PozycjaKarty, Produkt, Przedzial, Przepis, Roslina, StanUprawy, TrybMaili, TypUlubionego,
   WydarzenieGospodarstwa, Zakres, Zbior,
 } from "./typy";
@@ -79,6 +79,14 @@ const GRUPY_DAN: { grupa: GrupaDania; nazwa: string }[] = [
   { grupa: "dania", nazwa: "Dania" },
   { grupa: "slodkie", nazwa: "Na słodko" },
 ];
+
+const miara = (wielkosc?: string) => parseFloat(wielkosc ?? "") || 0;
+
+/** Na listach jest tylko cena pełnej, czyli największej porcji. */
+export function pelnaPorcja({ cena, wielkosc, druga }: Cennik): { cena: number; wielkosc?: string } | undefined {
+  if (cena === undefined) return druga;
+  return druga && miara(druga.wielkosc) > miara(wielkosc) ? druga : { cena, wielkosc };
+}
 
 const NAZWY_ALERGENOW: Record<Alergen, string> = {
   gluten: "gluten",

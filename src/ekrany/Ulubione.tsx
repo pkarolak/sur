@@ -2,14 +2,13 @@
 
 import { HeartIcon } from "@phosphor-icons/react";
 import { useSyncExternalStore } from "react";
-import { DOMYSLNY_TRYB_MAILI, dane, type TrybMaili, type TypUlubionego } from "@/dane";
+import { DOMYSLNY_TRYB_MAILI, dane, type DanieWidok, type TrybMaili, type TypUlubionego } from "@/dane";
 import { Ekran } from "@/komponenty/Ekran";
-import { Etykiety } from "@/komponenty/Etykiety";
 import { Lista, Sekcja, WierszOdnosnik } from "@/komponenty/Karta";
 import { Serduszko } from "@/komponenty/Serduszko";
 import { Stan } from "@/komponenty/Stan";
 import { StanPusty } from "@/komponenty/StanPusty";
-import { ZdjecieDania } from "@/komponenty/ZdjecieDania";
+import { WierszDania } from "@/komponenty/WierszDania";
 import p from "@/komponenty/WierszProduktu.module.css";
 import { Odnosnik } from "@/nawigacja/Odnosnik";
 import { t } from "@/typografia";
@@ -45,6 +44,9 @@ function WyborMaili({ id, nazwa, tryb }: { id: string; nazwa: string; tryb: Tryb
   );
 }
 
+/** Obok etykiety mieści się tylko krótkie słowo. */
+const wKarcie = ({ dzis, jutro }: DanieWidok) => (dzis && jutro ? "dziś i jutro" : dzis ? "dziś" : jutro ? "jutro" : "poza kartą");
+
 const bezSubskrypcji = () => () => {};
 
 export function Ulubione() {
@@ -73,17 +75,19 @@ export function Ulubione() {
               const danie = u.typ === "danie" ? dane.pobierzDanie(u.id) : null;
               return (
                 <li key={u.id}>
-                  <div className={p.wiersz}>
-                    {danie && <ZdjecieDania danie={danie.danie} />}
-                    <div className={danie ? `${p.srodek} ${s.przyZdjeciu}` : p.srodek}>
-                      <p className={p.nazwa}>
-                        {u.href ? <Odnosnik href={u.href} className={p.odnosnik}>{t(u.nazwa)}</Odnosnik> : t(u.nazwa)}
-                      </p>
-                      {danie && <div className={s.etykiety}><Etykiety danie={danie.danie} pozycja={danie.dzis ?? danie.jutro} /></div>}
-                      <p className={p.opis}><Stan jest={u.jest}>{u.stan}</Stan></p>
+                  {danie ? (
+                    <WierszDania danie={danie.danie} pozycja={danie.dzis ?? danie.jutro} notatka={wKarcie(danie)} />
+                  ) : (
+                    <div className={p.wiersz}>
+                      <div className={p.srodek}>
+                        <p className={p.nazwa}>
+                          {u.href ? <Odnosnik href={u.href} className={p.odnosnik}>{t(u.nazwa)}</Odnosnik> : t(u.nazwa)}
+                        </p>
+                        <p className={p.opis}><Stan jest={u.jest}>{u.stan}</Stan></p>
+                      </div>
+                      <Serduszko typ={u.typ} id={u.id} nazwa={u.nazwa} />
                     </div>
-                    <Serduszko typ={u.typ} id={u.id} nazwa={u.nazwa} />
-                  </div>
+                  )}
                   {u.typ === "danie" && <WyborMaili id={u.id} nazwa={u.nazwa} tryb={u.maile ?? DOMYSLNY_TRYB_MAILI} />}
                 </li>
               );

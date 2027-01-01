@@ -23,8 +23,8 @@ const wKarcie = (pozycja: PozycjaWidok | undefined, kiedy: string) => {
 export function Danie({ id }: { id: Id }) {
   const { danie, grupa, dzis, jutro, zUpraw, alergeny } = dane.pobierzDanie(id)!;
   const pozycja = dzis ?? jutro;
-  const cena = pozycja?.cena ?? danie.cena;
-  const ceny = cena === undefined ? [] : [{ cena, wielkosc: pozycja?.wielkosc }, ...(pozycja?.druga ? [pozycja.druga] : [])];
+  const { cena, wielkosc, druga } = pozycja?.cena === undefined ? danie : pozycja;
+  const ceny = cena === undefined ? [] : [{ cena, wielkosc }, ...(druga ? [druga] : [])];
   const potwierdzone = danie.alergeny?.stan === "potwierdzone";
   const niepelny = danie.brakuje !== undefined;
 

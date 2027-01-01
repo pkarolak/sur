@@ -8,8 +8,8 @@
 .miniatura {
   flex: none;
   align-self: flex-start;
-  width: 76px;
-  height: 76px;
+  width: 72px;
+  height: 72px;
   border-radius: var(--zaokraglenie-etykieta);
 }
 

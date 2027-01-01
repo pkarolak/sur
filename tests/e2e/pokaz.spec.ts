@@ -51,7 +51,7 @@ test("karta dnia: 8 pozycji dziś, 7 na jutro i trzy stany z adresu", async ({ p
   await page.goto("/restauracja");
   await expect(page.locator('[id^="dzis-"]')).toHaveCount(8);
   await expect(page.locator('[id^="jutro-"]')).toHaveCount(0);
-  await expect(page.locator("#dzis-zupa-tom-ka")).toContainText(/22\s*zł/);
+  await expect(page.locator("#dzis-zupa-tom-ka")).toContainText(/36\s*zł/);
   await page.goto("/restauracja?stan=wieczor");
   await expect(page.locator('[id^="jutro-"]')).toHaveCount(8);
   await expect(page.locator("#jutro")).toContainText("może się zmienić");
@@ -91,10 +91,12 @@ test("ścieżka rukoli działa w obie strony", async ({ page }) => {
 
 test("ścieżka sałaty działa w obie strony", async ({ page }) => {
   await page.goto("/restauracja");
-  await page.locator("#dzis-dorsz-w-pesto").getByRole("link", { name: "sałata" }).click();
+  await page.locator("#dzis-dorsz-w-pesto").getByRole("link").click();
+  await page.getByRole("main").getByRole("link", { name: /^Sałata/ }).click();
   await tytul(page, "Sałata");
   await page.getByRole("link", { name: /Sałata.*dostępna/ }).click();
   await expect(page).toHaveURL(/\/sklep\/salata-glowka$/);
+  await wstecz(page);
   await wstecz(page);
   await wstecz(page);
   await tytul(page, "Restauracja");
@@ -202,7 +204,7 @@ test("ulubione czterech typów i tryb maili zostają po odświeżeniu", async ({
   await page.goto("/ulubione");
   await page.getByText("Mail, gdy wraca").click();
   await page.reload();
-  for (const stan of [/dziś i jutro w karcie/, /^dostępny$/, /^rośnie, zbiór/, /^gra /]) await expect(page.getByText(stan)).toBeVisible();
+  for (const stan of [/^dziś i jutro$/, /^dostępny$/, /^rośnie, zbiór/, /^gra /]) await expect(page.getByText(stan)).toBeVisible();
   await expect(page.getByRole("radio", { name: "Mail, gdy wraca" })).toBeChecked();
 
   await page.getByRole("button", { name: "Ulubione: Rukola" }).click();
@@ -361,7 +363,7 @@ test("miniatury dań są kwadratowe i jednakowe na każdej liście", async ({ pa
     await expect(miniatury.first()).toBeVisible();
     for (const m of await miniatury.all()) {
       const { width, height } = (await m.boundingBox())!;
-      expect([width, height]).toEqual([76, 76]);
+      expect([width, height]).toEqual([72, 72]);
     }
   };
   await sprawdz("/restauracja");
@@ -410,26 +412,98 @@ test("menu nie pokazuje składu, a etykiety są takie same na każdym ekranie", 
   }
 });
 
-test("wiersz dania z dwiema etykietami zawija się, a cena zostaje w kolumnie", async ({ page }) => {
-  for (const [szerokosc, tekst] of [[390, "100%"], [320, "106.25%"], [390, "200%"]] as const) {
-    await page.setViewportSize({ width: szerokosc, height: 844 });
-    await page.goto("/restauracja", { waitUntil: "networkidle" });
-    const wiersz = page.locator("#dzis-placki-ziemniaczane");
-    await wiersz.evaluate((e, rozmiar) => {
-      document.documentElement.style.fontSize = rozmiar;
-      e.querySelector("ul")!.prepend(document.querySelector("#dzis-makaron-carbonara ul li")!.cloneNode(true));
-    }, tekst);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(szerokosc);
-    const prawy = async (id: string) => {
-      const r = (await page.locator(`#dzis-${id}`).getByText(/^\d+\szł$/).boundingBox())!;
-      return Math.round(r.x + r.width);
-    };
-    expect(await prawy("placki-ziemniaczane")).toBe(await prawy("kao-pad"));
+const WSZYSTKIE_DANIA = EKRANY.filter((e) => e.startsWith("/restauracja/")).map((e) => e.split("/")[2]);
+
+/** Położenie pól w każdym wierszu dania, liczone od góry wiersza. */
+const siatkaWierszy = (page: Page) =>
+  page.locator('main img[data-wspolny^="danie-"]').evaluateAll((zdjecia) =>
+    zdjecia.map((zdjecie) => {
+      const wiersz = zdjecie.parentElement!;
+      const pole = (e: Element) => e.getBoundingClientRect();
+      const [nazwa, cena] = [wiersz.querySelector("a")!.parentElement!, [...wiersz.querySelectorAll("p")].find((p) => /^\d+\szł$/.test(p.textContent!))!];
+      const zakres = document.createRange();
+      zakres.selectNodeContents(cena);
+      const serce = pole(wiersz.querySelector("button")!);
+      const znak = pole(wiersz.querySelector("button svg")!);
+      const r = Math.round;
+      return {
+        nazwa: nazwa.textContent!,
+        linie: r(pole(nazwa).height / parseFloat(getComputedStyle(nazwa).lineHeight)),
+        wysokosc: r(pole(wiersz).height),
+        cenaPrawy: r(zakres.getBoundingClientRect().right),
+        cenaGora: r(pole(cena).top - pole(wiersz).top),
+        serceX: r(serce.x),
+        serceY: r(serce.y - pole(wiersz).top),
+        dotyk: [r(serce.width), r(serce.height)],
+        odstepSercaOdCeny: Math.abs(znak.right - zakres.getBoundingClientRect().right),
+      };
+    }),
+  );
+
+const wszystkieUlubione = (page: Page) =>
+  page.evaluate((dania) => localStorage.setItem("poludnie.ulubione.v1", JSON.stringify(dania.map((id) => ({ typ: "danie", id })))), WSZYSTKIE_DANIA);
+
+test("wiersze dań: cena i serce w jednej linii, równe wysokości i najwyżej dwie linie nazwy", async ({ page }) => {
+  await page.goto("/sklep", { waitUntil: "networkidle" });
+  await wszystkieUlubione(page);
+  for (const width of [360, 375, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    const wiersze = [];
+    for (const [adres, ile] of [["/restauracja?stan=wieczor", 16], ["/ulubione", WSZYSTKIE_DANIA.length]] as const) {
+      await page.goto(adres, { waitUntil: "networkidle" });
+      await expect(page.locator('main img[data-wspolny^="danie-"]')).toHaveCount(ile);
+      wiersze.push(...(await siatkaWierszy(page)));
+    }
+    expect(wiersze.filter((w) => w.linie > 2).map((w) => w.nazwa), `${width}`).toEqual([]);
+    for (const pole of ["wysokosc", "cenaPrawy", "cenaGora", "serceX", "serceY"] as const)
+      expect([...new Set(wiersze.map((w) => w[pole]))], `${pole} przy ${width}`).toHaveLength(1);
+    for (const w of wiersze) {
+      expect(w.dotyk[0], w.nazwa).toBeGreaterThanOrEqual(44);
+      expect(w.dotyk[1], w.nazwa).toBeGreaterThanOrEqual(44);
+      expect(w.odstepSercaOdCeny, w.nazwa).toBeLessThanOrEqual(3);
+    }
   }
 });
 
-test("LIMIT stoi przy daniu raz, a nazwy mieszczą się w dwóch wierszach", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+test("wiersze dań: większy tekst i dwie etykiety nie ruszają ceny ani serca", async ({ page }) => {
+  for (const [width, tekst] of [[320, "106.25%"], [390, "140%"], [390, "212%"]] as const) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/restauracja?stan=wieczor", { waitUntil: "networkidle" });
+    await expect(page.locator("#jutro")).toBeVisible();
+    await page.locator("#dzis-placki-ziemniaczane ul").evaluate((e, rozmiar) => {
+      document.documentElement.style.fontSize = rozmiar;
+      e.prepend(document.querySelector("#dzis-makaron-carbonara ul li")!.cloneNode(true));
+    }, tekst);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    const wiersze = await siatkaWierszy(page);
+    for (const pole of ["cenaPrawy", "cenaGora", "serceX"] as const)
+      expect([...new Set(wiersze.map((w) => w[pole]))], `${pole} przy ${width}, ${tekst}`).toHaveLength(1);
+  }
+});
+
+test("listy dań pokazują cenę pełnej porcji, a wielkości i uprawy są na stronie dania", async ({ page }) => {
+  await page.goto("/sklep", { waitUntil: "networkidle" });
+  await wszystkieUlubione(page);
+  for (const adres of ["/restauracja?stan=wieczor", "/ulubione"]) {
+    await page.goto(adres);
+    const tomKa = page.getByRole("listitem").filter({ has: page.getByRole("link", { name: /^Zupa tom.ka/ }) });
+    await expect(tomKa).toContainText(/36\szł/);
+    await expect(tomKa).not.toContainText(/22\szł/);
+    await expect(page.getByRole("main")).not.toContainText(/\d\sml|z upraw/);
+  }
+  for (const id of ["kao-pad", "dorsz-w-pesto", "placki-ziemniaczane"]) {
+    await page.goto(`/restauracja/${id}`);
+    await expect(page.getByRole("heading", { name: "Z naszych upraw" }), id).toBeVisible();
+  }
+});
+
+test("krótka nazwa jest tylko na liście, a strona dania ma pełną", async ({ page }) => {
+  await page.goto("/restauracja?stan=wieczor");
+  await page.getByRole("link", { name: /^Makaron kastylijski z\spolędwiczką$/ }).click();
+  await tytul(page, "Nasz makaron kastylijski z polędwiczką wieprzową");
+});
+
+test("LIMIT stoi przy daniu raz", async ({ page }) => {
   for (const id of ["makaron-carbonara", "dorsz-w-pesto", "knedle-ze-sliwkami"]) {
     await page.goto(`/restauracja/${id}`);
     await expect(page.getByRole("main").getByText("LIMIT", { exact: true })).toHaveCount(1);
@@ -437,16 +511,6 @@ test("LIMIT stoi przy daniu raz, a nazwy mieszczą się w dwóch wierszach", asy
   }
   await page.goto("/restauracja?stan=wieczor", { waitUntil: "networkidle" });
   await expect(page.locator("#jutro")).toBeVisible();
-  const wiersze = await page.locator("main li[id]").evaluateAll((li) =>
-    li.map((e) => {
-      const nazwa = e.querySelector("h4")!;
-      return {
-        id: e.id,
-        linie: Math.round(nazwa.getBoundingClientRect().height / parseFloat(getComputedStyle(nazwa).lineHeight)),
-        limity: [...e.querySelectorAll("ul li")].filter((x) => x.textContent === "LIMIT").length,
-      };
-    }),
-  );
-  expect(wiersze.filter((w) => w.linie > 2 || w.limity > 1)).toEqual([]);
-  expect(wiersze.filter((w) => w.limity).map((w) => w.id)).toEqual(["dzis-makaron-carbonara", "dzis-dorsz-w-pesto", "jutro-knedle-ze-sliwkami"]);
+  const limity = await page.getByRole("main").getByText("LIMIT", { exact: true }).evaluateAll((e) => e.map((x) => x.closest("li[id]")!.id));
+  expect(limity).toEqual(["dzis-makaron-carbonara", "dzis-dorsz-w-pesto", "jutro-knedle-ze-sliwkami"]);
 });

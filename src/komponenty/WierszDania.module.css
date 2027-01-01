@@ -1,0 +1,119 @@
+.ramka {
+  container-type: inline-size;
+}
+
+/* Dwie linie nazwy i linia pod nazwą są zarezerwowane zawsze, więc każdy wiersz ma tę samą wysokość. */
+.wiersz {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template:
+    "zdjecie nazwa cena" minmax(2lh, auto)
+    "zdjecie linia serce" minmax(max(20px, 72px - 2lh - var(--odstep-xs)), auto)
+    / 72px minmax(0, 1fr) 2.75rem;
+  gap: var(--odstep-xs) var(--odstep-m);
+  padding-block: var(--odstep-m);
+  font: var(--typografia-nazwa-dania);
+  transition: transform var(--ruch-szybki);
+}
+
+.wiersz::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(-1 * var(--odstep-m));
+  border-radius: var(--zaokraglenie-karta);
+  background: var(--kolor-tlo-zaglebienie);
+  opacity: 0;
+  transition: opacity var(--ruch-szybki);
+}
+
+.wiersz:has(.odnosnik:active) {
+  transform: scale(0.985);
+}
+
+.wiersz:has(.odnosnik:active)::before {
+  opacity: 1;
+}
+
+.wiersz > img {
+  grid-area: zdjecie;
+}
+
+.nazwa {
+  grid-area: nazwa;
+  align-self: first baseline;
+  font: inherit;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+.odnosnik {
+  transition: color var(--ruch-szybki);
+}
+
+.odnosnik::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.odnosnik:focus-visible {
+  outline: none;
+}
+
+.odnosnik:focus-visible::after {
+  border-radius: var(--zaokraglenie-etykieta);
+  outline: 3px solid var(--kolor-akcent-podstawowy);
+}
+
+@media (hover: hover) {
+  .odnosnik:hover {
+    color: var(--kolor-akcent-podstawowy);
+  }
+}
+
+.linia {
+  grid-area: linia;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--odstep-xs) var(--odstep-s);
+  color: var(--kolor-tekst-drugi);
+  font: var(--typografia-drobny);
+  font-variant-numeric: tabular-nums;
+}
+
+.cena {
+  grid-area: cena;
+  align-self: first baseline;
+  font: var(--typografia-tekst);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Pole dotyku ma 44 pt, ale nie powiększa wiersza. Znak stoi równo z prawym brzegiem ceny. */
+.wiersz > button {
+  grid-area: serce;
+  place-self: center end;
+  margin: -12px -11px;
+}
+
+.wyprzedane .nazwa,
+.wyprzedane .cena {
+  color: var(--kolor-tekst-drugi);
+  text-decoration: line-through;
+}
+
+/* Przy bardzo dużym tekście nazwa schodzi pod zdjęcie, a cena i serce zostają w swojej kolumnie. */
+@container (max-width: 15.5rem) {
+  .wiersz {
+    grid-template:
+      "zdjecie cena" auto
+      "zdjecie serce" 1fr
+      "nazwa nazwa" auto
+      "linia linia" auto
+      / 1fr auto;
+  }
+}

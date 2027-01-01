@@ -1,12 +1,3 @@
-/* Przy bardzo dużym tekście nazwa schodzi pod zdjęcie, zanim zaczną się w niej łamać słowa. */
-div.przyZdjeciu {
-  flex-basis: 8rem;
-}
-
-.etykiety:not(:empty) {
-  margin-block: 6px;
-}
-
 .maile {
   margin-bottom: var(--odstep-l);
   border: 0;

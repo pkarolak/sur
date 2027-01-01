@@ -56,8 +56,8 @@
   --typografia-duzy-tytul-swiatlo: -0.0088em;
   --typografia-tytul: 700 1.2941rem/1.2727 -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
   --typografia-tytul-swiatlo: -0.0091em;
-  --typografia-nazwa-dania: 700 1.1176rem/1.2632 -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
-  --typografia-nazwa-dania-swiatlo: -0.0053em;
+  --typografia-nazwa-dania: 600 1.0000rem/1.2941 -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+  --typografia-nazwa-dania-swiatlo: 0.0000em;
   --typografia-naglowek: 600 1.0000rem/1.2941 -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
   --typografia-naglowek-swiatlo: 0.0000em;
   --typografia-tekst: 400 1.0000rem/1.2941 -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;

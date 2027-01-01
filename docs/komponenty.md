@@ -61,27 +61,34 @@ Ten opis ma wystarczyć do zbudowania tych samych części w React Native albo F
 
 ## Wiersz listy
 
-- **Przeznaczenie:** danie, produkt, uprawa albo wieczór.
+- **Przeznaczenie:** produkt, uprawa albo wieczór. Danie ma własny wiersz, opisany niżej.
 - **Tokeny:** `typografia.naglowek` (nazwa, cena), `typografia.pomocniczy` i `tekst.drugi` (opis), `linia`, `tlo.zaglebienie` (wciśnięcie).
 - **Wymiary:** odstęp 12 w pionie, miniatura 56, kreska między wierszami na całą szerokość treści. Serce ma własną kolumnę przy prawym brzegu, a dane stoją przed nią.
 - **Stany:** zwykły, wciśnięty, niedostępny (przygaszony rysunek), odwołany (przekreślony dzień i słowo „odwołane”).
-- **Zachowanie:** cały wiersz otwiera ekran wpisu, serduszko działa osobno. Przy daniu po lewej jest kwadratowa miniatura zdjęcia 76 × 76 z `zaokraglenie.etykieta`, na każdej liście ta sama. Po dotknięciu rośnie do dużego zdjęcia 4:3, bez rozciągania. Przy dużym tekście dane schodzą pod nazwę i zostają po prawej.
+- **Zachowanie:** cały wiersz otwiera ekran wpisu, serduszko działa osobno. Przy dużym tekście dane schodzą pod nazwę i zostają po prawej.
 - **Czytnik ekranu:** lista z liczbą pozycji; odnośnik ma nazwę wpisu, a potem czytany jest opis i stan.
 
-## Wiersz dania w menu
+## Wiersz dania
 
-- **Przeznaczenie:** danie na karcie na dziś albo jutro. Nazwa jest najmocniejsza, a składu tu nie ma.
-- **Tokeny:** `typografia.nazwa-dania` (19, nazwa), `typografia.naglowek` (17, cena), `typografia.drobny` i `tekst.drugi` (wielkość porcji, uprawy).
-- **Wymiary:** miniatura 76, obok nazwa na całą szerokość, na telefonie najwyżej w dwóch wierszach. Pod nazwą po lewej etykiety i uprawy, po prawej cena i serce.
+- **Przeznaczenie:** danie na każdej liście: w menu na dziś i jutro, w Ulubionych i na stronie rośliny. Najpierw widać nazwę, potem cenę, reszta jest cicha.
+- **Siatka:** trzy kolumny i dwa rzędy. Każdy element ma jedno miejsce, a puste pole zostaje puste i niczego nie przesuwa.
+
+| | Zdjęcie, 72 | Środek, reszta szerokości | Prawa kolumna, 2,75rem |
+|---|---|---|---|
+| Góra | zdjęcie | nazwa, najwyżej dwie linie | cena |
+| Dół | zdjęcie | etykiety albo krótki dopisek | serce |
+
+- **Tokeny:** `typografia.nazwa-dania` (17, półgruba), `typografia.tekst` (17, cena, cyfry równej szerokości), `typografia.drobny` i `tekst.drugi` (dopisek), `linia`, `zaokraglenie.etykieta` (zdjęcie).
+- **Wymiary:** odstęp 12 w pionie i między kolumnami, 4 między nazwą a dopiskiem. Każdy wiersz ma 96 przy zwykłym tekście. Cena stoi na pierwszej linii nazwy i jest wyrównana do prawej. Serce kończy się równo z ceną i ma pole dotyku 44.
 - **Stany:** zwykły, wciśnięty, od godziny, wyprzedany (przekreślona nazwa i cena, słowo „wyprzedane”, bez LIMIT).
-- **Zachowanie:** dwie wielkości porcji stoją obok siebie, a gdy brakuje miejsca, jedna pod drugą. Gdy etykiety się nie mieszczą, cena schodzi niżej i zostaje po prawej. Przy bardzo dużym tekście nazwa schodzi pod miniaturę.
-- **Czytnik ekranu:** nazwa, etykiety, uprawy, cena, przełącznik „Ulubione”.
+- **Zachowanie:** cena dotyczy największej porcji. Pozostałe wielkości, pełna nazwa i uprawy są na stronie dania. Większy tekst może podnieść wiersz, ale nie zmienia kolejności ani wyrównania. Gdy środek robi się za wąski, nazwa i dopisek schodzą pod zdjęcie, a cena i serce zostają po prawej. Po dotknięciu zdjęcie rośnie do dużego 4:3, bez rozciągania.
+- **Czytnik ekranu:** nazwa, etykiety, dopisek, cena, przełącznik „Ulubione” z pełną nazwą dania.
 
 ## Etykieta dania
 
 - **Przeznaczenie:** LIMIT (mało porcji albo ostatnie), JARSKIE i pozostałe oznaczenia. Na jednym daniu każda stoi raz. Wszędzie wygląda tak samo: w menu, na stronie dania i w Ulubionych.
-- **Tokeny:** `etykieta.limit-*` (czerwona), `etykieta.jarskie-*` (zielona), `etykieta.zwykla-*` (NOWOŚĆ i OSTRE); `typografia.drobny` pogrubiona, `zaokraglenie.pelne`.
-- **Wymiary:** wnętrze 2 × 10, odstęp między etykietami 6. Liść przy JARSKIE i WEGAŃSKIE rośnie z tekstem.
+- **Tokeny:** `etykieta.limit-*` (czerwona), `etykieta.jarskie-*` (zielona), `etykieta.zwykla-*` (NOWOŚĆ i OSTRE); `typografia.zakladka` pogrubiona, `zaokraglenie.pelne`.
+- **Wymiary:** wnętrze 2 × 8, odstęp między etykietami 6. Liść przy JARSKIE i WEGAŃSKIE rośnie z tekstem.
 - **Stany:** brak. Najpierw stoi oznaczenie dnia, potem cechy dania.
 - **Zachowanie:** nie reaguje na dotyk, etykiety się zawijają.
 - **Czytnik ekranu:** lista słów, liść jest pomijany.

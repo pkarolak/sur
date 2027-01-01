@@ -31,6 +31,8 @@ Pole `forma` (rodzaj gramatyczny) nie jest treścią. Służy do odmiany: „dos
 - `wstep` pisze konkretna osoba o swoim dniu. Nie wylicza dań, od tego jest karta. Pole `autor` wskazuje osobę z zespołu, a imię i awatar strona bierze od niej.
 - Awatar to `osoba.zdjecie`: kwadrat 120 × 120 px w WebP, bez metadanych, w `public/zdjecia/osoby`. Większy oryginał zostaje poza repozytorium. Bez zdjęcia awatar pokazuje inicjał.
 - Danie nie ma opisu. Na jego stronie stoją same `skladniki`, małą literą, po przecinku. W menu ich nie ma.
+- `nazwaNaLiscie` skraca nazwę, która nie mieści się w dwóch liniach na telefonie o szerokości 360. Ma tylko słowa z pełnej nazwy, a pełna zostaje na stronie dania.
+- Przy dwóch porcjach `wielkosc` i `druga.wielkosc` są w mililitrach, np. `350 ml`. Lista sama wybiera cenę największej porcji, a strona dania pokazuje obie.
 - Opis produktu i rośliny to też krótki rzeczowy wiersz. Gdy nie ma czego podać, zostaje pusty.
 - LIMIT oznacza i małą liczbę porcji, i ostatnie porcje. Osobnego oznaczenia na ostatnie porcje nie ma.
 - JARSKIE, LIMIT i pozostałe oznaczenia są pisane tak jak we wpisach Południa. W menu, na stronie dania i w Ulubionych to te same kolorowe etykiety.

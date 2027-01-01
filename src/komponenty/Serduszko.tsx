@@ -26,7 +26,7 @@ export function Serduszko({ typ, id, nazwa, naCiemnym = false }: {
         else pokazDymek("Dodano do ulubionych");
       }}
     >
-      <HeartIcon size={22} weight={wybrane ? "fill" : "regular"} className={wybrane ? s.wybrane : undefined} />
+      <HeartIcon size={22} weight={wybrane ? "fill" : "light"} className={wybrane ? s.wybrane : undefined} />
     </button>
   );
 }
