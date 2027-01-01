@@ -1,4 +1,4 @@
-/* Nad odnośnikiem z nagłówka sekcji, który obejmuje całą sekcję. */
+/* Nad odnośnikiem z nagłówka, który obejmuje cały kafel. */
 .kafel,
 .pole {
   position: relative;
@@ -7,8 +7,13 @@
   width: 100%;
 }
 
-.kafel {
-  border-radius: var(--zaokraglenie-arkusz);
+.kafel,
+.kafel:focus-visible {
+  border-radius: var(--zaokraglenie-arkusz) var(--zaokraglenie-arkusz) 0 0;
+}
+
+.kafel:focus-visible {
+  outline-offset: 0;
 }
 
 .kafel img {

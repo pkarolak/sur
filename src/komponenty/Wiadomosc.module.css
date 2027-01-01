@@ -1,8 +1,8 @@
 /* Ciepła karteczka. Odstępy są wielokrotnością 8, a wiersze 4. Ciaśniejszy róg przy autorze zastępuje ogonek. */
 .dymek {
   display: grid;
+  align-content: space-between;
   gap: var(--odstep-xl);
-  margin-top: var(--odstep-l);
   padding: var(--odstep-xl);
   border-radius: var(--zaokraglenie-arkusz) var(--zaokraglenie-arkusz) var(--zaokraglenie-arkusz) var(--odstep-s);
   background: var(--kolor-powitanie-tlo);

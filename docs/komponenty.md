@@ -30,7 +30,7 @@ Ten opis ma wystarczyć do zbudowania tych samych części w React Native albo F
 - **Przeznaczenie:** mówi, gdzie jest gość. Zamyka kartę, prowadzi wstecz albo do Ulubionych.
 - **Tokeny:** `typografia.duzy-tytul`, `typografia.drobny` (wiersz nad tytułem), `typografia.naglowek` (mały tytuł), `szklo.*`.
 - **Wymiary:** okrągłe przyciski 44, ikona 22.
-- **Stany:** rozwinięty; zwinięty, gdy duży tytuł wyjechał poza ekran. Wtedy między przyciskami pojawia się mały tytuł na własnym szkle. Strona Południe ma zamiast tytułu logo lokalu na środku, szerokości do 240, a po zwinięciu jego mniejszą wersję.
+- **Stany:** rozwinięty; zwinięty, gdy duży tytuł wyjechał poza ekran. Wtedy między przyciskami pojawia się mały tytuł na własnym szkle. Strona Południe ma zamiast tytułu logo lokalu na środku, szerokości do 240, a po zwinięciu szklany pasek na całą szerokość z logo wysokości 64. Pasek obejmuje też bezpieczny obszar u góry i niczego nie przesuwa.
 - **Zachowanie:** na zakładce po prawej jest serce Ulubionych, tylko na stronie Południe go nie ma. Karta ma po lewej krzyżyk, a po prawej serce wpisu. Ulubione, Klub i inne pełne ekrany mają po lewej „Wstecz”, które wraca tam, skąd gość przyszedł.
 - **Czytnik ekranu:** duży tytuł jest nagłówkiem pierwszego poziomu, mały jest pomijany. Przyciski: „Zamknij”, „Wstecz”, „Ulubione”.
 
@@ -61,7 +61,7 @@ Ten opis ma wystarczyć do zbudowania tych samych części w React Native albo F
 
 - **Przeznaczenie:** strona startowa pokazuje po jednej rzeczy z działów: dzisiejszą kartę, oferty i mem dnia.
 - **Tokeny:** `zaokraglenie.arkusz` (karta dnia i mem), `ceglana.tlo` (Tytka), `typografia.naglowek`, `typografia.pomocniczy`.
-- **Wymiary:** karta dnia ma jedno duże zdjęcie i dwa małe, oferta 264 w proporcji 4:3, mem jest pokazany w całości, we własnych proporcjach.
+- **Wymiary:** karta dnia ma jedno duże zdjęcie i dwa małe, oferta 264 w proporcji 4:3. Powitanie (do 336) i mem (do 320) stoją w jednym rzędzie przesuwanym jak oferty, są równej wysokości, a zza powitania widać brzeg mema. Mem jest w całości, we własnych proporcjach, pod nim nagłówek do galerii. Gdy powitania nie ma, mem stoi pod kartą dnia i zajmuje całą szerokość.
 - **Stany:** wieczorem kafel pokazuje jutrzejszą kartę. Rano i w dzień wolny zamiast zdjęć jest karta wyróżniona.
 - **Zachowanie:** cały kafel jest przyciskiem, a strzałka przy nagłówku mówi, że dokądś prowadzi. Oferty przesuwa się w bok i następna zawsze wystaje.
 - **Czytnik ekranu:** najpierw nazwa, potem cena i jedna linia opisu.

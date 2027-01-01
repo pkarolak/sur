@@ -35,8 +35,10 @@ function naMiniaturze(obraz: HTMLElement, miniatura: HTMLElement): Keyframe {
   const [bok, gora] = [(d.width - m.width / skala) / 2, d.height - m.height / skala];
   const x = m.left + m.width / 2 - (d.left + d.width / 2);
   const y = m.top + m.height / 2 - (d.top + d.height / 2) - (gora / 2) * skala;
-  const rog = (parseFloat(getComputedStyle(miniatura).borderTopLeftRadius) || 0) / skala;
-  return { transform: `translate(${x}px, ${y}px) scale(${skala})`, clipPath: `inset(${gora}px ${bok}px 0px ${bok}px round ${rog}px)` };
+  const styl = getComputedStyle(miniatura);
+  const rogi = [styl.borderTopLeftRadius, styl.borderTopRightRadius, styl.borderBottomRightRadius, styl.borderBottomLeftRadius]
+    .map((r) => `${(parseFloat(r) || 0) / skala}px`).join(" ");
+  return { transform: `translate(${x}px, ${y}px) scale(${skala})`, clipPath: `inset(${gora}px ${bok}px 0px ${bok}px round ${rogi})` };
 }
 
 const CALY: Keyframe = { transform: "translate(0px, 0px) scale(1)", clipPath: "inset(0px 0px 0px 0px round 0px)" };

@@ -22,6 +22,24 @@ async function zamkniete(page: Page, nr: number) {
   await expect(miniatura(page, nr).locator("img")).toBeVisible();
 }
 
+test("powitanie i mem stoją w jednym rzędzie, a przesunięcie go nie otwiera podglądu", async ({ page }) => {
+  const rzad = page.getByRole("main").getByRole("list").first();
+  for (const width of [375, 430, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/", { waitUntil: "networkidle" });
+    const [ramka, powitanie, mem] = await Promise.all([rzad, ...[0, 1].map((i) => rzad.locator("> li").nth(i))].map(async (e) => (await e.boundingBox())!));
+    expect(mem.y).toBe(powitanie.y);
+    expect(mem.height).toBeCloseTo(powitanie.height, 0);
+    expect(mem.x).toBeLessThan(ramka.x + ramka.width - 24);
+    expect(await miniatura(page, 0).locator("img").evaluate((e: HTMLImageElement) => Math.abs(e.width / e.height - e.naturalWidth / e.naturalHeight))).toBeLessThan(0.02);
+    await page.getByRole("link", { name: "Mem dnia" }).focus();
+    await page.keyboard.press("Tab");
+    await expect(miniatura(page, 0)).toBeFocused();
+    await expect(miniatura(page, 0)).toBeInViewport({ ratio: 1 });
+    await expect(okno(page)).toBeHidden();
+  }
+});
+
 test("mem otwiera się ze strony Południe i z galerii, przesuwa się i zamyka", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
   const wpisy = await page.evaluate(() => history.length);

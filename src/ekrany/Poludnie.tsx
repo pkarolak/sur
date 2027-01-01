@@ -1,8 +1,8 @@
 "use client";
 
-import { CookingPotIcon, MoonStarsIcon } from "@phosphor-icons/react";
-import { Suspense, type ReactNode } from "react";
-import { dane, dzienMiesiac, wDniu, type KartaWidok } from "@/dane";
+import { CaretRightIcon, CookingPotIcon, MoonStarsIcon } from "@phosphor-icons/react";
+import { Suspense, type FocusEvent, type ReactNode } from "react";
+import { dane, dzienMiesiac, wDniu, type KartaWidok, type MemWidok } from "@/dane";
 import { EkranZakladki } from "@/komponenty/EkranZakladki";
 import { GaleriaMemow } from "@/komponenty/GaleriaMemow";
 import { Sekcja } from "@/komponenty/Karta";
@@ -58,9 +58,33 @@ function WKarcie({ pora }: { pora: Pora }) {
   return <Karta karta={dzis} tytul="Dziś w karcie" href="/restauracja" />;
 }
 
+/** Kafel, który już trochę widać, przeglądarka uznaje za odsłonięty. Przy klawiaturze wjeżdża więc cały. */
+const odslonKafel = ({ target }: FocusEvent<HTMLElement>) => {
+  if (!target.matches(":focus-visible") || target.closest("dialog")) return;
+  target.closest("li")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+};
+
+/** Kafle przesuwane w bok, wspólne dla powitania z memem i dla ofert. */
+const Rzad = ({ children }: { children: ReactNode }) => (
+  <ul className={s.karuzela} onFocus={odslonKafel}>{children}</ul>
+);
+
+/** Mem w całości, pod nim nagłówek. Obrazek otwiera podgląd, nagłówek galerię. */
+const KafelMemu = ({ memy }: { memy: MemWidok[] }) => (
+  <li className={`${s.kafel} ${s.mem}`}>
+    <h2 className={s.memTytul}>
+      <Odnosnik href="/mem-dnia" className={s.nazwa}>
+        Mem dnia
+        <CaretRightIcon size={18} weight="bold" aria-hidden="true" />
+      </Odnosnik>
+    </h2>
+    <GaleriaMemow memy={memy} />
+  </li>
+);
+
 /** Nazwa i jedna linia pod obrazem, a na nim mała etykieta. */
 const Oferta = ({ href, nazwa, opis, etykieta, children }: { href: string; nazwa: string; opis: string; etykieta: string; children: ReactNode }) => (
-  <li className={s.oferta}>
+  <li className={`${s.kafel} ${s.oferta}`}>
     <Odnosnik href={href} className={s.nazwa}>{t(nazwa)}</Odnosnik>
     <p className={s.opis}>{t(opis)}</p>
     <div className={s.obraz}>
@@ -76,7 +100,7 @@ function Oferty() {
   const promocja = dane.pobierzPromocje();
   return (
     <Sekcja tytul="Oferty">
-      <ul className={s.karuzela}>
+      <Rzad>
         <Oferta href="/sklep/tytka-na-piatek" nazwa={paczka.nazwa} opis={`Chleb i cynamonki na ${paczka.liczbaOdbiorow} piątki`} etykieta={zloty(paczka.cena)}>
           <div className={s.ceglana} data-wspolny="tytka-na-piatek"><Ksztalt nazwa="tytka-na-piatek" /></div>
         </Oferta>
@@ -88,7 +112,7 @@ function Oferty() {
             <Rysunek wpis={promocja.produkt.id} />
           </Oferta>
         )}
-      </ul>
+      </Rzad>
     </Sekcja>
   );
 }
@@ -97,6 +121,13 @@ function Widok({ pora }: { pora: Pora }) {
   // Powitanie zaprasza do godziny zamknięcia, więc po niej już się nie pokazuje.
   const powitanie = pora === "dzien" || pora === "rano" ? dane.pobierzPowitanie() : null;
   const memy = dane.pobierzMemy();
+  // Bez powitania najważniejsza jest karta albo wiadomość, że zamknięte, więc mem stoi pod nią.
+  const rzad = (
+    <Rzad>
+      {powitanie && <li className={`${s.kafel} ${s.powitanie}`}><Wiadomosc {...powitanie} /></li>}
+      {memy.length > 0 && <KafelMemu memy={memy} />}
+    </Rzad>
+  );
   return (
     <EkranZakladki
       tytul="Południe"
@@ -104,14 +135,10 @@ function Widok({ pora }: { pora: Pora }) {
       stany={{ aktualny: pora, sciezka: "/", lista: LISTA_POR }}
       kuchniaZamknieta={pora === "zamkniete"}
     >
-      {powitanie && <Wiadomosc {...powitanie} />}
+      {powitanie && rzad}
       <WKarcie pora={pora} />
+      {!powitanie && memy.length > 0 && rzad}
       <Oferty />
-      {memy.length > 0 && (
-        <Sekcja tytul="Mem dnia" href="/mem-dnia">
-          <GaleriaMemow memy={memy} />
-        </Sekcja>
-      )}
     </EkranZakladki>
   );
 }

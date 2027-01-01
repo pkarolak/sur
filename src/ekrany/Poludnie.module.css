@@ -30,18 +30,71 @@
   }
 }
 
-.oferta {
+.kafel {
   position: relative;
   display: flex;
   flex: none;
   flex-direction: column;
-  width: min(76%, 264px);
   scroll-snap-align: start;
   transition: transform var(--ruch-szybki);
 }
 
-.oferta:has(a:active) {
+.kafel:has(a:active) {
   transform: scale(0.985);
+}
+
+/* Mem bez powitania stoi pod kartą dnia. */
+section + .karuzela {
+  margin-top: var(--odstep-xxl);
+}
+
+.oferta {
+  width: min(76%, 264px);
+}
+
+/* Zza powitania zawsze widać brzeg mema. Oba kafle mają wysokość wyższego. */
+.powitanie {
+  width: min(100% - 32px, 336px);
+}
+
+.powitanie > * {
+  flex: 1;
+}
+
+/* Napis na memie sięga brzegów, więc szerokość dobiera się do obrazka, a nie odwrotnie. */
+.mem {
+  width: min(100%, 320px);
+  border-radius: var(--zaokraglenie-arkusz);
+  background: var(--kolor-tlo-karta);
+}
+
+.powitanie:only-child,
+.mem:only-child {
+  width: 100%;
+}
+
+.memTytul {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  order: 1;
+  padding: var(--odstep-m) var(--odstep-xl);
+}
+
+.memTytul a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--odstep-xs);
+  font: var(--typografia-tytul);
+  letter-spacing: var(--typografia-tytul-swiatlo);
+}
+
+.memTytul svg {
+  color: var(--kolor-linia-mocna);
+}
+
+.mem .nazwa::after {
+  border-radius: inherit;
 }
 
 /* W kodzie obraz stoi za nazwą, żeby czytnik zaczynał od niej. */
