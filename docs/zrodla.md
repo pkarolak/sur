@@ -8,7 +8,7 @@
 | Ikona strony i obrazek linku (`public/og.jpg`) | własne, z tych samych rysunków |
 | Ikony przycisków i zakładek | [Phosphor Icons](https://phosphoricons.com), licencja MIT |
 
-Zdjęcia dań pochodzą od Południa i są tu za zgodą lokalu. Wyjątkiem są zupy tom-ka i harira: ich zdjęcia wygenerował komputer i w wersji produkcyjnej zastąpią je zdjęcia z lokalu. Logo na stronie startowej pochodzi ze [zdjęcia profilowego Południa na Facebooku](https://www.facebook.com/poludniekuchnia). Jest tylko przycięte i ma przezroczyste tło. Należy do lokalu. Para w tangu nie przedstawia prawdziwych osób. Znak kompasu jest tymczasowy.
+Zdjęcia dań pochodzą od Południa i są tu za zgodą lokalu. Wyjątkiem są zupy tom-ka i harira: ich zdjęcia wygenerował komputer i w wersji produkcyjnej zastąpią je zdjęcia z lokalu. Logo na stronie startowej pochodzi ze [zdjęcia profilowego Południa na Facebooku](https://www.facebook.com/poludniekuchnia). Jest tylko przycięte i ma przezroczyste tło. Należy do lokalu. Plik ma małą rozdzielczość, a lepszy wystarczy zapisać w tym samym miejscu: `public/logo/logo-poludnie.png`. Para w tangu nie przedstawia prawdziwych osób. Znak kompasu jest tymczasowy.
 
 Pismo jest systemowe, więc strona nie dołącza plików kroju.
 

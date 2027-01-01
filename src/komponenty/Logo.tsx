@@ -1,5 +1,5 @@
-/** Oficjalne logo lokalu. Plik ma 330 × 200 px, więc przy gęstości 3x jest ostry najwyżej do szerokości 110. */
-export const Logo = ({ alt = "", className }: { alt?: string; className?: string }) => (
+/** Oficjalne logo lokalu. Żeby je wymienić, wystarczy podmienić ten jeden plik: proporcje bierze z niego. */
+export const Logo = ({ alt = "" }: { alt?: string }) => (
   // eslint-disable-next-line @next/next/no-img-element
-  <img src="/logo/poludnie.webp" width={330} height={200} alt={alt} className={className} fetchPriority="high" />
+  <img src="/logo/logo-poludnie.png" width={330} height={200} alt={alt} fetchPriority="high" />
 );

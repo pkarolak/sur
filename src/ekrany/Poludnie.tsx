@@ -9,25 +9,13 @@ import { Sekcja } from "@/komponenty/Karta";
 import { KartaWyrozniona } from "@/komponenty/KartaWyrozniona";
 import { ObrazTango } from "@/komponenty/karnet/ObrazTango";
 import { Ksztalt, Rysunek } from "@/komponenty/Rysunek";
-import { Stan } from "@/komponenty/Stan";
 import { Wiadomosc } from "@/komponenty/Wiadomosc";
 import { ZdjecieDania } from "@/komponenty/ZdjecieDania";
 import { Odnosnik } from "@/nawigacja/Odnosnik";
-import { t, zakres, zloty } from "@/typografia";
+import { t, zloty } from "@/typografia";
 import { LISTA_POR, PORY, useStanEkranu, type Pora } from "./useStanEkranu";
 import s from "./Poludnie.module.css";
 import w from "./wspolne.module.css";
-
-/** Jedna linia pod logo. Przerwa w kuchni dzieli godziny na dwa przedziały. */
-function Dzis({ pora }: { pora: Pora }) {
-  const godziny = dane.godzinyDnia("kuchnia", dane.dzis);
-  const otwarcie = dane.najblizszeOtwarcie("kuchnia");
-  if (pora === "zamkniete" || !godziny || godziny.zamkniete) return <Stan jest={false}>Dziś zamknięte</Stan>;
-  if (pora === "rano") return <Stan jest={false}>{t(`Zamknięte, otwieramy o ${godziny.przedzialy[0].od}`)}</Stan>;
-  if (pora === "wieczor")
-    return <Stan jest={false}>{t(otwarcie?.data === dane.jutro && otwarcie.od ? `Zamknięte, jutro od ${otwarcie.od}` : "Zamknięte")}</Stan>;
-  return <Stan jest>{t(`Otwarte ${godziny.przedzialy.map((p) => zakres(p.od, p.do)).join(" i ")}`)}</Stan>;
-}
 
 /** Trzy zdjęcia z lokalu. Wszystko inne jest w Restauracji. */
 function Karta({ karta, tytul, href }: { karta: KartaWidok; tytul: string; href: string }) {
@@ -113,7 +101,6 @@ function Widok({ pora }: { pora: Pora }) {
     <EkranZakladki
       tytul="Południe"
       logo
-      podTytulem={<div className={s.dzis}><Dzis pora={pora} /></div>}
       stany={{ aktualny: pora, sciezka: "/", lista: LISTA_POR }}
       kuchniaZamknieta={pora === "zamkniete"}
     >

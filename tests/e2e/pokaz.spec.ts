@@ -30,14 +30,13 @@ test("adres główny to strona Południe, a jej karty wracają do niej", async (
 
 test("strona Południe zna porę dnia", async ({ page }) => {
   const main = page.getByRole("main");
-  for (const [stan, status, sekcja, dymek] of [
-    ["", /^Otwarte/, "Dziś w karcie", 1],
-    ["?stan=rano", /^Zamknięte, otwieramy/, "Dziś w karcie", 1],
-    ["?stan=wieczor", /^Zamknięte, jutro/, "Jutro w karcie", 0],
-    ["?stan=zamkniete", /^Dziś zamknięte$/, "Dziś zamknięte", 0],
+  for (const [stan, sekcja, dymek] of [
+    ["", "Dziś w karcie", 1],
+    ["?stan=rano", "Dziś w karcie", 1],
+    ["?stan=wieczor", "Jutro w karcie", 0],
+    ["?stan=zamkniete", "Dziś zamknięte", 0],
   ] as const) {
     await page.goto(`/${stan}`, { waitUntil: "networkidle" });
-    await expect(main.getByText(status).first()).toBeVisible();
     await expect(main.getByRole("link", { name: sekcja })).toBeVisible();
     await expect(main.locator("blockquote")).toHaveCount(dymek);
   }

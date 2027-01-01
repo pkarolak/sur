@@ -15,7 +15,7 @@ import s from "./Ekran.module.css";
 
 interface Wlasciwosci {
   tytul: string;
-  /** Logo lokalu zamiast słowa. Tytuł zostaje jego opisem, a wiersza nad nim nie ma. */
+  /** Samo logo lokalu na środku, bez serca i wiersza nad nim. Tytuł zostaje jego opisem. */
   logo?: boolean;
   nadtytul?: string;
   /** Karta wpisu i jej własna zakładka. Zamyka się krzyżykiem i odsłania ekran, z którego ją otwarto. */
@@ -100,7 +100,7 @@ export function Ekran({ tytul, logo, nadtytul, karta, wstecz, podTytulem, serce,
           <span />
         )}
         <span className={`szklo ${s.malyTytul}`} aria-hidden="true">{logo ? <Logo /> : <span>{tytul}</span>}</span>
-        {wyzej ? (
+        {wyzej || logo ? (
           serce ?? <span />
         ) : (
           <Odnosnik href="/ulubione" className={`szklo ${s.okragly}`} data-ksztalt="kolo" aria-label="Ulubione">
@@ -111,9 +111,9 @@ export function Ekran({ tytul, logo, nadtytul, karta, wstecz, podTytulem, serce,
       <main id="tresc" tabIndex={-1} className={`${s.ekran} ${s[ruch] ?? ""}`}>
         {obraz && <div data-scena="" className={`${s.scena} ${wyzej ? "" : s.niska}`}>{obraz}</div>}
         <div className={`${s.tresc} ${obraz ? s.warstwa : ""}`} data-tresc-wpisu={(obraz && wyzej) || undefined}>
-          <div ref={blok} className={`${s.tytulowy} ${wyzej || obraz ? "" : s.zakladkowy}`}>
+          <div ref={blok} className={`${s.tytulowy} ${logo ? s.zLogo : wyzej || obraz ? "" : s.zakladkowy}`}>
             {!logo && <p className={s.nadtytul}>{nadtytul ?? "Południe"}</p>}
-            <h1 className={logo ? s.logo : s.tytul} ref={naglowek}>{logo ? <Logo alt={tytul} /> : tytul}</h1>
+            <h1 className={logo ? undefined : s.tytul} ref={naglowek}>{logo ? <Logo alt={tytul} /> : tytul}</h1>
             {podTytulem && <div className={s.podTytulem}>{podTytulem}</div>}
           </div>
           {children}

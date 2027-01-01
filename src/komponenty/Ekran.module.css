@@ -186,11 +186,16 @@
   hyphens: auto;
 }
 
-/* Górna krawędź równo z sercem. */
-.logo img {
-  width: 110px;
+/* Nagłówek nad logo jest pusty, więc logo wchodzi pod niego. */
+.zLogo {
+  margin-block: calc(var(--odstep-xxl) - var(--wymiar-naglowek)) var(--odstep-xxl);
+}
+
+.zLogo img {
+  display: block;
+  width: min(62vw, 240px);
   height: auto;
-  margin-top: -4px;
+  margin-inline: auto;
 }
 
 .wglab {
