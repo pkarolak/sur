@@ -2,6 +2,7 @@ import { dane } from "@/dane";
 import { Ekran } from "@/komponenty/Ekran";
 import { Fakty } from "@/komponenty/Fakty";
 import { Lista, Sekcja } from "@/komponenty/Karta";
+import { naPlanie } from "@/komponenty/plan";
 import { ZnakPoludnia } from "@/komponenty/ZnakPoludnia";
 import { t, zloty } from "@/typografia";
 import s from "./Klub.module.css";
@@ -17,7 +18,7 @@ export function Klub() {
       przypis="nie prowadzimy zapisów"
       obraz={
         <div className={`${w.scena} ${w.ceglana}`} aria-hidden="true">
-          <div className={s.karta}>
+          <div className={s.karta} {...naPlanie("14%")}>
             <ZnakPoludnia className={s.znak} />
             <span className={s.nazwa}>Klub Południa</span>
             <span className={s.imie}>Ola</span>

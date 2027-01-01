@@ -1,5 +1,6 @@
 .miniatura,
-.duze {
+.duze,
+.ozdoba {
   display: block;
   object-fit: cover;
   background: var(--kolor-tlo-zaglebienie) center / cover;
@@ -13,8 +14,21 @@
   border-radius: var(--zaokraglenie-etykieta);
 }
 
+/* Trochę wyższe niż plik 4:3, bo dół przykrywa warstwa treści. */
 .duze {
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
+  max-height: 58svh;
+  aspect-ratio: 6 / 5;
+}
+
+.ozdoba {
+  width: 100%;
+  height: clamp(164px, 25svh, 280px);
+}
+
+.brak {
+  display: grid;
+  place-items: center;
+  color: var(--kolor-linia-mocna);
 }

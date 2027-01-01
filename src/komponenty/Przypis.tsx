@@ -4,6 +4,7 @@ import { CheckIcon } from "@phosphor-icons/react";
 import { useRef } from "react";
 import { zmienDopisek } from "@/nawigacja/stan";
 import { t } from "@/typografia";
+import { Arkusz, type UchwytArkusza } from "./Arkusz";
 import p from "./Przycisk.module.css";
 import s from "./Przypis.module.css";
 
@@ -15,22 +16,15 @@ export interface WyborStanu {
 
 /** Jedyna wzmianka o wersji pokazowej na ekranie. Po dotknięciu mówi, co jest prawdziwe, i zmienia porę dnia. */
 export function Przypis({ stany, dopisek = "dane przykładowe" }: { stany?: WyborStanu; dopisek?: string }) {
-  const arkusz = useRef<HTMLDialogElement>(null);
-  const zamknij = () => arkusz.current?.close();
+  const arkusz = useRef<UchwytArkusza>(null);
+  const zamknij = () => arkusz.current?.zamknij();
 
   return (
     <>
-      <button type="button" className={s.przypis} aria-haspopup="dialog" onClick={() => arkusz.current?.showModal()}>
+      <button type="button" className={s.przypis} aria-haspopup="dialog" onClick={() => arkusz.current?.otworz()}>
         {t(`Wersja pokazowa, ${dopisek}`)}
       </button>
-      <dialog
-        ref={arkusz}
-        className={s.arkusz}
-        aria-labelledby="o-pokazie"
-        onClick={(e) => {
-          if (e.target === e.currentTarget) zamknij();
-        }}
-      >
+      <Arkusz ref={arkusz} tytul="o-pokazie">
         <div className={s.tresc}>
           <h2 id="o-pokazie" className={s.tytul}>Wersja pokazowa</h2>
           {stany && (
@@ -60,7 +54,7 @@ export function Przypis({ stany, dopisek = "dane przykładowe" }: { stany?: Wybo
           <p>{t("Tytka na piątek, karnet milongowy i klub. Ceny i zasady zatwierdza właściciel.")}</p>
           <button type="button" className={`${p.glowny} ${s.gotowe}`} onClick={zamknij}>Gotowe</button>
         </div>
-      </dialog>
+      </Arkusz>
     </>
   );
 }

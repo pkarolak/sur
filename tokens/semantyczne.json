@@ -3,7 +3,7 @@
     "$type": "color",
     "tlo": {
       "ekran": {
-        "$value": "{paleta.piasek.50}",
+        "$value": "{paleta.porcelana.50}",
         "$description": "Tło każdego ekranu"
       },
       "karta": {
@@ -11,63 +11,41 @@
         "$description": "Arkusz wyboru, zaznaczona opcja i mail"
       },
       "otoczenie": {
-        "$value": "{paleta.piasek.200}",
+        "$value": "{paleta.porcelana.200}",
         "$description": "Tło wokół kolumny na komputerze"
       },
       "zaglebienie": {
-        "$value": "{paleta.piasek.100}",
+        "$value": "{paleta.porcelana.100}",
         "$description": "Tło wyboru i wciśniętego wiersza"
-      },
-      "pasek": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "hex": "#ffffff",
-          "alpha": 0.76
-        },
-        "$description": "Półprzezroczysty pasek zakładek i okrągłe przyciski, zawsze z rozmyciem pod spodem"
-      },
-      "naglowek": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.9804,
-            0.9647,
-            0.9412
-          ],
-          "hex": "#faf6f0",
-          "alpha": 0.78
-        },
-        "$description": "Półprzezroczysty pasek u góry po przewinięciu"
       },
       "zaslona": {
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.1686,
-            0.1294,
-            0.0941
+            0.1059,
+            0.1176,
+            0.102
           ],
-          "hex": "#2b2118",
-          "alpha": 0.4
+          "hex": "#1b1e1a",
+          "alpha": 0.42
         },
         "$description": "Przyciemnienie pod arkuszem"
       }
     },
+    "linia-mocna": {
+      "$value": "{paleta.porcelana.400}",
+      "$description": "Strzałki, uchwyt arkusza i podkreślenia"
+    },
     "linia": {
-      "$value": "{paleta.piasek.200}",
+      "$value": "{paleta.porcelana.200}",
       "$description": "Cienka kreska między wierszami i krawędź pasków"
     },
     "tekst": {
       "glowny": {
-        "$value": "{paleta.sepia.900}"
+        "$value": "{paleta.grafit.900}"
       },
       "drugi": {
-        "$value": "{paleta.sepia.600}"
+        "$value": "{paleta.grafit.600}"
       },
       "na-akcencie": {
         "$value": "{paleta.biel.0}"
@@ -98,10 +76,10 @@
         "$value": "{paleta.zielen.50}"
       },
       "niedostepny": {
-        "$value": "{paleta.sepia.600}"
+        "$value": "{paleta.grafit.600}"
       },
       "niedostepny-tlo": {
-        "$value": "{paleta.piasek.100}"
+        "$value": "{paleta.porcelana.100}"
       }
     },
     "etykieta": {
@@ -120,11 +98,11 @@
         "$value": "{paleta.zielen.800}"
       },
       "zwykla-tlo": {
-        "$value": "{paleta.piasek.200}",
+        "$value": "{paleta.porcelana.200}",
         "$description": "Pozostałe oznaczenia"
       },
       "zwykla-tekst": {
-        "$value": "{paleta.sepia.900}"
+        "$value": "{paleta.grafit.900}"
       }
     },
     "ceglana": {
@@ -153,17 +131,17 @@
     },
     "nocna": {
       "tlo": {
-        "$value": "{paleta.sepia.900}",
+        "$value": "{paleta.grafit.900}",
         "$description": "Karta wyróżniona w Milondze i karta klubu"
       },
       "tekst": {
-        "$value": "{paleta.piasek.50}"
+        "$value": "{paleta.porcelana.50}"
       },
       "drugi": {
-        "$value": "{paleta.piasek.300}"
+        "$value": "{paleta.porcelana.300}"
       },
       "ozdoba": {
-        "$value": "{paleta.sepia.700}"
+        "$value": "{paleta.grafit.700}"
       }
     },
     "ilustracja": {
@@ -199,13 +177,13 @@
         "$value": "{paleta.ochra.300}"
       },
       "krem": {
-        "$value": "{paleta.piasek.50}"
+        "$value": "{paleta.papier.50}"
       },
       "papier": {
-        "$value": "{paleta.piasek.300}"
+        "$value": "{paleta.papier.300}"
       },
       "papier-cien": {
-        "$value": "{paleta.piasek.400}"
+        "$value": "{paleta.papier.400}"
       },
       "czerwien": {
         "$value": "{paleta.terakota.500}"
@@ -215,6 +193,142 @@
       },
       "cegla": {
         "$value": "{paleta.terakota.600}"
+      }
+    },
+    "szklo": {
+      "tlo": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hex": "#ffffff",
+          "alpha": 0.3
+        },
+        "$description": "Szkło nad treścią na samym brzegu, gdzie nie ma tekstu. Zawsze z rozmyciem"
+      },
+      "srodek": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "hex": "#ffffff",
+          "alpha": 0.5
+        },
+        "$description": "Mgiełka pod tekstem i ikoną. Razem z `tlo` daje kontrast nad każdym zdjęciem"
+      },
+      "geste": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hex": "#ffffff",
+          "alpha": 0.88
+        },
+        "$description": "Gęste szkło: arkusz i dymek, bo niosą dłuższy tekst i kolor akcentu"
+      },
+      "pelne": {
+        "$value": "{paleta.biel.0}",
+        "$description": "Zamiast szkła, gdy gość ogranicza przezroczystość albo przeglądarka nie rozmywa"
+      },
+      "swiatlo": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hex": "#ffffff",
+          "alpha": 0.95
+        },
+        "$description": "Krawędź, która łapie światło"
+      },
+      "swiatlo-slabe": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hex": "#ffffff",
+          "alpha": 0.18
+        }
+      },
+      "obrys": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1059,
+            0.1176,
+            0.102
+          ],
+          "hex": "#1b1e1a",
+          "alpha": 0.1
+        },
+        "$description": "Oddziela szkło od jasnego tła"
+      },
+      "cien": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1059,
+            0.1176,
+            0.102
+          ],
+          "hex": "#1b1e1a",
+          "alpha": 0.22
+        }
+      },
+      "kropla": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hex": "#ffffff",
+          "alpha": 0.92
+        },
+        "$description": "Znacznik wybranej zakładki na szkle"
+      }
+    },
+    "glebia": {
+      "cien": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1059,
+            0.1176,
+            0.102
+          ],
+          "hex": "#1b1e1a",
+          "alpha": 0.16
+        },
+        "$description": "Cień warstwy treści na zdjęciu i rysunku na scenie"
+      },
+      "przyciemnienie": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1059,
+            0.1176,
+            0.102
+          ],
+          "hex": "#1b1e1a",
+          "alpha": 0.34
+        },
+        "$description": "Zdjęcie ciemnieje, gdy przykrywa je treść"
       }
     }
   },
@@ -402,6 +516,19 @@
     },
     "ikona": {
       "$value": "{miara.24}"
+    },
+    "zakladka-tresci": {
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      },
+      "$description": "O tyle treść zachodzi na zdjęcie"
+    },
+    "naglowek": {
+      "$value": {
+        "value": 60,
+        "unit": "px"
+      }
     }
   },
   "ruch": {
@@ -424,6 +551,13 @@
         "unit": "ms"
       },
       "$description": "Odbicie wejścia na karnecie i to, co dochodzi wtedy do obrazka"
+    },
+    "otwarcie": {
+      "$value": {
+        "value": 520,
+        "unit": "ms"
+      },
+      "$description": "Miniatura rośnie do ekranu wpisu, a treść wsuwa się na zdjęcie"
     }
   },
   "krzywa": {
@@ -445,6 +579,65 @@
         1
       ],
       "$description": "Krótka sprężyna przy odbiciu wejścia"
+    }
+  },
+  "szklo": {
+    "rozmycie": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "rozmycie-geste": {
+      "$type": "dimension",
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      }
+    },
+    "nasycenie": {
+      "$type": "number",
+      "$value": 1.8
+    }
+  },
+  "warstwa": {
+    "$type": "number",
+    "scena": {
+      "$value": 0
+    },
+    "tresc": {
+      "$value": 1
+    },
+    "naglowek": {
+      "$value": 10
+    },
+    "pasek": {
+      "$value": 20
+    },
+    "dymek": {
+      "$value": 30
+    }
+  },
+  "sprezyna": {
+    "$type": "number",
+    "arkusz": {
+      "sztywnosc": {
+        "$value": 340
+      },
+      "tlumienie": {
+        "$value": 34,
+        "$description": "Bez odbicia: arkusz ma swoją wagę"
+      }
+    },
+    "zywa": {
+      "sztywnosc": {
+        "$value": 420
+      },
+      "tlumienie": {
+        "$value": 24,
+        "$description": "Lekkie odbicie: znacznik zakładki, serce, stempel"
+      }
     }
   }
 }

@@ -1,46 +1,39 @@
 .pasek {
   position: fixed;
-  z-index: 20;
-  inset-inline: max(0px, calc(50% - var(--wymiar-kolumna) / 2));
+  z-index: var(--warstwa-pasek);
+  inset-inline: max(0px, calc(50% - 240px));
   bottom: 0;
-  padding: var(--odstep-xl) max(var(--odstep-m), env(safe-area-inset-right))
-    calc(env(safe-area-inset-bottom) + var(--odstep-m)) max(var(--odstep-m), env(safe-area-inset-left));
-  background: linear-gradient(to top, var(--kolor-tlo-ekran), transparent 72%);
+  padding: 0 max(var(--odstep-l), env(safe-area-inset-right)) max(env(safe-area-inset-bottom), var(--odstep-m))
+    max(var(--odstep-l), env(safe-area-inset-left));
   pointer-events: none;
 }
 
-/* Nazwa tylko na czas przejścia: stała odcinałaby rozmycie od treści pod spodem. */
-:global([data-ruch]) .pasek {
-  view-transition-name: zakladki;
+.szyba {
+  position: relative;
+  padding: var(--odstep-xs);
+  border-radius: var(--zaokraglenie-pelne);
+  pointer-events: auto;
+  transform-origin: 50% 100%;
+  transition: transform var(--ruch-ekran) var(--krzywa-ekran);
 }
 
 .lista {
-  display: flex;
-  min-height: var(--wymiar-pasek-zakladek);
-  padding: var(--odstep-xs);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  min-height: calc(var(--wymiar-pasek-zakladek) - 2 * var(--odstep-xs));
+}
+
+/* Jeden znacznik przepływa między zakładkami. W drodze rozciąga się jak kropla. */
+.kropla {
+  position: absolute;
+  inset: var(--odstep-xs) auto var(--odstep-xs) var(--odstep-xs);
+  width: calc((100% - 2 * var(--odstep-xs)) / 4);
   border-radius: var(--zaokraglenie-pelne);
-  background: var(--kolor-tlo-pasek);
-  box-shadow: 0 0 0 1px var(--kolor-linia), 0 8px 24px -8px var(--kolor-tlo-zaslona);
-  -webkit-backdrop-filter: blur(20px) saturate(1.6);
-  backdrop-filter: blur(20px) saturate(1.6);
-  pointer-events: auto;
-}
-
-/* Zdjęcie ekranu do przejścia nie ma rozmycia, więc na ten moment tło jest pełne. */
-:global([data-ruch]) .lista {
-  background: var(--kolor-tlo-karta);
-}
-
-.pole {
-  flex: 1 1 0;
-  min-width: 0;
-}
-
-/* Na najwęższych telefonach najdłuższy podpis bierze miejsce od krótszych. */
-@media (max-width: 359px) {
-  .pole {
-    flex-basis: auto;
-  }
+  background: var(--kolor-szklo-kropla);
+  box-shadow: 0 1px 4px var(--kolor-szklo-obrys);
+  translate: calc(var(--ktora) * 100%) 0;
+  transition: translate var(--czas-sprezyna-zywa) var(--krzywa-sprezyna-zywa);
 }
 
 .zakladka {
@@ -53,19 +46,21 @@
   min-height: var(--wymiar-dotyk);
   border-radius: var(--zaokraglenie-pelne);
   font: var(--typografia-zakladka);
-  transition:
-    background-color var(--ruch-szybki),
-    color var(--ruch-szybki),
-    transform var(--ruch-szybki);
+  /* Jak w iOS podpisy na pasku nie rosną razem z tekstem, bo cztery obok siebie przestałyby się mieścić. */
+  font-size: clamp(11px, 0.6471rem, 12px);
+  transition: color var(--ruch-szybki);
+}
+
+.zakladka > * {
+  transition: transform var(--ruch-ekran) var(--krzywa-ekran), opacity var(--ruch-szybki);
 }
 
 .zakladka[aria-current] {
-  background: var(--kolor-akcent-tlo);
   color: var(--kolor-akcent-podstawowy);
 }
 
-.zakladka:active {
-  transform: scale(0.94);
+.zakladka:active svg {
+  transform: scale(0.86);
 }
 
 .zakladka:focus-visible {
@@ -73,9 +68,15 @@
   outline-offset: -2px;
 }
 
-/* Przy bardzo dużym tekście podpisy nie mieszczą się obok siebie, więc pasek rośnie w górę. */
-.zakladka span {
-  max-width: 100%;
-  overflow-wrap: anywhere;
-  text-align: center;
+/* W dół lista jest ważniejsza niż pasek. Każde pole dalej ma ponad 44 px. */
+.pasek[data-maly]:not(:has(:focus-visible)) .szyba {
+  transform: scale(0.86);
+}
+
+.pasek[data-maly]:not(:has(:focus-visible)) .zakladka svg {
+  transform: translateY(8px) scale(1.12);
+}
+
+.pasek[data-maly]:not(:has(:focus-visible)) .zakladka span {
+  opacity: 0;
 }

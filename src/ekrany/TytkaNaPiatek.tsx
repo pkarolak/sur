@@ -26,7 +26,7 @@ export function TytkaNaPiatek() {
       przypis="niczego nie kupujesz"
       obraz={
         <div className={`${w.scena} ${w.ceglana}`} data-wspolny="tytka-na-piatek" data-duzy="">
-          <Ksztalt nazwa="tytka-na-piatek" className={w.rysunekSceny} />
+          <Ksztalt nazwa="tytka-na-piatek" className={w.rysunekSceny} plan="10%" />
         </div>
       }
     >

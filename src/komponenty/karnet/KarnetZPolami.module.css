@@ -30,7 +30,7 @@
   display: grid;
   place-items: center;
   height: 60px;
-  border: 1px solid var(--kolor-ilustracja-papier);
+  border: 1px solid var(--kolor-linia);
   border-radius: var(--zaokraglenie-karta);
   color: var(--kolor-tekst-drugi);
   font: var(--typografia-pomocniczy);
@@ -51,7 +51,7 @@
 }
 
 .pole[data-nowe] .stempel {
-  animation: odbicie var(--ruch-odsloniecie) var(--krzywa-odsloniecie);
+  animation: odbicie var(--czas-sprezyna-zywa) var(--krzywa-sprezyna-zywa);
 }
 
 @keyframes odbicie {

@@ -1,0 +1,43 @@
+/*
+ * Plany sceny. Całość odpływa w górę, a plan ze swoim `--plan` trochę inaczej: tył wolniej, przód szybciej.
+ * Bez przewijania jako osi czasu albo przy spokojnym ruchu scena jest nieruchoma i kompletna.
+ */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-plan] {
+      animation: plan-sceny linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 42svh;
+    }
+
+    [data-obrot] {
+      animation: obrot-plyty linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+  }
+}
+
+@keyframes plan-sceny {
+  to {
+    transform: translateY(var(--plan));
+  }
+}
+
+@keyframes obrot-plyty {
+  to {
+    transform: rotate(150deg);
+  }
+}
+
+/* Wiersz, na który gość czeka dłużej niż chwilę, daje znać, że dotknięcie zadziałało. */
+:is(li, [data-wiersz]):has(> [data-czeka], > * > [data-czeka], > * > * > [data-czeka]),
+[data-wiersz][data-czeka] {
+  animation: czeka 900ms ease-in-out 250ms infinite alternate;
+}
+
+@keyframes czeka {
+  to {
+    opacity: 0.45;
+  }
+}

@@ -42,7 +42,7 @@ export function Dymek() {
       {obecna && (
         <div
           key={obecna.klucz}
-          className={s.dymek}
+          className={`szklo szklo-geste ${s.dymek}`}
           onFocus={() => setZatrzymany(true)}
           onBlur={() => setZatrzymany(false)}
           onPointerEnter={() => setZatrzymany(true)}

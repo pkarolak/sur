@@ -32,7 +32,7 @@
 .podpis {
   position: absolute;
   right: var(--odstep-m);
-  bottom: var(--odstep-m);
+  bottom: calc(var(--wymiar-zakladka-tresci) + var(--odstep-m));
   padding: 4px 10px;
   border-radius: var(--zaokraglenie-etykieta);
   background: var(--kolor-tlo-ekran);

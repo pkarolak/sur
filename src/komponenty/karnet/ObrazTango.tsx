@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { naPlanie } from "../plan";
 import s from "./ObrazTango.module.css";
 
 const k = (nazwa: string) => `var(--kolor-${nazwa})`;
@@ -31,13 +32,19 @@ const Dodatek = ({ jest, children }: { jest: boolean; children: ReactNode }) => 
   <g className={s.dodatek} data-jest={jest || undefined}>{children}</g>
 );
 
+const Plan = ({ plan, children }: { plan?: string; children: ReactNode }) => (
+  <svg viewBox="0 0 360 380" {...naPlanie(plan)}>{children}</svg>
+);
+
 /**
  * Własna ilustracja karnetu. Para tańczy od początku, a każde wejście coś dokłada: lampki, okna,
  * drugą girlandę, gwiazdy, na końcu bandoneon i światło na parkiecie.
+ * Ma pięć planów: niebo z księżycem, miasto, girlandy, parkiet z parą i bandoneon.
  * Scena jest narysowana szerzej niż kadr, żeby na każdym ekranie sięgała brzegów.
  */
-export const ObrazTango = ({ wejscia, className = "" }: { wejscia: number; className?: string }) => (
-  <svg viewBox="0 0 360 380" className={`${s.obraz} ${className}`} aria-hidden="true">
+export const ObrazTango = ({ wejscia }: { wejscia: number }) => (
+  <div className={s.obraz} aria-hidden="true">
+    <Plan plan="16%">
     <rect x="-400" y="-400" width="1160" height="700" fill={k("zielona-tlo")} />
 
     <Dodatek jest={wejscia >= 4}>
@@ -49,6 +56,8 @@ export const ObrazTango = ({ wejscia, className = "" }: { wejscia: number; class
     </Dodatek>
 
     <circle cx="180" cy="172" r="112" fill={k("ilustracja-krem")} />
+    </Plan>
+    <Plan plan="9%">
 
     <g fill={k("ilustracja-lisc-ciemny")}>
       <path d="M-400 190H-96V300H-400ZM-96 164L-52 136L-8 164V300H-96ZM-8 184H76V300H-8Z" />
@@ -64,9 +73,13 @@ export const ObrazTango = ({ wejscia, className = "" }: { wejscia: number; class
       </g>
     </Dodatek>
 
+    </Plan>
+    <Plan plan="3%">
     <Dodatek jest={wejscia >= 1}><Girlanda g={PIERWSZA} /></Dodatek>
     <Dodatek jest={wejscia >= 3}><Girlanda g={DRUGA} /></Dodatek>
 
+    </Plan>
+    <Plan>
     <rect x="-400" y="284" width="1160" height="500" fill={k("ilustracja-skorka")} />
     <Dodatek jest={wejscia >= 5}>
       <ellipse cx="190" cy="318" rx="168" ry="28" fill={k("ilustracja-ciasto")} />
@@ -103,7 +116,8 @@ export const ObrazTango = ({ wejscia, className = "" }: { wejscia: number; class
     <path d="M147 128C160 148 188 156 213 149" stroke={k("nocna-ozdoba")} strokeWidth="17" strokeLinecap="round" fill="none" />
     <path d="M214 149L219 147.500" stroke={k("ilustracja-krem")} strokeWidth="15" fill="none" />
     <path d="M222 140C229 139 232 144 230 149C228 154 222 155 219 153Z" fill={k("ilustracja-czerwien-jasna")} />
-
+    </Plan>
+    <Plan plan="-7%">
     <Dodatek jest={wejscia >= 5}>
     <g transform="translate(-8 4) rotate(-5 62 344)">
         <path d="M38 326L44 322L50 326L56 322L62 326L68 322L74 326L80 322L86 326V362L80 366L74 362L68 366L62 362L56 366L50 362L44 366L38 362Z" fill={k("ilustracja-krem")} />
@@ -120,5 +134,6 @@ export const ObrazTango = ({ wejscia, className = "" }: { wejscia: number; class
         </g>
       </g>
     </Dodatek>
-  </svg>
+    </Plan>
+  </div>
 );

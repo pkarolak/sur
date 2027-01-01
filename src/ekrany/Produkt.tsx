@@ -26,7 +26,7 @@ export function Produkt({ id }: { id: Id }) {
       nadtytul={GRUPY[produkt.grupa]}
       wyzej="/sklep"
       obraz={<Rysunek wpis={produkt.id} duzy />}
-      przyTytule={<Serduszko typ="produkt" id={produkt.id} nazwa={produkt.nazwa} />}
+      serce={<Serduszko naSzkle typ="produkt" id={produkt.id} nazwa={produkt.nazwa} />}
     >
       {produkt.opis && <p className={w.opis}>{t(produkt.opis)}</p>}
       <Fakty

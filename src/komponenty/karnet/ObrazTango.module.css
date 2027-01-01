@@ -1,5 +1,15 @@
 .obraz {
-  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Plany leżą jeden na drugim w tej samej skali, więc nieruchoma scena wygląda jak jeden rysunek. */
+.obraz > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   overflow: visible;
 }
 

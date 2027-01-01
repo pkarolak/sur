@@ -1,0 +1,65 @@
+.okno {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: var(--kolor-tekst-glowny);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.okno::backdrop {
+  background: none;
+}
+
+.tlo {
+  position: absolute;
+  inset: 0;
+  background: var(--kolor-tlo-zaslona);
+  opacity: 0;
+}
+
+/* Dół panelu wystaje za ekran, żeby przy ciągnięciu w górę nie odsłaniać pustki pod spodem. */
+.panel {
+  position: absolute;
+  inset: auto 0 -48px;
+  display: flex;
+  flex-direction: column;
+  max-width: var(--wymiar-kolumna);
+  max-height: calc(88dvh + 48px);
+  margin-inline: auto;
+  padding-bottom: 48px;
+  border-radius: var(--zaokraglenie-arkusz) var(--zaokraglenie-arkusz) 0 0;
+}
+
+.uchwyt {
+  flex: none;
+  display: grid;
+  place-items: center;
+  height: 32px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.uchwyt:active {
+  cursor: grabbing;
+}
+
+.uchwyt::before {
+  content: "";
+  width: 36px;
+  height: 5px;
+  border-radius: var(--zaokraglenie-pelne);
+  background: var(--kolor-linia-mocna);
+}
+
+.tresc {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}

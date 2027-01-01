@@ -7,17 +7,19 @@ import { pokazDymek } from "./Dymek";
 import s from "./Serduszko.module.css";
 
 /** Dotknięcie nie otwiera karty wpisu, a usunięcie można od razu cofnąć. */
-export function Serduszko({ typ, id, nazwa, naCiemnym = false }: {
+export function Serduszko({ typ, id, nazwa, naSzkle = false }: {
   typ: TypUlubionego;
   id: Id;
   nazwa: string;
-  naCiemnym?: boolean;
+  /** W rogu ekranu wpisu, nad zdjęciem. */
+  naSzkle?: boolean;
 }) {
   const wybrane = czyUlubione(useUlubione(), typ, id);
   return (
     <button
       type="button"
-      className={`${s.serduszko} ${naCiemnym ? s.naCiemnym : ""}`}
+      className={`${s.serduszko} ${naSzkle ? `szklo ${s.naSzkle}` : ""}`}
+      data-ksztalt={naSzkle ? "kolo" : undefined}
       aria-pressed={wybrane}
       aria-label={`Ulubione: ${nazwa}`}
       onClick={() => {

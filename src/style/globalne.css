@@ -1,4 +1,6 @@
 @import "./tokeny.css";
+@import "./szklo.css";
+@import "./glebia.css";
 @import "./przejscia.css";
 
 *,
@@ -36,6 +38,12 @@ body {
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --wymiar-kolumna: 600px;
+  }
 }
 
 @media (min-width: 560px) {

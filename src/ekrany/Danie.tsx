@@ -42,7 +42,7 @@ export function Danie({ id }: { id: Id }) {
           </figure>
         )
       }
-      przyTytule={<Serduszko typ="danie" id={danie.id} nazwa={danie.nazwa} />}
+      serce={<Serduszko naSzkle typ="danie" id={danie.id} nazwa={danie.nazwa} />}
     >
       {ceny.length > 0 ? (
         <p className={s.ceny}>

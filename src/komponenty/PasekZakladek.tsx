@@ -3,6 +3,7 @@
 import { BreadIcon, ForkKnifeIcon, PlantIcon, VinylRecordIcon, type Icon } from "@phosphor-icons/react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useLayoutEffect, useRef, type CSSProperties } from "react";
 import { przejdz, spokojnyRuch } from "@/nawigacja/przejscia";
 import { przygotujPowrotNaPoczatek, przygotujZakladke, useNawigacja } from "@/nawigacja/stan";
 import { ZAKLADKI, zakladkaAdresu, type IdZakladki } from "@/nawigacja/zakladki";
@@ -15,21 +16,73 @@ const IKONY: Record<IdZakladki, Icon> = {
   milonga: VinylRecordIcon,
 };
 
+const useEfektUkladu = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+/** Pasek maleje, gdy gość czyta w dół, a wraca przy pierwszym ruchu w górę i na początku ekranu. */
+function useMalyPrzyCzytaniu(sciezka: string) {
+  const pasek = useRef<HTMLElement>(null);
+  useEffect(() => {
+    let ostatnio = window.scrollY;
+    let droga = 0;
+    const ustaw = (maly: boolean) => pasek.current?.toggleAttribute("data-maly", maly);
+    // Nowy ekran ustawia własne przewinięcie. To nie jest ruch gościa.
+    let gotowy = false;
+    const zegar = window.setTimeout(() => {
+      ostatnio = window.scrollY;
+      gotowy = true;
+    }, 120);
+    ustaw(false);
+    const przewijanie = () => {
+      const y = window.scrollY;
+      const krok = y - ostatnio;
+      ostatnio = y;
+      if (!gotowy || spokojnyRuch()) return;
+      droga = Math.sign(krok) === Math.sign(droga) ? droga + krok : krok;
+      if (y < 80 || droga < -12) ustaw(false);
+      else if (droga > 32) ustaw(true);
+    };
+    window.addEventListener("scroll", przewijanie, { passive: true });
+    return () => {
+      window.clearTimeout(zegar);
+      window.removeEventListener("scroll", przewijanie);
+    };
+  }, [sciezka]);
+  return pasek;
+}
+
+/** Znacznik sam przepływa w CSS. Tu dostaje rozciągnięcie, tym większe, im dalej ma do przejścia. */
+function useKropla(ktora: number) {
+  const kropla = useRef<HTMLSpanElement>(null);
+  const poprzednia = useRef(ktora);
+  useEfektUkladu(() => {
+    const ile = Math.abs(ktora - poprzednia.current);
+    poprzednia.current = ktora;
+    if (!ile || spokojnyRuch()) return;
+    kropla.current?.animate({ scale: ["1 1", `${1 + 0.14 * ile} 0.88`, "1 1"] }, { duration: 380, easing: "ease-out" });
+  }, [ktora]);
+  return kropla;
+}
+
 export function PasekZakladek() {
   const sciezka = usePathname();
   const router = useRouter();
   const { zakladka, ostatnie } = useNawigacja();
-  if (sciezka.startsWith("/zespol")) return null;
   const aktywna = zakladkaAdresu(sciezka) ?? zakladka;
+  const ktora = ZAKLADKI.findIndex((z) => z.id === aktywna);
+  const pasek = useMalyPrzyCzytaniu(sciezka);
+  const kropla = useKropla(ktora);
+  if (sciezka.startsWith("/zespol")) return null;
 
   return (
-    <nav className={s.pasek} aria-label="Zakładki">
+    <nav ref={pasek} className={s.pasek} aria-label="Zakładki">
+      <div className={`szklo ${s.szyba}`} data-ksztalt="pasek">
+      {ktora >= 0 && <span ref={kropla} className={s.kropla} style={{ "--ktora": ktora } as CSSProperties} aria-hidden="true" />}
       <ul className={s.lista}>
         {ZAKLADKI.map(({ id, nazwa, href }) => {
           const jest = id === aktywna;
           const Ikona = IKONY[id];
           return (
-            <li key={id} className={s.pole}>
+            <li key={id}>
               <Link
                 href={jest ? href : ostatnie[id]}
                 scroll={false}
@@ -40,7 +93,7 @@ export function PasekZakladek() {
                   e.preventDefault();
                   if (!jest) {
                     przygotujZakladke(id);
-                    przejdz("zakladka", () => router.push(ostatnie[id], { scroll: false }));
+                    router.push(ostatnie[id], { scroll: false });
                   } else if (sciezka === href) {
                     window.scrollTo({ top: 0, behavior: spokojnyRuch() ? "instant" : "smooth" });
                   } else {
@@ -56,6 +109,7 @@ export function PasekZakladek() {
           );
         })}
       </ul>
+      </div>
     </nav>
   );
 }

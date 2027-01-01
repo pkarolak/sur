@@ -1,6 +1,7 @@
 /**
  * Przejścia między ekranami na View Transitions. Jeden mechanizm obsługuje wejście głębiej,
- * cofnięcie i zmianę zakładki, także wtedy, gdy ruch idzie przez historię przeglądarki.
+ * i cofnięcie, także wtedy, gdy ruch idzie przez historię przeglądarki. Zmiana zakładki go nie używa,
+ * żeby znacznik na pasku i szkło pozostały żywe.
  * Gdzie przeglądarka ich nie zna, `Ekran` animuje samo wejście. Przy ograniczonym ruchu zmiana jest od razu.
  */
 export type Ruch = "brak" | "wglab" | "wstecz" | "zakladka";
@@ -29,7 +30,7 @@ const znajdz = (klucz: string, duzy: boolean) =>
 
 export const kluczDuzego = () => document.querySelector<HTMLElement>("[data-wspolny][data-duzy]")?.dataset.wspolny;
 
-export function przejdz(ruch: Exclude<Ruch, "brak">, nawiguj: () => void, klucz?: string) {
+export function przejdz(ruch: "wglab" | "wstecz", nawiguj: () => void, klucz?: string) {
   if (!saPrzejscia()) return nawiguj();
   const html = document.documentElement;
   const wglab = ruch === "wglab";
@@ -43,7 +44,9 @@ export function przejdz(ruch: Exclude<Ruch, "brak">, nawiguj: () => void, klucz?
 
   html.dataset.ruch = ruch;
   delete html.dataset.wspolneZdjecie;
+  delete html.dataset.otwarcie;
   if (klucz) oznacz(znajdz(klucz, !wglab));
+  if (oznaczone.length) html.dataset.otwarcie = "";
   const przejscie = document.startViewTransition(async () => {
     const gotowe = new Promise<void>((dalej) => {
       narysowano = dalej;
@@ -56,6 +59,7 @@ export function przejdz(ruch: Exclude<Ruch, "brak">, nawiguj: () => void, klucz?
     zdejmij();
     const cel = klucz && mial ? znajdz(klucz, wglab) : undefined;
     oznacz(cel);
+    if (wglab && !cel) delete html.dataset.otwarcie;
     if (cel instanceof HTMLImageElement) {
       html.dataset.wspolneZdjecie = "";
       html.style.setProperty("--kadr", cel.style.objectPosition);
@@ -70,6 +74,7 @@ export function przejdz(ruch: Exclude<Ruch, "brak">, nawiguj: () => void, klucz?
     biezace = null;
     delete html.dataset.ruch;
     delete html.dataset.wspolneZdjecie;
+    delete html.dataset.otwarcie;
     html.style.removeProperty("--kadr");
   });
 }

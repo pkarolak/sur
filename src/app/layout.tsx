@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Dymek } from "@/komponenty/Dymek";
+import { Soczewka } from "@/komponenty/Soczewka";
 import { PasekZakladek } from "@/komponenty/PasekZakladek";
 import { SledzenieEkranow } from "@/nawigacja/SledzenieEkranow";
 import "@/style/globalne.css";
@@ -17,7 +18,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#faf6f0",
+  themeColor: "#f5f6f4",
 };
 
 export default function Uklad({ children }: { children: ReactNode }) {
@@ -38,6 +39,7 @@ export default function Uklad({ children }: { children: ReactNode }) {
         <div className="kolumna">{children}</div>
         <PasekZakladek />
         <Dymek />
+        <Soczewka />
       </body>
     </html>
   );

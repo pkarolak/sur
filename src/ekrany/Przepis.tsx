@@ -18,7 +18,7 @@ export function Przepis({ id }: { id: Id }) {
       tytul={przepis.tytul}
       nadtytul="Przepis kuchni"
       wyzej={`/gospodarstwo/${przepis.rosliny[0]}`}
-      obraz={<div className={`${w.scena} ${w.polna}`}><Ksztalt nazwa="salatka" className={w.rysunekSceny} /></div>}
+      obraz={<div className={`${w.scena} ${w.polna}`}><Ksztalt nazwa="salatka" className={w.rysunekSceny} plan="10%" /></div>}
     >
       <p>{przepis.podpis}</p>
       <Fakty lista={[{ nazwa: "Porcje", wartosc: przepis.porcje }, { nazwa: "Czas", wartosc: t(przepis.czas) }]} />
