@@ -1,0 +1,23 @@
+.skladnik {
+  padding-block: var(--odstep-m);
+}
+
+.kroki {
+  display: flex;
+  flex-direction: column;
+  gap: var(--odstep-l);
+}
+
+.kroki li {
+  display: flex;
+  gap: var(--odstep-l);
+  text-wrap: pretty;
+}
+
+.numer {
+  flex: none;
+  min-width: 1.2ch;
+  color: var(--kolor-akcent-podstawowy);
+  font: var(--typografia-naglowek);
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,25 @@
+.stan {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--kolor-tekst-drugi);
+  font: var(--typografia-pomocniczy);
+  font-variant-numeric: tabular-nums;
+}
+
+.stan::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--zaokraglenie-pelne);
+  transform: translateY(-1px);
+}
+
+.jest::before {
+  background: var(--kolor-stan-dostepny);
+}
+
+.brak::before {
+  box-shadow: inset 0 0 0 1.5px var(--kolor-stan-niedostepny);
+}

@@ -1,0 +1,81 @@
+.pasek {
+  position: fixed;
+  z-index: 20;
+  inset-inline: max(0px, calc(50% - var(--wymiar-kolumna) / 2));
+  bottom: 0;
+  padding: var(--odstep-xl) max(var(--odstep-m), env(safe-area-inset-right))
+    calc(env(safe-area-inset-bottom) + var(--odstep-m)) max(var(--odstep-m), env(safe-area-inset-left));
+  background: linear-gradient(to top, var(--kolor-tlo-ekran), transparent 72%);
+  pointer-events: none;
+}
+
+/* Nazwa tylko na czas przejścia: stała odcinałaby rozmycie od treści pod spodem. */
+:global([data-ruch]) .pasek {
+  view-transition-name: zakladki;
+}
+
+.lista {
+  display: flex;
+  min-height: var(--wymiar-pasek-zakladek);
+  padding: var(--odstep-xs);
+  border-radius: var(--zaokraglenie-pelne);
+  background: var(--kolor-tlo-pasek);
+  box-shadow: 0 0 0 1px var(--kolor-linia), 0 8px 24px -8px var(--kolor-tlo-zaslona);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+  pointer-events: auto;
+}
+
+/* Zdjęcie ekranu do przejścia nie ma rozmycia, więc na ten moment tło jest pełne. */
+:global([data-ruch]) .lista {
+  background: var(--kolor-tlo-karta);
+}
+
+.pole {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Na najwęższych telefonach najdłuższy podpis bierze miejsce od krótszych. */
+@media (max-width: 359px) {
+  .pole {
+    flex-basis: auto;
+  }
+}
+
+.zakladka {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 100%;
+  min-height: var(--wymiar-dotyk);
+  border-radius: var(--zaokraglenie-pelne);
+  font: var(--typografia-zakladka);
+  transition:
+    background-color var(--ruch-szybki),
+    color var(--ruch-szybki),
+    transform var(--ruch-szybki);
+}
+
+.zakladka[aria-current] {
+  background: var(--kolor-akcent-tlo);
+  color: var(--kolor-akcent-podstawowy);
+}
+
+.zakladka:active {
+  transform: scale(0.94);
+}
+
+.zakladka:focus-visible {
+  border-radius: var(--zaokraglenie-pelne);
+  outline-offset: -2px;
+}
+
+/* Przy bardzo dużym tekście podpisy nie mieszczą się obok siebie, więc pasek rośnie w górę. */
+.zakladka span {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+}

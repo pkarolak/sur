@@ -1,0 +1,42 @@
+.maile {
+  margin-bottom: var(--odstep-l);
+  border: 0;
+}
+
+.przelacznik {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 2px;
+  border-radius: var(--zaokraglenie-karta);
+  background: var(--kolor-tlo-zaglebienie);
+}
+
+.tryb {
+  display: grid;
+  place-items: center;
+  flex: 1 1 auto;
+  min-height: var(--wymiar-dotyk);
+  padding-inline: var(--odstep-s);
+  border-radius: calc(var(--zaokraglenie-karta) - 2px);
+  color: var(--kolor-tekst-drugi);
+  cursor: pointer;
+  font: var(--typografia-drobny);
+  font-weight: 600;
+  text-align: center;
+  transition: background-color var(--ruch-szybki), color var(--ruch-szybki), transform var(--ruch-szybki);
+}
+
+.tryb:active {
+  transform: scale(0.97);
+}
+
+.tryb:has(:checked) {
+  background: var(--kolor-tlo-karta);
+  box-shadow: 0 0 0 1px var(--kolor-linia);
+  color: var(--kolor-tekst-glowny);
+}
+
+.tryb:has(:focus-visible) {
+  outline: 3px solid var(--kolor-akcent-podstawowy);
+  outline-offset: 1px;
+}

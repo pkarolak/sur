@@ -1,0 +1,102 @@
+/* Przejścia między ekranami. Kierunek zapisuje `przejscia.ts` w atrybucie data-ruch. */
+
+::view-transition {
+  background: var(--kolor-tlo-ekran);
+  pointer-events: none;
+}
+
+::view-transition-group(*) {
+  animation-duration: var(--ruch-ekran);
+  animation-timing-function: var(--krzywa-ekran);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation-duration: var(--ruch-ekran);
+  animation-timing-function: var(--krzywa-ekran);
+}
+
+::view-transition-old(root) {
+  animation-name: znika;
+}
+
+::view-transition-new(root) {
+  animation-name: wchodzi;
+}
+
+/* Zmiana zakładki to samo przenikanie, więc trwa krócej. */
+[data-ruch="zakladka"]::view-transition-group(*),
+[data-ruch="zakladka"]::view-transition-old(*),
+[data-ruch="zakladka"]::view-transition-new(*) {
+  animation-duration: var(--ruch-szybki);
+}
+
+[data-ruch="wglab"] {
+  --skad: 32%;
+  --dokad: -10%;
+}
+
+[data-ruch="wstecz"] {
+  --skad: -10%;
+  --dokad: 32%;
+}
+
+@keyframes wchodzi {
+  from {
+    opacity: 0;
+    transform: translateX(var(--skad, 0));
+  }
+}
+
+/* Stary ekran gaśnie szybciej, żeby dwa teksty nie nakładały się na siebie. */
+@keyframes znika {
+  40%,
+  to {
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(var(--dokad, 0));
+  }
+}
+
+/* Na szerokim ekranie przesuwałoby się też tło obok kolumny, więc zostaje samo przenikanie. */
+@media (min-width: 560px) {
+  ::view-transition {
+    background: var(--kolor-tlo-otoczenie);
+  }
+
+  [data-ruch] {
+    --skad: 0;
+    --dokad: 0;
+  }
+}
+
+/* Nagłówek i zakładki stoją w miejscu, zmienia się tylko ich zawartość. */
+::view-transition-group(naglowek) {
+  z-index: 2;
+}
+
+::view-transition-group(zakladki) {
+  z-index: 3;
+}
+
+::view-transition-old(zakladki) {
+  display: none;
+}
+
+::view-transition-new(zakladki) {
+  animation: none;
+}
+
+::view-transition-group(wspolny-rysunek) {
+  z-index: 1;
+}
+
+::view-transition-old(wspolny-rysunek),
+::view-transition-new(wspolny-rysunek) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

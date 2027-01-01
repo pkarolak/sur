@@ -1,0 +1,143 @@
+import { describe, expect, it } from "vitest";
+import { sprawdzZbior } from "@/dane/sprawdzian";
+import { utworzWarstwe } from "@/dane/warstwa";
+import { zbiorPrzykladowy } from "@/dane/przyklady";
+import type { Zbior } from "@/dane/typy";
+
+const WTOREK = "2027-01-05";
+const warstwa = (zmiany: Partial<Zbior> = {}, dzien = WTOREK) =>
+  utworzWarstwe({ ...zbiorPrzykladowy, ...zmiany }, dzien);
+const pozycje = (k: ReturnType<ReturnType<typeof warstwa>["pobierzKarte"]>) => k!.grupy.flatMap((g) => g.pozycje);
+
+describe("sprawdzian danych", () => {
+  it("dane pokazu są spójne", () => expect(sprawdzZbior(zbiorPrzykladowy)).toEqual([]));
+
+  it("wykrywa zerwane powiązanie i autora bez zakresu", () => {
+    const bledy = sprawdzZbior({
+      ...zbiorPrzykladowy,
+      uprawy: [{ id: "x", autor: "bartek", roslina: "nie-ma", stan: "rosnie" }],
+    });
+    expect(bledy).toHaveLength(2);
+  });
+});
+
+describe("karta dnia", () => {
+  it("ma 10 pozycji dziś i 8 jutro", () => {
+    expect(pozycje(warstwa().pobierzKarte("dzis"))).toHaveLength(10);
+    expect(pozycje(warstwa().pobierzKarte("jutro"))).toHaveLength(8);
+  });
+
+  it("dopisek o uprawach pojawia się tylko, gdy roślina jest w daniu i na liście dnia", () => {
+    const zDopiskiem = (k: "dzis" | "jutro") =>
+      pozycje(warstwa().pobierzKarte(k)).filter((p) => p.zUpraw.length).map((p) => p.danie.id);
+    expect(zDopiskiem("dzis")).toEqual(["poledwiczka-z-salata"]);
+    expect(zDopiskiem("jutro")).toEqual(["poledwiczka-z-salata"]);
+  });
+
+  it("nie pokazuje pozycji zamienionej, a wyprzedaną zostawia", () => {
+    const [dzis, jutro] = zbiorPrzykladowy.karty;
+    const zmieniona = {
+      ...dzis,
+      pozycje: dzis.pozycje.map((p, i) => ({ ...p, stan: i === 0 ? ("zamienione" as const) : i === 1 ? ("wyprzedane" as const) : p.stan })),
+    };
+    const wynik = pozycje(warstwa({ karty: [zmieniona, jutro] }).pobierzKarte("dzis"));
+    expect(wynik).toHaveLength(9);
+    expect(wynik[0].stan).toBe("wyprzedane");
+  });
+
+  it("nie pokazuje szkicu", () => {
+    const karty = zbiorPrzykladowy.karty.map((k) => ({ ...k, stan: "szkic" as const }));
+    expect(warstwa({ karty }).pobierzKarte("dzis")).toBeNull();
+  });
+
+  it("w trybie „ten sam dzień” nie ma jutra", () => {
+    const ustawienia = zbiorPrzykladowy.ustawienia.map((u) => ({ ...u, tryb: "ten-sam-dzien" as const }));
+    const w = warstwa({ ustawienia });
+    expect(w.pobierzKarte("jutro")).toBeNull();
+    expect(w.pobierzWypieki("jutro")).toBeNull();
+    expect(w.stanUlubionego("danie", "harira")).toMatchObject({ stan: "nie ma w karcie", href: null });
+  });
+});
+
+describe("godziny", () => {
+  it("przerwa wycina fragment dnia", () => {
+    expect(warstwa().godzinyDnia("kuchnia", WTOREK)).toMatchObject({
+      przedzialy: [{ od: "12:15", do: "15:00" }, { od: "18:00", do: "20:00" }],
+    });
+  });
+
+  it("wyjątek świąteczny zastępuje godziny tygodniowe", () => {
+    expect(warstwa().godzinyDnia("kuchnia", "2027-01-06")).toMatchObject({
+      przedzialy: [{ od: "12:15", do: "19:30" }],
+      powod: "Trzech Króli",
+    });
+  });
+
+  it("4 stycznia sklep jest zamknięty i otwiera się 5 stycznia", () => {
+    const w = warstwa({}, "2027-01-04");
+    expect(w.czyZamkniete("sklep")).toBe(true);
+    expect(w.najblizszeOtwarcie("sklep")).toEqual({ data: "2027-01-05", od: undefined });
+    expect(w.stanUlubionego("produkt", "hummus")?.jest).toBe(false);
+  });
+
+  it("niepotwierdzonej informacji gość nie widzi", () => {
+    expect(warstwa().informacja("wynos")).toContain("2 zł");
+    expect(warstwa().informacja("platnosc")).toBeUndefined();
+  });
+
+  it("piątek jest osobno, bo czeka na potwierdzenie", () => {
+    const { wiersze } = warstwa().pobierzTydzienKuchni();
+    expect(wiersze.map((w) => w.dni)).toEqual([[1, 4], [5, 5], [6, 6], [7, 7]]);
+    expect(wiersze[1].potwierdzone).toBe(false);
+  });
+});
+
+describe("gospodarstwo i sklep", () => {
+  it("uprawy są ułożone według daty zbioru, a te bez daty na końcu", () => {
+    expect(warstwa().pobierzUprawy().map((u) => u.roslina.id)).toEqual(["salata", "dymka", "kolendra", "rukola", "szpinak", "cukinia"]);
+  });
+
+  it("zbiór rukoli wypada 2 lutego", () => expect(warstwa().uprawaRosliny("rukola")?.zbior).toBe("2027-02-02"));
+
+  it("dostępność nie zależy od uprawy", () => {
+    const uprawy = zbiorPrzykladowy.uprawy.map((u) => ({ ...u, stan: "gotowe" as const }));
+    expect(warstwa({ uprawy }).pobierzProdukt("rukola-peczek")?.dostepny).toBe(false);
+  });
+
+  it("odbiory tytki zaczynają się w pierwszy piątek po dniu pokazu", () => {
+    expect(warstwa().pobierzPaczke().odbiory).toEqual(["2027-01-08", "2027-01-15", "2027-01-22", "2027-01-29"]);
+    expect(warstwa({}, "2027-01-08").pobierzPaczke().odbiory[0]).toBe("2027-01-15");
+  });
+});
+
+describe("milonga", () => {
+  it("pokazuje pięć najbliższych sobót", () => {
+    expect(warstwa().pobierzWieczory().map((w) => w.data)).toEqual(["2027-01-09", "2027-01-16", "2027-01-23", "2027-01-30", "2027-02-06"]);
+    expect(warstwa().pobierzWieczory().filter((w) => !w.dje.length)).toHaveLength(1);
+  });
+
+  it("karnet to 5 wejść za 110 zł zamiast 125 zł, ważny 2 miesiące", () => {
+    expect(warstwa().pobierzWieczory()[0].cenaWejscia).toBe(25);
+    expect(warstwa().pobierzKarnet()).toMatchObject({ liczbaWejsc: 5, cena: 110, cenaOsobno: 125, waznoscMiesiecy: 2 });
+  });
+
+  it("w sobotę lista zaczyna się od dziś", () => {
+    expect(warstwa({}, "2027-01-09").pobierzWieczory()[0].data).toBe("2027-01-09");
+  });
+
+  it("odwołany wieczór zostaje na liście, a DJ nie ma go w ulubionych", () => {
+    const wieczory = zbiorPrzykladowy.wieczory.map((w, i) => (i === 0 ? { ...w, stan: "odwolany" as const } : w));
+    const w = warstwa({ wieczory });
+    expect(w.pobierzWieczory()[0].odwolany).toBe(true);
+    expect(w.stanUlubionego("dj", "mila")?.stan).toBe("gra 30\u00a0stycznia");
+  });
+});
+
+describe("podgląd zespołu", () => {
+  it("ma pięć zakresów, a Ewa jest w dwóch", () => {
+    const zakresy = warstwa().pobierzPodgladZespolu();
+    expect(zakresy).toHaveLength(5);
+    expect(zakresy.filter((z) => z.osoby.includes("Ewa")).map((z) => z.zakres)).toEqual(["informacje-dnia", "kuchnia"]);
+    expect(zakresy.every((z) => z.osoby.includes(z.wpis.imieAutora))).toBe(true);
+  });
+});

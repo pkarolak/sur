@@ -1,0 +1,128 @@
+// Plik wygenerowany z tokens/*.json poleceniem `npm run tokeny`. Nie edytuj ręcznie.
+export const tokeny = {
+  "kolorTloEkran": "#faf6f0",
+  "kolorTloKarta": "#ffffff",
+  "kolorTloOtoczenie": "#e9dfd1",
+  "kolorTloZaglebienie": "#f3ece2",
+  "kolorTloPasek": "#ffffffc2",
+  "kolorTloNaglowek": "#faf6f0c7",
+  "kolorTloZaslona": "#2b211866",
+  "kolorLinia": "#e9dfd1",
+  "kolorTekstGlowny": "#2b2118",
+  "kolorTekstDrugi": "#6b5d50",
+  "kolorTekstNaAkcencie": "#ffffff",
+  "kolorAkcentPodstawowy": "#a63d1e",
+  "kolorAkcentWcisniety": "#862f16",
+  "kolorAkcentTlo": "#fbefe9",
+  "kolorAkcentNaCiemnym": "#e8b19b",
+  "kolorStanDostepny": "#2e6b3e",
+  "kolorStanDostepnyTlo": "#edf4ea",
+  "kolorStanNiedostepny": "#6b5d50",
+  "kolorStanNiedostepnyTlo": "#f3ece2",
+  "kolorCeglanaTlo": "#a63d1e",
+  "kolorCeglanaTekst": "#ffffff",
+  "kolorCeglanaDrugi": "#f6ddd2",
+  "kolorZielonaTlo": "#1f4b2b",
+  "kolorZielonaTekst": "#ffffff",
+  "kolorZielonaDrugi": "#dcead8",
+  "kolorNocnaTlo": "#2b2118",
+  "kolorNocnaTekst": "#faf6f0",
+  "kolorNocnaDrugi": "#d9cbb8",
+  "kolorNocnaOzdoba": "#4f4338",
+  "kolorIlustracjaTloPiec": "#f7e8cc",
+  "kolorIlustracjaTloPole": "#dcead8",
+  "kolorIlustracjaTloDom": "#f6ddd2",
+  "kolorIlustracjaLisc": "#5f9457",
+  "kolorIlustracjaLiscCiemny": "#2e6b3e",
+  "kolorIlustracjaLiscJasny": "#a9c79b",
+  "kolorIlustracjaSkorka": "#b0702e",
+  "kolorIlustracjaSkorkaCiemna": "#8a5423",
+  "kolorIlustracjaCiasto": "#d3944a",
+  "kolorIlustracjaMiekisz": "#ebc481",
+  "kolorIlustracjaKrem": "#faf6f0",
+  "kolorIlustracjaPapier": "#d9cbb8",
+  "kolorIlustracjaPapierCien": "#b8a68f",
+  "kolorIlustracjaCzerwien": "#c4562f",
+  "kolorIlustracjaCzerwienJasna": "#e8b19b",
+  "kolorIlustracjaCegla": "#a63d1e",
+  "krojSystemowy": [
+    "-apple-system",
+    "BlinkMacSystemFont",
+    "system-ui",
+    "Segoe UI",
+    "Roboto",
+    "sans-serif"
+  ],
+  "typografiaDuzyTytul": {
+    "fontSize": 34,
+    "lineHeight": 41,
+    "fontWeight": "700",
+    "letterSpacing": -0.3
+  },
+  "typografiaTytul": {
+    "fontSize": 22,
+    "lineHeight": 28,
+    "fontWeight": "700",
+    "letterSpacing": -0.2
+  },
+  "typografiaNaglowek": {
+    "fontSize": 17,
+    "lineHeight": 22,
+    "fontWeight": "600",
+    "letterSpacing": 0
+  },
+  "typografiaTekst": {
+    "fontSize": 17,
+    "lineHeight": 22,
+    "fontWeight": "400",
+    "letterSpacing": 0
+  },
+  "typografiaPomocniczy": {
+    "fontSize": 15,
+    "lineHeight": 20,
+    "fontWeight": "400",
+    "letterSpacing": 0
+  },
+  "typografiaDrobny": {
+    "fontSize": 13,
+    "lineHeight": 18,
+    "fontWeight": "400",
+    "letterSpacing": 0
+  },
+  "typografiaZakladka": {
+    "fontSize": 11,
+    "lineHeight": 13,
+    "fontWeight": "600",
+    "letterSpacing": 0
+  },
+  "odstepXs": 4,
+  "odstepS": 8,
+  "odstepM": 12,
+  "odstepL": 16,
+  "odstepXl": 24,
+  "odstepXxl": 40,
+  "zaokraglenieEtykieta": 8,
+  "zaokraglenieKarta": 16,
+  "zaokraglenieArkusz": 28,
+  "zaokragleniePelne": 999,
+  "wymiarDotyk": 44,
+  "wymiarKolumna": 480,
+  "wymiarPasekZakladek": 60,
+  "wymiarMiniatura": 56,
+  "wymiarIkona": 24,
+  "ruchSzybki": 160,
+  "ruchEkran": 320,
+  "ruchOdsloniecie": 420,
+  "krzywaEkran": [
+    0.32,
+    0.72,
+    0,
+    1
+  ],
+  "krzywaOdsloniecie": [
+    0.34,
+    1.4,
+    0.64,
+    1
+  ]
+} as const;

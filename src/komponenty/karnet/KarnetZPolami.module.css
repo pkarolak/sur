@@ -1,0 +1,62 @@
+.modul {
+  margin-bottom: var(--odstep-xl);
+}
+
+.gora {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--wymiar-dotyk);
+}
+
+.licznik {
+  font: var(--typografia-naglowek);
+  font-variant-numeric: tabular-nums;
+}
+
+.odNowa {
+  margin-right: calc(-1 * var(--odstep-s));
+}
+
+.pola {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--odstep-s);
+  margin-bottom: var(--odstep-l);
+}
+
+.pole {
+  display: grid;
+  place-items: center;
+  height: 60px;
+  border: 1px solid var(--kolor-ilustracja-papier);
+  border-radius: var(--zaokraglenie-karta);
+  color: var(--kolor-tekst-drugi);
+  font: var(--typografia-pomocniczy);
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--ruch-ekran), border-color var(--ruch-ekran);
+}
+
+.pole[data-odbite] {
+  border-color: transparent;
+  background: var(--kolor-akcent-tlo);
+}
+
+.stempel {
+  width: 66%;
+  max-width: 44px;
+  color: var(--kolor-akcent-podstawowy);
+  transform: rotate(-8deg);
+}
+
+.pole[data-nowe] .stempel {
+  animation: odbicie var(--ruch-odsloniecie) var(--krzywa-odsloniecie);
+}
+
+@keyframes odbicie {
+  from {
+    opacity: 0;
+    transform: rotate(4deg) scale(1.7);
+  }
+}

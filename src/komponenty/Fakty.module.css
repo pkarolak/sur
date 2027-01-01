@@ -1,0 +1,38 @@
+.fakty {
+  margin-top: var(--odstep-xl);
+  border-block: 1px solid var(--kolor-linia);
+}
+
+.fakty > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--odstep-l);
+  padding-block: 14px;
+}
+
+.fakty > div + div {
+  border-top: 1px solid var(--kolor-linia);
+}
+
+.fakty dt {
+  flex: none;
+  color: var(--kolor-tekst-drugi);
+}
+
+.fakty dd {
+  max-width: 14rem;
+  margin-left: auto;
+  font: var(--typografia-naglowek);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.fakty small {
+  display: block;
+  color: var(--kolor-tekst-drugi);
+  font: var(--typografia-pomocniczy);
+  font-variant-numeric: tabular-nums;
+  text-wrap: balance;
+}

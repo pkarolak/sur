@@ -1,0 +1,46 @@
+.karta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 260px;
+  aspect-ratio: 1.586;
+  padding: var(--odstep-l);
+  overflow: hidden;
+  border-radius: var(--zaokraglenie-karta);
+  background: var(--kolor-nocna-tlo);
+  color: var(--kolor-nocna-tekst);
+  transform: rotate(-4deg);
+}
+
+.znak {
+  position: absolute;
+  right: -34px;
+  bottom: -2px;
+  width: 190px;
+  color: var(--kolor-ceglana-tlo);
+}
+
+.nazwa {
+  font: var(--typografia-pomocniczy);
+  font-weight: 600;
+}
+
+.imie {
+  position: relative;
+  font: var(--typografia-tytul);
+}
+
+.korzysc {
+  padding-block: 14px;
+}
+
+.korzysc h3 {
+  font: var(--typografia-naglowek);
+}
+
+.korzysc p {
+  margin-top: 2px;
+  color: var(--kolor-tekst-drugi);
+  font: var(--typografia-pomocniczy);
+}

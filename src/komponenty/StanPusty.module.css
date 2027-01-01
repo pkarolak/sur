@@ -1,0 +1,23 @@
+.pusty {
+  padding-block: var(--odstep-xxl);
+  text-align: center;
+}
+
+.ikona {
+  display: inline-grid;
+  margin-bottom: var(--odstep-m);
+  color: var(--kolor-akcent-podstawowy);
+}
+
+.tytul {
+  font: var(--typografia-tytul);
+  letter-spacing: var(--typografia-tytul-swiatlo);
+  text-wrap: balance;
+}
+
+.opis {
+  max-width: 19rem;
+  margin: var(--odstep-xs) auto 0;
+  color: var(--kolor-tekst-drugi);
+  text-wrap: balance;
+}

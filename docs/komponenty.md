@@ -1,0 +1,174 @@
+# Opis komponentów
+
+Ten opis ma wystarczyć do zbudowania tych samych części w React Native albo Flutterze. Wartości są w `tokens/`, a próbny eksport w `eksport/`. Wymiary podane są w punktach.
+
+## Zasady wspólne
+
+- Pole dotyku ma co najmniej 44 × 44, nawet gdy rysunek jest mniejszy.
+- Tekst powiększa się razem z ustawieniem systemu. Nic nie jest wtedy ucinane: wiersze się zawijają. Duży tytuł ekranu rośnie wolniej niż reszta.
+- Stan zawsze jest zapisany słowem. Kolor tylko go wzmacnia.
+- Fokus klawiatury to obrys grubości 3 w kolorze `akcent.podstawowy`, a na ciemnym tle w kolorze tekstu.
+- Przy włączonym ograniczeniu ruchu wszystkie zmiany są natychmiastowe.
+- Margines boczny 24, między sekcjami 40. Treść leży wprost na tle ekranu, a dzielą ją cienkie linie. Cena, status i godzina stoją przy prawym brzegu.
+- Ceny, godziny i liczniki mają cyfry równej szerokości.
+- Wciśnięty przycisk zmniejsza się do 97%, wiersz do 98,5%.
+- O tym, że dane są przykładowe, mówi tylko przypis na dole ekranu. O tym, że oferta jest propozycją, mówi jedno słowo na ekran.
+- Treść omija wycięcia ekranu i pasek systemowy. Na szerokim ekranie aplikacja jest kolumną szerokości 480.
+
+## Pasek zakładek
+
+- **Przeznaczenie:** przełącza cztery główne działy. Jest na każdym ekranie gościa, nie ma go na stronie zespołu.
+- **Tokeny:** `tlo.pasek`, `linia`, `akcent.tlo`, `akcent.podstawowy`, `tekst.glowny`, `typografia.zakladka`, `zaokraglenie.pelne`.
+- **Wymiary:** wysokość 60, odstęp 12 od boków i od dolnej bezpiecznej krawędzi, ikona 24. Kapsuła z półprzezroczystym tłem, rozmyciem 20, cienką krawędzią i lekkim cieniem.
+- **Stany:** wybrana zakładka ma wypełnioną ikonę i tło akcentu; pozostałe mają ikonę konturową.
+- **Zachowanie:** zakładka pamięta ostatni ekran i przewinięcie. Dotknięcie wybranej zakładki wraca na jej początek. Przy bardzo dużym tekście pasek rośnie w górę.
+- **Czytnik ekranu:** obszar „Zakładki”; nazwa zakładki i informacja, która jest bieżąca.
+
+## Nagłówek z dużym tytułem
+
+- **Przeznaczenie:** mówi, gdzie jest gość, i prowadzi wstecz albo do Ulubionych.
+- **Tokeny:** `typografia.duzy-tytul`, `typografia.drobny` (wiersz nad tytułem), `typografia.naglowek` (mały tytuł), `tlo.naglowek`, `linia`.
+- **Wymiary:** okrągłe przyciski 44, ikona 22.
+- **Stany:** rozwinięty; zwinięty, gdy duży tytuł wyjechał poza ekran. Wtedy pojawia się mały tytuł na rozmytym tle z cienką krawędzią. Na ekranie szczegółów tło pojawia się już wtedy, gdy tytuł wjeżdża pod przycisk wstecz.
+- **Zachowanie:** na zakładce po prawej jest serce, na ekranie szczegółów po lewej „Wstecz”. Wstecz wraca do poprzedniego ekranu, a po wejściu z linku o poziom wyżej.
+- **Czytnik ekranu:** duży tytuł jest nagłówkiem pierwszego poziomu, mały jest pomijany. Przyciski: „Wstecz”, „Ulubione”.
+
+## Przejścia między ekranami
+
+- **Przeznaczenie:** pokazują, czy gość wszedł głębiej, wrócił, czy zmienił zakładkę.
+- **Tokeny:** `ruch.ekran`, `krzywa.ekran`; zmiana zakładki `ruch.szybki`.
+- **Wymiary:** nowy ekran wjeżdża z 32% szerokości i nabiera krycia, stary cofa się o 10% i gaśnie. Wstecz odwrotnie. Zakładki tylko się przenikają. Na szerokim ekranie jest samo przenikanie.
+- **Zachowanie:** rysunek z wiersza rośnie do rysunku na ekranie szczegółów, a przy powrocie maleje. Nagłówek i pasek zakładek stoją w miejscu. Lista wraca na swoje przewinięcie.
+- **Bez wsparcia przeglądarki:** animowane jest samo wejście nowego ekranu.
+
+## Status przerwy
+
+- **Przeznaczenie:** mówi o przerwie kuchni, tylko w Restauracji, obok godzin.
+- **Tokeny:** `akcent.tlo`, `akcent.podstawowy`, `typografia.pomocniczy`, `zaokraglenie.pelne`.
+- **Wymiary:** wysokość 30, pole dotyku 44.
+- **Stany:** zwinięty, rozwinięty. W dniu bez przerwy go nie ma.
+- **Zachowanie:** dotknięcie płynnie wysuwa pod spodem pełne zdanie. Tak samo rozwija się tydzień przy „Kuchnia dziś”.
+- **Czytnik ekranu:** przycisk z nazwą i stanem rozwinięcia.
+
+## Karta wyróżniona
+
+- **Przeznaczenie:** jedyna karta na liście. W tonie ceglanym, zielonym albo nocnym prowadzi do jednej ważnej rzeczy na zakładce.
+- **Tokeny:** `ceglana.*`, `zielona.*`, `nocna.*`, `zaokraglenie.karta`.
+- **Wymiary:** odstęp wewnętrzny 16. Rysunek po prawej, obok tekstu. Na wąskim ekranie i przy dużym tekście pod nim.
+- **Stany:** zwykła, wciśnięta, jeśli dokądś prowadzi.
+- **Zachowanie:** nie ma cienia ani obrysu. Rysunek nigdy nie leży pod tekstem.
+- **Czytnik ekranu:** rysunek jest pomijany.
+
+## Wiersz listy
+
+- **Przeznaczenie:** danie, produkt, uprawa albo wieczór.
+- **Tokeny:** `typografia.naglowek` (nazwa, cena), `typografia.pomocniczy` i `tekst.drugi` (opis), `linia`, `tlo.zaglebienie` (wciśnięcie).
+- **Wymiary:** odstęp 12 w pionie, miniatura 56, kreska między wierszami na całą szerokość treści. Serce ma własną kolumnę przy prawym brzegu, a dane stoją przed nią.
+- **Stany:** zwykły, wciśnięty, niedostępny (przygaszony rysunek), odwołany (przekreślony dzień i słowo „odwołane”).
+- **Zachowanie:** cały wiersz otwiera ekran wpisu, serduszko działa osobno. Danie nie ma własnego ekranu. Przy dużym tekście dane schodzą pod nazwę i zostają po prawej.
+- **Czytnik ekranu:** lista z liczbą pozycji; odnośnik ma nazwę wpisu, a potem czytany jest opis i stan.
+
+## Stan
+
+- **Przeznaczenie:** dostępność jednym słowem, np. „dostępny”, „brak”, „rośnie”.
+- **Tokeny:** kropka `stan.dostepny` albo `stan.niedostepny`, słowo `tekst.drugi`, `typografia.pomocniczy`.
+- **Wymiary:** kropka 7, odstęp 6. Bez tła i obrysu.
+- **Stany:** jest (pełna kropka), nie ma (pusta kropka).
+- **Zachowanie:** nie reaguje na dotyk.
+- **Czytnik ekranu:** czytane jest samo słowo.
+
+## Odnośnik do powiązania
+
+- **Przeznaczenie:** łączy danie, produkt, roślinę i przepis.
+- **Tokeny:** w tekście `stan.dostepny` i podkreślenie; jako wiersz `typografia.naglowek` ze strzałką.
+- **Wymiary:** pole dotyku 44 także w środku zdania.
+- **Stany:** zwykły, wciśnięty. Powiązanie, którego nie ma, nie zostawia pustego miejsca.
+- **Zachowanie:** otwiera ekran o poziom głębiej; wstecz wraca w to samo miejsce.
+- **Czytnik ekranu:** nagłówek nad wierszem mówi, dokąd prowadzi, np. „W sklepie”.
+
+## Lista kroków przepisu
+
+- **Przeznaczenie:** kolejne czynności.
+- **Tokeny:** `typografia.tekst`, numer w kolorze `akcent.podstawowy`.
+- **Wymiary:** numer w osobnej kolumnie, odstęp między krokami 16.
+- **Stany:** brak.
+- **Zachowanie:** tylko do czytania.
+- **Czytnik ekranu:** lista numerowana.
+
+## Serduszko
+
+- **Przeznaczenie:** dodaje danie, produkt, roślinę albo DJ-a do Ulubionych.
+- **Tokeny:** puste `tekst.drugi`, wypełnione `akcent.podstawowy`, na ciemnym tle `akcent.na-ciemnym`.
+- **Wymiary:** pole 44, ikona 22.
+- **Stany:** puste, wypełnione.
+- **Zachowanie:** działa od razu, bez otwierania wpisu. Po zmianie pojawia się potwierdzenie.
+- **Czytnik ekranu:** przełącznik „Ulubione: [nazwa]”, wciśnięty albo nie.
+
+## Wybór trybu maili
+
+- **Przeznaczenie:** mówi, kiedy pisać o ulubionym daniu.
+- **Tokeny:** `tlo.zaglebienie`, zaznaczone `tlo.karta`, `typografia.drobny`.
+- **Wymiary:** dwa równe pola, wysokość co najmniej 44.
+- **Stany:** „Mail, gdy jest” (domyślny), „Mail, gdy wraca”.
+- **Zachowanie:** zawsze wybrana jest jedna możliwość; wybór zapisuje się od razu.
+- **Czytnik ekranu:** grupa „Mail o daniu: [nazwa]” z dwiema opcjami.
+
+## Przycisk główny
+
+- **Przeznaczenie:** jedno najważniejsze działanie na ekranie. Odmiana druga, jaśniejsza, służy prowadzącemu na karnecie.
+- **Tokeny:** `akcent.podstawowy`, `tekst.na-akcencie`, wciśnięty `akcent.wcisniety`; odmiana druga `akcent.tlo`.
+- **Wymiary:** pełna szerokość, wysokość co najmniej 50, kształt kapsuły.
+- **Stany:** zwykły, wciśnięty, wyłączony (`tlo.zaglebienie`, `tekst.drugi`).
+- **Zachowanie:** nie pokazuje ładowania, bo niczego nie wysyła.
+- **Czytnik ekranu:** nazwa jest czasownikiem: „Odłóż dla mnie”, „Odbij wejście”.
+
+## Potwierdzenie
+
+- **Przeznaczenie:** krótka odpowiedź po dotknięciu serduszka. Potwierdzenie tytki zastępuje przycisk na tym samym ekranie i nie znika.
+- **Tokeny:** `nocna.tlo`, `nocna.tekst`, `akcent.na-ciemnym` (działanie), `zaokraglenie.arkusz`.
+- **Wymiary:** wysokość co najmniej 44, odstęp 24 nad paskiem zakładek.
+- **Stany:** sam tekst (2,2 s), tekst z „Cofnij” (6 s).
+- **Zachowanie:** nie znika, gdy jest na nim palec, kursor albo fokus. Nowe zastępuje poprzednie.
+- **Czytnik ekranu:** czytane bez przenoszenia fokusu.
+
+## Stan pusty
+
+- **Przeznaczenie:** wyjaśnia brak treści i mówi, kiedy się pojawi albo co zrobić.
+- **Tokeny:** ikona `akcent.podstawowy`, `typografia.tytul`, `tekst.drugi`. Bez karty i tła.
+- **Wymiary:** ikona 32, tekst wyśrodkowany.
+- **Stany:** puste Ulubione, karta przed publikacją, dzień wolny, adres, którego nie ma.
+- **Zachowanie:** może zawierać jeden odnośnik.
+- **Czytnik ekranu:** tytuł jest nagłówkiem, ikona jest pomijana.
+
+## Adres i godziny
+
+- **Przeznaczenie:** dół każdej zakładki: adres, telefon, godziny kuchni i klub.
+- **Tokeny:** jak wiersz listy; „Mapa” i „Zadzwoń” w kolorze `akcent.podstawowy`.
+- **Wymiary:** wiersz co najmniej 60.
+- **Stany:** godziny niepotwierdzone mają dopisek „do potwierdzenia”.
+- **Zachowanie:** adres otwiera mapę, numer zaczyna połączenie, „Kuchnia dziś” rozwija cały tydzień.
+- **Czytnik ekranu:** przy adresie słychać, że mapa otwiera nową kartę.
+
+## Przypis o wersji pokazowej
+
+- **Przeznaczenie:** jedyne miejsce na ekranie, które mówi, że dane są przykładowe. W pełnej wersji znika.
+- **Tokeny:** `tekst.drugi`, `typografia.drobny`; arkusz `tlo.karta`, `zaokraglenie.arkusz`, `tlo.zaslona`.
+- **Wymiary:** jeden wiersz na końcu treści, pole dotyku 44.
+- **Stany:** arkusz zamknięty, arkusz otwarty.
+- **Zachowanie:** otwiera arkusz od dołu: wybór pory dnia (Restauracja i Sklep), co jest prawdziwe, co przykładowe, a co jest propozycją. Zamyka go „Gotowe”, dotknięcie tła albo klawisz Escape.
+- **Czytnik ekranu:** okno „Wersja pokazowa”; fokus zostaje w środku, a po zamknięciu wraca na przypis.
+
+## Karnet z polami
+
+- **Przeznaczenie:** liczy wejścia. Obrazek u góry i pola pod tytułem to dwie osobne części, nic nie leży na rysunku.
+- **Tokeny:** pole `ilustracja.papier` (obrys), odbite `akcent.tlo` i `akcent.podstawowy`; `ruch.odsloniecie`, `krzywa.odsloniecie`.
+- **Wymiary:** pięć równych pól wysokości 60 w jednym rzędzie. Obrazek ma od 210 do 400 i maleje na niskim ekranie, żeby obrazek, pola i przycisk było widać naraz.
+- **Stany pola:** wolne (numer), odbite (słońce, lekko obrócone).
+- **Zachowanie:** stempel siada krótką sprężyną (420 ms), a na obrazku przybywa kolejno: lampki, światła w oknach, druga girlanda, gwiazdy, bandoneon ze światłem na parkiecie. Po piątym wejściu przycisk jest wyłączony, a „Od nowa” przywraca początek. Nic nie jest zapisywane.
+- **Czytnik ekranu:** po odbiciu czytany jest licznik i to, co doszło na obrazku.
+
+## Ilustracje
+
+- Płaskie kształty bez konturu, światło z lewej, cień jako drugi kształt, najwyżej jeden drobny szczegół.
+- Kolory tylko z `ilustracja.*` i tonów kart. Ten sam rysunek służy jako miniatura 56 i jako duży obraz.
+- Tekst nigdy nie leży na rysunku.

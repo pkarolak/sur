@@ -1,0 +1,54 @@
+.serduszko {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--wymiar-dotyk);
+  height: var(--wymiar-dotyk);
+  border-radius: var(--zaokraglenie-pelne);
+  color: var(--kolor-tekst-drugi);
+  transition: color var(--ruch-szybki);
+}
+
+.serduszko:focus-visible {
+  border-radius: var(--zaokraglenie-pelne);
+  outline-offset: -4px;
+}
+
+.serduszko[aria-pressed="true"] {
+  color: var(--kolor-akcent-podstawowy);
+}
+
+.naCiemnym {
+  color: inherit;
+}
+
+.naCiemnym:focus-visible {
+  outline-color: currentColor;
+}
+
+.naCiemnym[aria-pressed="true"] {
+  color: var(--kolor-akcent-na-ciemnym);
+}
+
+.serduszko:active svg {
+  transform: scale(0.85);
+}
+
+.serduszko svg {
+  transition: transform var(--ruch-szybki);
+}
+
+.wybrane {
+  animation: bicie 320ms var(--krzywa-ekran);
+}
+
+@keyframes bicie {
+  0% {
+    transform: scale(0.7);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+}

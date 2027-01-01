@@ -1,0 +1,68 @@
+.glowny {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 50px;
+  padding: var(--odstep-m) var(--odstep-l);
+  border-radius: var(--zaokraglenie-pelne);
+  background: var(--kolor-akcent-podstawowy);
+  color: var(--kolor-tekst-na-akcencie);
+  font: var(--typografia-naglowek);
+  text-align: center;
+  transition:
+    background-color var(--ruch-szybki),
+    color var(--ruch-szybki),
+    transform var(--ruch-szybki);
+}
+
+@media (hover: hover) {
+  .glowny:hover {
+    background: var(--kolor-akcent-wcisniety);
+  }
+}
+
+.glowny:active {
+  background: var(--kolor-akcent-wcisniety);
+  transform: scale(0.97);
+}
+
+.glowny:focus-visible {
+  border-radius: var(--zaokraglenie-pelne);
+}
+
+.glowny:disabled {
+  background: var(--kolor-tlo-zaglebienie);
+  color: var(--kolor-tekst-drugi);
+  cursor: default;
+  transform: none;
+}
+
+/* Druga czynność na ekranie, który ma już główny przycisk. */
+.spokojny {
+  background: var(--kolor-akcent-tlo);
+  color: var(--kolor-akcent-podstawowy);
+}
+
+@media (hover: hover) {
+  .spokojny:hover:enabled {
+    background: var(--kolor-tlo-zaglebienie);
+  }
+}
+
+.spokojny:active:enabled {
+  background: var(--kolor-tlo-zaglebienie);
+}
+
+.tekstowy {
+  min-height: var(--wymiar-dotyk);
+  padding-inline: var(--odstep-s);
+  color: var(--kolor-akcent-podstawowy);
+  font: var(--typografia-pomocniczy);
+  font-weight: 600;
+  transition: opacity var(--ruch-szybki);
+}
+
+.tekstowy:active {
+  opacity: 0.6;
+}

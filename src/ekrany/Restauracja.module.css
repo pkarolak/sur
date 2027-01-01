@@ -1,0 +1,141 @@
+.doJutra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--odstep-m);
+  width: 100%;
+  min-height: 52px;
+  margin-bottom: var(--odstep-xl);
+  padding: var(--odstep-s) var(--odstep-l);
+  border-radius: var(--zaokraglenie-karta);
+  background: var(--kolor-nocna-tlo);
+  color: var(--kolor-nocna-tekst);
+  font: var(--typografia-naglowek);
+  text-align: left;
+  transition: transform var(--ruch-szybki);
+}
+
+.doJutra:active {
+  transform: scale(0.97);
+}
+
+.wstep {
+  margin-top: var(--odstep-l);
+  text-wrap: pretty;
+}
+
+.wstep blockquote,
+.wstep figcaption {
+  display: inline;
+}
+
+.wstep figcaption {
+  color: var(--kolor-tekst-drugi);
+}
+
+.roslina {
+  position: relative;
+  color: var(--kolor-stan-dostepny);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: opacity var(--ruch-szybki);
+}
+
+.roslina:active {
+  opacity: 0.6;
+}
+
+.roslina::after {
+  content: "";
+  position: absolute;
+  inset: -13px -4px;
+}
+
+.pozycja {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--odstep-xs) var(--odstep-m);
+  padding-block: 14px;
+  scroll-margin-top: 5rem;
+}
+
+/* Podświetlenie pozycji otwartej z maila albo z karty rośliny. */
+.pozycja:target {
+  margin-inline: calc(-1 * var(--odstep-m));
+  padding-inline: var(--odstep-m);
+  border-radius: var(--zaokraglenie-karta);
+  background: var(--kolor-akcent-tlo);
+}
+
+.opis {
+  flex: 1 1 9rem;
+  min-width: 0;
+}
+
+.nazwa {
+  font: var(--typografia-naglowek);
+  text-wrap: pretty;
+}
+
+.skladniki,
+.cechy {
+  margin-top: 2px;
+  color: var(--kolor-tekst-drugi);
+  font: var(--typografia-pomocniczy);
+  text-wrap: pretty;
+}
+
+.cechy {
+  color: var(--kolor-tekst-glowny);
+}
+
+.prawa {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--odstep-s);
+  flex: none;
+  margin-left: auto;
+}
+
+/* Pole dotyku ma 44 pt, a samo serce stoi równo z ceną i brzegiem treści. */
+.prawa > button {
+  margin: -11px -11px -11px -8px;
+}
+
+.ceny {
+  text-align: right;
+}
+
+.cena {
+  font: var(--typografia-naglowek);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cena small {
+  margin-right: 6px;
+  color: var(--kolor-tekst-drugi);
+  font: var(--typografia-drobny);
+  font-variant-numeric: tabular-nums;
+}
+
+.pod {
+  color: var(--kolor-tekst-drugi);
+  font: var(--typografia-pomocniczy);
+  font-variant-numeric: tabular-nums;
+}
+
+.wyprzedana .nazwa,
+.wyprzedana .cena {
+  color: var(--kolor-tekst-drugi);
+  text-decoration: line-through;
+}
+
+.podKarta {
+  margin-top: var(--odstep-l);
+  color: var(--kolor-tekst-drugi);
+  font: var(--typografia-pomocniczy);
+  text-wrap: pretty;
+}

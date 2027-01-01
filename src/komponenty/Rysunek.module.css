@@ -1,0 +1,41 @@
+.rysunek {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--wymiar-miniatura);
+  height: var(--wymiar-miniatura);
+  border-radius: var(--zaokraglenie-karta);
+}
+
+.ksztalt {
+  width: 84%;
+  height: 84%;
+}
+
+.duzy {
+  width: 100%;
+  height: clamp(220px, 38svh, 320px);
+  padding-top: var(--odstep-xl);
+  border-radius: 0;
+}
+
+.duzy .ksztalt {
+  width: 208px;
+  height: 208px;
+}
+
+.piec {
+  background: var(--kolor-ilustracja-tlo-piec);
+}
+
+.pole {
+  background: var(--kolor-ilustracja-tlo-pole);
+}
+
+.dom {
+  background: var(--kolor-ilustracja-tlo-dom);
+}
+
+.przygaszony .ksztalt {
+  opacity: 0.45;
+}

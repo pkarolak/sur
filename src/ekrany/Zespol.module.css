@@ -1,0 +1,39 @@
+.obejmuje {
+  color: var(--kolor-tekst-drugi);
+  text-wrap: pretty;
+}
+
+.wpis {
+  margin-top: var(--odstep-m);
+  padding-block: var(--odstep-m);
+  border-block: 1px solid var(--kolor-linia);
+}
+
+.rodzaj {
+  margin-bottom: 2px;
+  color: var(--kolor-tekst-drugi);
+  font: var(--typografia-pomocniczy);
+}
+
+.wpis a {
+  display: inline-block;
+  margin-bottom: -13px;
+  padding-block: 13px;
+  color: var(--kolor-akcent-podstawowy);
+  font: var(--typografia-pomocniczy);
+  font-weight: 600;
+}
+
+.zbior {
+  padding-block: 14px;
+}
+
+.zbior h3 {
+  font: var(--typografia-naglowek);
+}
+
+.zbior p {
+  margin-top: 2px;
+  color: var(--kolor-tekst-drugi);
+  font: var(--typografia-pomocniczy);
+}

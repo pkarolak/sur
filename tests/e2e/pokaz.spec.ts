@@ -1,0 +1,271 @@
+import { expect, test, type Page } from "@playwright/test";
+import { EKRANY, PIERWSZA_SOBOTA } from "./ekrany";
+
+const tytul = (page: Page, nazwa: string) => expect(page.getByRole("heading", { level: 1, name: nazwa, exact: true })).toBeVisible();
+const zakladka = (page: Page, nazwa: string) => page.getByRole("navigation", { name: "Zakładki" }).getByRole("link", { name: nazwa });
+const wstecz = (page: Page) => page.getByRole("button", { name: "Wstecz" }).click();
+
+test("adres główny prowadzi do Restauracji", async ({ page }) => {
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/restauracja$/);
+  await tytul(page, "Restauracja");
+});
+
+test("każdy adres otwiera się z bezpośredniego linku, bez błędów w konsoli", async ({ page }) => {
+  const bledy: string[] = [];
+  page.on("pageerror", (e) => bledy.push(`${page.url()}: ${e.message}`));
+  page.on("console", (m) => m.type() === "error" && bledy.push(`${page.url()}: ${m.text()}`));
+  for (const adres of EKRANY) {
+    const odpowiedz = await page.goto(adres);
+    expect(odpowiedz?.status(), adres).toBe(200);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    await expect(page.getByRole("button", { name: /^Wersja pokazowa, / })).toHaveCount(1);
+    expect(await page.getByRole("main").innerText(), adres).not.toMatch(/Przykład|Ciekawostk|[Nn]iczego nie zapisuje|!/);
+  }
+  expect(bledy).toEqual([]);
+});
+
+test("nieznany adres prowadzi do właściwej zakładki", async ({ page }) => {
+  const odpowiedz = await page.goto("/sklep/nie-ma-takiego");
+  expect(odpowiedz?.status()).toBe(404);
+  await page.getByRole("link", { name: "Sklep" }).first().click();
+  await tytul(page, "Sklep i piekarnia");
+});
+
+test("zakładki nie przeładowują strony i pamiętają miejsce", async ({ page }) => {
+  await page.goto("/restauracja");
+  await page.evaluate(() => Object.assign(window, { taSama: true }));
+  await page.evaluate(() => window.scrollTo(0, 500));
+  await zakladka(page, "Sklep").click();
+  await tytul(page, "Sklep i piekarnia");
+  await zakladka(page, "Gospodarstwo").click();
+  await tytul(page, "Gospodarstwo");
+  await zakladka(page, "Restauracja").click();
+  await tytul(page, "Restauracja");
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(500);
+  expect(await page.evaluate(() => "taSama" in window)).toBe(true);
+});
+
+test("karta dnia: 10 pozycji dziś, 8 na jutro i trzy stany z adresu", async ({ page }) => {
+  await page.goto("/restauracja");
+  await expect(page.locator('[id^="dzis-"]')).toHaveCount(10);
+  await expect(page.locator('[id^="jutro-"]')).toHaveCount(0);
+  await expect(page.locator("#dzis-zupa-tom-ka")).toContainText(/22\s*zł/);
+  await page.goto("/restauracja?stan=wieczor");
+  await expect(page.locator('[id^="jutro-"]')).toHaveCount(8);
+  await expect(page.locator("#jutro")).toContainText("może się zmienić");
+  await page.goto("/restauracja?stan=rano");
+  await expect(page.getByText(/pojawi się około\s12:00/)).toBeVisible();
+  await page.goto("/restauracja?stan=zamkniete");
+  await expect(page.getByRole("heading", { name: "Dziś zamknięte" })).toBeVisible();
+});
+
+test("prowadzący zmienia porę dnia także z arkusza", async ({ page }) => {
+  await page.goto("/restauracja");
+  await page.getByRole("button", { name: /^Wersja pokazowa/ }).click();
+  await page.getByText("Wieczór, jest menu na jutro").click();
+  await page.getByRole("button", { name: "Gotowe" }).click();
+  await expect(page).toHaveURL(/stan=wieczor/);
+  await page.getByRole("button", { name: "Jest już menu na jutro" }).click();
+  await expect(page.getByRole("heading", { name: "Jutro", exact: true })).toBeInViewport();
+});
+
+test("ścieżka rukoli działa w obie strony", async ({ page }) => {
+  await page.goto("/sklep");
+  await page.getByRole("link", { name: "Rukola" }).click();
+  await expect(page.getByText("brak", { exact: true })).toBeVisible();
+  await expect(page.getByText("Najbliższy zbiór")).toBeVisible();
+  await page.getByRole("link", { name: /^Rukola/ }).click();
+  await expect(page).toHaveURL(/\/gospodarstwo\/rukola$/);
+  await expect(page.getByText("4 skrzynki")).toBeVisible();
+  await page.getByRole("link", { name: /Sałatka z\srukolą/ }).click();
+  await expect(page.getByText("Ania, kuchnia Południa")).toBeVisible();
+  await page.getByRole("link", { name: /^W\ssklepie/ }).click();
+  await expect(page).toHaveURL(/\/sklep\/rukola-peczek$/);
+  for (const adres of [/przepisy\/salatka-z-rukola$/, /gospodarstwo\/rukola$/, /sklep\/rukola-peczek$/, /\/sklep$/]) {
+    await wstecz(page);
+    await expect(page).toHaveURL(adres);
+  }
+});
+
+test("ścieżka sałaty działa w obie strony", async ({ page }) => {
+  await page.goto("/restauracja");
+  await page.locator("#dzis-poledwiczka-z-salata").getByRole("link", { name: "sałata" }).click();
+  await tytul(page, "Sałata");
+  await page.getByRole("link", { name: /Sałata.*dostępna/ }).click();
+  await expect(page).toHaveURL(/\/sklep\/salata-glowka$/);
+  await wstecz(page);
+  await wstecz(page);
+  await tytul(page, "Restauracja");
+});
+
+test("wstecz z bezpośredniego linku wchodzi poziom wyżej", async ({ page }) => {
+  await page.goto("/gospodarstwo/przepisy/salatka-z-rukola");
+  await wstecz(page);
+  await tytul(page, "Rukola");
+  await wstecz(page);
+  await tytul(page, "Gospodarstwo");
+});
+
+test("Tytka na piątek potwierdza na niby i o nic nie pyta", async ({ page }) => {
+  await page.goto("/sklep/tytka-na-piatek");
+  await expect(page.getByText("Propozycja", { exact: true })).toHaveCount(1);
+  await page.getByRole("button", { name: "Odłóż dla mnie" }).click();
+  await expect(page.getByRole("status").filter({ hasText: /Odłożone na imię Ola/ })).toBeVisible();
+  await expect(page.getByText("Wersja pokazowa, niczego nie kupujesz")).toHaveCount(1);
+  await expect(page.locator("main input")).toHaveCount(0);
+});
+
+test("milonga: pięć sobót po 25 zł, jedna bez obsady", async ({ page }) => {
+  await page.goto("/milonga");
+  const wieczory = page.getByRole("listitem").filter({ hasText: /25\szł\s*19:00/ });
+  await expect(wieczory).toHaveCount(5);
+  await expect(wieczory.filter({ has: page.getByRole("link") })).toHaveCount(5);
+  await expect(wieczory.filter({ hasText: /Obsadę podamy wkrótce/ })).toHaveCount(1);
+  await page.getByRole("link", { name: /Karnet milongowy/ }).click();
+  await tytul(page, "Karnet milongowy");
+});
+
+test("przerwa kuchni: mały status tylko w Restauracji, szczegóły po dotknięciu", async ({ page }) => {
+  await page.goto("/restauracja");
+  const status = page.getByRole("button", { name: "Przerwa 15:00–18:00" });
+  await expect(page.getByText(/Na wynos też wtedy/)).toBeHidden();
+  await status.click();
+  await expect(page.getByText(/Na wynos też wtedy/)).toBeVisible();
+  for (const adres of ["/sklep", "/gospodarstwo", "/milonga"]) {
+    await page.goto(adres);
+    await expect(status).toHaveCount(0);
+    await page.getByRole("button", { name: /^Kuchnia dziś/ }).click();
+    await expect(page.getByText("piątek, do potwierdzenia")).toBeVisible();
+  }
+});
+
+test("karnet: każde wejście wypełnia pole i dokłada coś na obrazku", async ({ page }) => {
+  await page.goto("/milonga/karnet");
+  const odbij = page.getByRole("button", { name: "Odbij wejście" });
+  const pola = page.locator("[data-odbite]");
+  const naObrazku = page.locator("main svg [data-jest]");
+  const warstwy = [1, 2, 3, 4, 6];
+  await expect(page.getByText(/^110\szł/)).toBeVisible();
+  await expect(page.getByText("od pierwszego wejścia")).toBeVisible();
+  await expect(page.getByText(/Zostało 5 z\s5 wejść/)).toBeVisible();
+
+  for (let i = 1; i <= 5; i++) {
+    await odbij.click();
+    await expect(page.getByText(new RegExp(`Zostało ${5 - i} z\\s5 wejść`))).toBeVisible();
+    await expect(pola).toHaveCount(i);
+    await expect(naObrazku).toHaveCount(warstwy[i - 1]);
+  }
+  await expect(page.getByRole("button", { name: "Wszystkie wejścia odbite" })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Od nowa" })).toBeFocused();
+
+  await page.reload();
+  await expect(page.getByText(/Zostało 5 z\s5 wejść/)).toBeVisible();
+  await expect(pola).toHaveCount(0);
+});
+
+test("karnet: pola nie nachodzą na obrazek, a na niskim ekranie wszystko widać naraz", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.goto("/milonga/karnet");
+  const przycisk = page.getByRole("button", { name: "Odbij wejście" });
+  await przycisk.click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  const obraz = (await page.locator("main svg").first().locator("xpath=..").boundingBox())!;
+  const pola = (await page.locator("main ol").boundingBox())!;
+  const dol = (await przycisk.boundingBox())!;
+  const pasek = (await page.getByRole("navigation", { name: "Zakładki" }).locator("ul").boundingBox())!;
+  expect(obraz.y).toBe(0);
+  expect(pola.y).toBeGreaterThanOrEqual(obraz.y + obraz.height);
+  expect(dol.y + dol.height).toBeLessThanOrEqual(pasek.y);
+});
+
+test("ulubione czterech typów i tryb maili zostają po odświeżeniu", async ({ page }) => {
+  await page.goto("/ulubione");
+  await expect(page.getByText("Jeszcze nic tu nie ma")).toBeVisible();
+  for (const [adres, nazwa] of [
+    ["/restauracja", "Ulubione: Ciasto czekoladowe"],
+    ["/sklep", "Ulubione: Chleb południowy"],
+    ["/gospodarstwo", "Ulubione: Rukola"],
+    [`/milonga/${PIERWSZA_SOBOTA}`, "Ulubione: DJ Mila"],
+  ]) {
+    await page.goto(adres);
+    await page.getByRole("button", { name: nazwa }).click();
+    await expect(page).toHaveURL(new RegExp(`${adres}$`));
+  }
+  await page.goto("/ulubione");
+  await page.getByText("Mail, gdy wraca").click();
+  await page.reload();
+  for (const stan of [/dziś i jutro w karcie/, /^dostępny$/, /^rośnie, zbiór/, /^gra /]) await expect(page.getByText(stan)).toBeVisible();
+  await expect(page.getByRole("radio", { name: "Mail, gdy wraca" })).toBeChecked();
+
+  await page.getByRole("button", { name: "Ulubione: Rukola" }).click();
+  await expect(page.getByRole("link", { name: "Rukola" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Cofnij" }).click();
+  await expect(page.getByRole("link", { name: "Rukola" })).toBeVisible();
+  await expect(page.locator('input[type="email"]')).toHaveCount(0);
+});
+
+test("danie spoza karty nie ma odnośnika", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("poludnie.ulubione.v1", '[{"typ":"danie","id":"stare"},{"typ":"danie","id":"ciasto-czekoladowe"}]'));
+  await page.goto("/ulubione");
+  await expect(page.getByText("Ciasto czekoladowe").first()).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Ulubione: / })).toHaveCount(1);
+  await expect(page.getByText("stare")).toHaveCount(0);
+});
+
+test("strona dla zespołu nie jest podlinkowana z ekranów gościa", async ({ page }) => {
+  for (const adres of EKRANY.filter((e) => e !== "/zespol")) {
+    await page.goto(adres);
+    await expect(page.locator('a[href^="/zespol"]')).toHaveCount(0);
+  }
+  await page.goto("/zespol");
+  await expect(page.getByRole("heading", { level: 2 })).toHaveCount(6);
+  await expect(page.locator("main button:visible")).toHaveText([/^Wersja pokazowa, /]);
+  await expect(page.locator("main input:visible")).toHaveCount(0);
+});
+
+test("przejścia: wspólny rysunek rośnie, a powrót i zakładki działają także bez View Transitions", async ({ page }) => {
+  await page.addInitScript(() => {
+    const oryginal = document.startViewTransition?.bind(document);
+    const nazwy: string[] = [];
+    Object.assign(window, { nazwy });
+    if (oryginal)
+      document.startViewTransition = ((f: () => Promise<void>) => {
+        const p = oryginal(f);
+        p.ready.then(() => nazwy.push(...document.getAnimations().map((a) => (a.effect as KeyframeEffect).pseudoElement ?? "")), () => {});
+        return p;
+      }) as typeof document.startViewTransition;
+  });
+  await page.goto("/sklep");
+  await page.getByRole("link", { name: "Cynamonki" }).click();
+  await tytul(page, "Cynamonki");
+  await expect.poll(() => page.evaluate(() => (window as unknown as { nazwy: string[] }).nazwy.join())).toContain("group(wspolny-rysunek)");
+  await wstecz(page);
+  await tytul(page, "Sklep i piekarnia");
+
+  await page.addInitScript(() => Object.defineProperty(Document.prototype, "startViewTransition", { value: undefined, configurable: true }));
+  await page.addInitScript(() => delete (Document.prototype as { startViewTransition?: unknown }).startViewTransition);
+  await page.addInitScript(() => delete (document as { startViewTransition?: unknown }).startViewTransition);
+  await page.goto("/sklep");
+  expect(await page.evaluate(() => "startViewTransition" in document)).toBe(false);
+  await page.getByRole("link", { name: "Cynamonki" }).click();
+  await tytul(page, "Cynamonki");
+  await wstecz(page);
+  await tytul(page, "Sklep i piekarnia");
+  await zakladka(page, "Milonga").click();
+  await tytul(page, "Milonga");
+});
+
+test("powrót oddaje miejsce na liście", async ({ page }) => {
+  await page.goto("/sklep");
+  const hummus = page.getByRole("link", { name: "Hummus" });
+  await hummus.scrollIntoViewIfNeeded();
+  const przed = await page.evaluate(() => window.scrollY);
+  await hummus.click();
+  await tytul(page, "Hummus");
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await wstecz(page);
+  await tytul(page, "Sklep i piekarnia");
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(przed);
+});

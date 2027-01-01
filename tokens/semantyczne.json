@@ -1,0 +1,414 @@
+{
+  "kolor": {
+    "$type": "color",
+    "tlo": {
+      "ekran": {
+        "$value": "{paleta.piasek.50}",
+        "$description": "Tło każdego ekranu"
+      },
+      "karta": {
+        "$value": "{paleta.biel.0}",
+        "$description": "Arkusz wyboru, zaznaczona opcja i mail"
+      },
+      "otoczenie": {
+        "$value": "{paleta.piasek.200}",
+        "$description": "Tło wokół kolumny na komputerze"
+      },
+      "zaglebienie": {
+        "$value": "{paleta.piasek.100}",
+        "$description": "Tło wyboru i wciśniętego wiersza"
+      },
+      "pasek": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hex": "#ffffff",
+          "alpha": 0.76
+        },
+        "$description": "Półprzezroczysty pasek zakładek i okrągłe przyciski, zawsze z rozmyciem pod spodem"
+      },
+      "naglowek": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9804,
+            0.9647,
+            0.9412
+          ],
+          "hex": "#faf6f0",
+          "alpha": 0.78
+        },
+        "$description": "Półprzezroczysty pasek u góry po przewinięciu"
+      },
+      "zaslona": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1686,
+            0.1294,
+            0.0941
+          ],
+          "hex": "#2b2118",
+          "alpha": 0.4
+        },
+        "$description": "Przyciemnienie pod arkuszem"
+      }
+    },
+    "linia": {
+      "$value": "{paleta.piasek.200}",
+      "$description": "Cienka kreska między wierszami i krawędź pasków"
+    },
+    "tekst": {
+      "glowny": {
+        "$value": "{paleta.sepia.900}"
+      },
+      "drugi": {
+        "$value": "{paleta.sepia.600}"
+      },
+      "na-akcencie": {
+        "$value": "{paleta.biel.0}"
+      }
+    },
+    "akcent": {
+      "podstawowy": {
+        "$value": "{paleta.terakota.600}",
+        "$description": "Odnośniki, przyciski, aktywna zakładka, serduszka"
+      },
+      "wcisniety": {
+        "$value": "{paleta.terakota.700}"
+      },
+      "tlo": {
+        "$value": "{paleta.terakota.50}",
+        "$description": "Delikatne tło: aktywna zakładka, przycisk drugi, status przerwy"
+      },
+      "na-ciemnym": {
+        "$value": "{paleta.terakota.300}",
+        "$description": "Serduszko na ciemnej karcie"
+      }
+    },
+    "stan": {
+      "dostepny": {
+        "$value": "{paleta.zielen.700}"
+      },
+      "dostepny-tlo": {
+        "$value": "{paleta.zielen.50}"
+      },
+      "niedostepny": {
+        "$value": "{paleta.sepia.600}"
+      },
+      "niedostepny-tlo": {
+        "$value": "{paleta.piasek.100}"
+      }
+    },
+    "ceglana": {
+      "tlo": {
+        "$value": "{paleta.terakota.600}",
+        "$description": "Karta wyróżniona w Sklepie"
+      },
+      "tekst": {
+        "$value": "{paleta.biel.0}"
+      },
+      "drugi": {
+        "$value": "{paleta.terakota.100}"
+      }
+    },
+    "zielona": {
+      "tlo": {
+        "$value": "{paleta.zielen.800}",
+        "$description": "Karta wyróżniona w Gospodarstwie"
+      },
+      "tekst": {
+        "$value": "{paleta.biel.0}"
+      },
+      "drugi": {
+        "$value": "{paleta.zielen.100}"
+      }
+    },
+    "nocna": {
+      "tlo": {
+        "$value": "{paleta.sepia.900}",
+        "$description": "Karta wyróżniona w Milondze i karta klubu"
+      },
+      "tekst": {
+        "$value": "{paleta.piasek.50}"
+      },
+      "drugi": {
+        "$value": "{paleta.piasek.300}"
+      },
+      "ozdoba": {
+        "$value": "{paleta.sepia.700}"
+      }
+    },
+    "ilustracja": {
+      "$description": "Kolory rysunków. Nie niosą znaczenia.",
+      "tlo-piec": {
+        "$value": "{paleta.ochra.100}"
+      },
+      "tlo-pole": {
+        "$value": "{paleta.zielen.100}"
+      },
+      "tlo-dom": {
+        "$value": "{paleta.terakota.100}"
+      },
+      "lisc": {
+        "$value": "{paleta.zielen.500}"
+      },
+      "lisc-ciemny": {
+        "$value": "{paleta.zielen.700}"
+      },
+      "lisc-jasny": {
+        "$value": "{paleta.zielen.300}"
+      },
+      "skorka": {
+        "$value": "{paleta.ochra.600}"
+      },
+      "skorka-ciemna": {
+        "$value": "{paleta.ochra.700}"
+      },
+      "ciasto": {
+        "$value": "{paleta.ochra.500}"
+      },
+      "miekisz": {
+        "$value": "{paleta.ochra.300}"
+      },
+      "krem": {
+        "$value": "{paleta.piasek.50}"
+      },
+      "papier": {
+        "$value": "{paleta.piasek.300}"
+      },
+      "papier-cien": {
+        "$value": "{paleta.piasek.400}"
+      },
+      "czerwien": {
+        "$value": "{paleta.terakota.500}"
+      },
+      "czerwien-jasna": {
+        "$value": "{paleta.terakota.300}"
+      },
+      "cegla": {
+        "$value": "{paleta.terakota.600}"
+      }
+    }
+  },
+  "kroj": {
+    "$type": "fontFamily",
+    "systemowy": {
+      "$value": [
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "system-ui",
+        "Segoe UI",
+        "Roboto",
+        "sans-serif"
+      ],
+      "$description": "Krój urządzenia: San Francisco na iPhonie, Roboto na Androidzie"
+    }
+  },
+  "typografia": {
+    "$type": "typography",
+    "duzy-tytul": {
+      "$value": {
+        "fontFamily": "{kroj.systemowy}",
+        "fontSize": "{miara.34}",
+        "fontWeight": 700,
+        "lineHeight": 1.2059,
+        "letterSpacing": {
+          "value": -0.3,
+          "unit": "px"
+        }
+      },
+      "$description": "Tytuł ekranu"
+    },
+    "tytul": {
+      "$value": {
+        "fontFamily": "{kroj.systemowy}",
+        "fontSize": "{miara.22}",
+        "fontWeight": 700,
+        "lineHeight": 1.2727,
+        "letterSpacing": {
+          "value": -0.2,
+          "unit": "px"
+        }
+      },
+      "$description": "Tytuł sekcji"
+    },
+    "naglowek": {
+      "$value": {
+        "fontFamily": "{kroj.systemowy}",
+        "fontSize": "{miara.17}",
+        "fontWeight": 600,
+        "lineHeight": 1.2941,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Nazwa pozycji, mały tytuł w pasku"
+    },
+    "tekst": {
+      "$value": {
+        "fontFamily": "{kroj.systemowy}",
+        "fontSize": "{miara.17}",
+        "fontWeight": 400,
+        "lineHeight": 1.2941,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Tekst podstawowy"
+    },
+    "pomocniczy": {
+      "$value": {
+        "fontFamily": "{kroj.systemowy}",
+        "fontSize": "{miara.15}",
+        "fontWeight": 400,
+        "lineHeight": 1.3333,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Składniki, opisy"
+    },
+    "drobny": {
+      "$value": {
+        "fontFamily": "{kroj.systemowy}",
+        "fontSize": "{miara.13}",
+        "fontWeight": 400,
+        "lineHeight": 1.3846,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Etykiety i podpisy"
+    },
+    "zakladka": {
+      "$value": {
+        "fontFamily": "{kroj.systemowy}",
+        "fontSize": "{miara.11}",
+        "fontWeight": 600,
+        "lineHeight": 1.1818,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Podpis zakładki"
+    }
+  },
+  "odstep": {
+    "$type": "dimension",
+    "xs": {
+      "$value": "{miara.4}"
+    },
+    "s": {
+      "$value": "{miara.8}"
+    },
+    "m": {
+      "$value": "{miara.12}"
+    },
+    "l": {
+      "$value": "{miara.16}"
+    },
+    "xl": {
+      "$value": "{miara.24}"
+    },
+    "xxl": {
+      "$value": "{miara.40}"
+    }
+  },
+  "zaokraglenie": {
+    "$type": "dimension",
+    "etykieta": {
+      "$value": "{miara.8}"
+    },
+    "karta": {
+      "$value": "{miara.16}"
+    },
+    "arkusz": {
+      "$value": "{miara.28}"
+    },
+    "pelne": {
+      "$value": "{miara.999}"
+    }
+  },
+  "wymiar": {
+    "$type": "dimension",
+    "dotyk": {
+      "$value": "{miara.44}",
+      "$description": "Najmniejsze pole dotyku"
+    },
+    "kolumna": {
+      "$value": {
+        "value": 480,
+        "unit": "px"
+      },
+      "$description": "Największa szerokość strony"
+    },
+    "pasek-zakladek": {
+      "$value": {
+        "value": 60,
+        "unit": "px"
+      }
+    },
+    "miniatura": {
+      "$value": {
+        "value": 56,
+        "unit": "px"
+      }
+    },
+    "ikona": {
+      "$value": "{miara.24}"
+    }
+  },
+  "ruch": {
+    "$type": "duration",
+    "szybki": {
+      "$value": {
+        "value": 160,
+        "unit": "ms"
+      }
+    },
+    "ekran": {
+      "$value": {
+        "value": 320,
+        "unit": "ms"
+      }
+    },
+    "odsloniecie": {
+      "$value": {
+        "value": 420,
+        "unit": "ms"
+      },
+      "$description": "Odbicie wejścia na karnecie i to, co dochodzi wtedy do obrazka"
+    }
+  },
+  "krzywa": {
+    "$type": "cubicBezier",
+    "ekran": {
+      "$value": [
+        0.32,
+        0.72,
+        0,
+        1
+      ],
+      "$description": "Ruch zbliżony do przejść w iOS"
+    },
+    "odsloniecie": {
+      "$value": [
+        0.34,
+        1.4,
+        0.64,
+        1
+      ],
+      "$description": "Krótka sprężyna przy odbiciu wejścia"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+.akcja {
+  color: var(--kolor-akcent-podstawowy);
+  font: var(--typografia-pomocniczy);
+  font-weight: 600;
+}
+
+.kuchnia {
+  width: 100%;
+  padding-right: calc(14px + var(--odstep-m));
+  text-align: left;
+}
+
+/* Strzałka stoi przy brzegu także wtedy, gdy godziny spadną do drugiego wiersza. */
+.kuchnia > svg {
+  position: absolute;
+  top: calc(50% - 7px);
+  right: 0;
+  color: var(--kolor-ilustracja-papier-cien);
+}
+
+.godziny {
+  padding-bottom: var(--odstep-l);
+  color: var(--kolor-tekst-drugi);
+  font: var(--typografia-pomocniczy);
+}
+
+.godziny > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: var(--odstep-m);
+  padding-block: 3px;
+}
+
+.godziny dd {
+  flex: none;
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}

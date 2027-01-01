@@ -1,0 +1,68 @@
+.mail {
+  padding: var(--odstep-l);
+  border: 1px solid var(--kolor-linia);
+  border-radius: var(--zaokraglenie-karta);
+  background: var(--kolor-tlo-karta);
+}
+
+.koperta {
+  display: flex;
+  align-items: center;
+  gap: var(--odstep-m);
+  padding-bottom: var(--odstep-m);
+  border-bottom: 1px solid var(--kolor-linia);
+}
+
+.znak {
+  width: 40px;
+  height: 40px;
+  padding: 6px;
+  border-radius: var(--zaokraglenie-pelne);
+  background: var(--kolor-ceglana-tlo);
+  color: var(--kolor-ceglana-tekst);
+}
+
+.nadawca {
+  font: var(--typografia-naglowek);
+}
+
+.drobny {
+  color: var(--kolor-tekst-drugi);
+  font: var(--typografia-drobny);
+}
+
+.temat {
+  margin-block: var(--odstep-l);
+  font: var(--typografia-tytul);
+  letter-spacing: var(--typografia-tytul-swiatlo);
+  text-wrap: balance;
+}
+
+.pozycja {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: var(--odstep-l);
+  border-top: 1px solid var(--kolor-linia);
+}
+
+.pozycja a {
+  flex: 1 1 9rem;
+  padding-block: 13px;
+  color: var(--kolor-akcent-podstawowy);
+  font-weight: 600;
+}
+
+.pozycja span {
+  margin-left: auto;
+  color: var(--kolor-tekst-drugi);
+  font: var(--typografia-pomocniczy);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.stopka {
+  padding-top: var(--odstep-m);
+  border-top: 1px solid var(--kolor-linia);
+}

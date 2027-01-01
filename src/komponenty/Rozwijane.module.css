@@ -1,0 +1,31 @@
+.strzalka {
+  transition: transform var(--ruch-ekran) var(--krzywa-ekran);
+}
+
+[aria-expanded="true"] > .strzalka {
+  transform: rotate(180deg);
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  flex: 1 0 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--ruch-ekran) var(--krzywa-ekran),
+    opacity var(--ruch-ekran),
+    visibility 0s var(--ruch-ekran);
+}
+
+.panel[data-otwarte] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.srodek {
+  min-height: 0;
+  overflow: hidden;
+}

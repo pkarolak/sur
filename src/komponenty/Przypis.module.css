@@ -1,0 +1,111 @@
+.przypis {
+  display: block;
+  min-height: var(--wymiar-dotyk);
+  margin: var(--odstep-xxl) auto 0;
+  padding-inline: var(--odstep-m);
+  color: var(--kolor-tekst-drugi);
+  font: var(--typografia-drobny);
+  text-decoration: underline;
+  text-decoration-color: var(--kolor-ilustracja-papier-cien);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: opacity var(--ruch-szybki);
+}
+
+.przypis:active {
+  opacity: 0.6;
+}
+
+.arkusz {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: var(--wymiar-kolumna);
+  max-height: 88dvh;
+  margin: auto auto 0;
+  border: 0;
+  border-radius: var(--zaokraglenie-arkusz) var(--zaokraglenie-arkusz) 0 0;
+  background: var(--kolor-tlo-karta);
+  color: var(--kolor-tekst-glowny);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform: translateY(100%);
+  transition:
+    transform var(--ruch-ekran) var(--krzywa-ekran),
+    overlay var(--ruch-ekran) allow-discrete,
+    display var(--ruch-ekran) allow-discrete;
+}
+
+.arkusz::backdrop {
+  background: var(--kolor-tlo-zaslona);
+  opacity: 0;
+  transition:
+    opacity var(--ruch-ekran),
+    overlay var(--ruch-ekran) allow-discrete,
+    display var(--ruch-ekran) allow-discrete;
+}
+
+.arkusz[open] {
+  transform: none;
+}
+
+.arkusz[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .arkusz[open] {
+    transform: translateY(100%);
+  }
+
+  .arkusz[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.tresc {
+  padding: var(--odstep-xl) var(--odstep-xl) calc(env(safe-area-inset-bottom) + var(--odstep-l));
+  font: var(--typografia-pomocniczy);
+  text-wrap: pretty;
+}
+
+.tytul {
+  font: var(--typografia-tytul);
+  letter-spacing: var(--typografia-tytul-swiatlo);
+}
+
+.podtytul {
+  padding: 0;
+  margin: var(--odstep-xl) 0 var(--odstep-xs);
+  font: var(--typografia-naglowek);
+}
+
+.gotowe {
+  margin-top: var(--odstep-xl);
+}
+
+.stany {
+  min-width: 0;
+  margin-top: var(--odstep-l);
+  border: 0;
+}
+
+.stan {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  border-bottom: 1px solid var(--kolor-linia);
+  font: var(--typografia-tekst);
+  cursor: pointer;
+}
+
+.stan:has(:checked) {
+  color: var(--kolor-akcent-podstawowy);
+}
+
+.stan:has(:focus-visible) {
+  border-radius: var(--zaokraglenie-etykieta);
+  outline: 3px solid var(--kolor-akcent-podstawowy);
+  outline-offset: -3px;
+}

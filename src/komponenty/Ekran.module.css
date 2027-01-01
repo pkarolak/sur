@@ -1,0 +1,169 @@
+.gora {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: grid;
+  grid-template-columns: var(--wymiar-dotyk) 1fr var(--wymiar-dotyk);
+  align-items: center;
+  gap: var(--odstep-s);
+  padding: calc(env(safe-area-inset-top) + var(--odstep-s)) max(var(--odstep-l), env(safe-area-inset-right)) var(--odstep-s)
+    max(var(--odstep-l), env(safe-area-inset-left));
+}
+
+/* Nazwa tylko na czas przejścia: stała odcinałaby rozmycie od treści pod spodem. */
+:global([data-ruch]) .gora {
+  view-transition-name: naglowek;
+}
+
+/* Zdjęcie ekranu do przejścia nie ma rozmycia, więc na ten moment tło jest pełne. */
+:global([data-ruch]) .gora::before {
+  background: var(--kolor-tlo-ekran);
+}
+
+.gora::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-bottom: 1px solid var(--kolor-linia);
+  background: var(--kolor-tlo-naglowek);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+  opacity: 0;
+  transition: opacity var(--ruch-szybki);
+}
+
+.gora[data-szklo]::before,
+.gora[data-zwiniety] .malyTytul {
+  opacity: 1;
+}
+
+.malyTytul {
+  overflow: hidden;
+  font: var(--typografia-naglowek);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity var(--ruch-szybki), transform var(--ruch-ekran) var(--krzywa-ekran);
+}
+
+.gora[data-zwiniety] .malyTytul {
+  transform: none;
+}
+
+.okragly {
+  display: grid;
+  place-items: center;
+  width: var(--wymiar-dotyk);
+  height: var(--wymiar-dotyk);
+  border-radius: var(--zaokraglenie-pelne);
+  background: var(--kolor-tlo-pasek);
+  box-shadow: 0 0 0 1px var(--kolor-linia);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+  transition: transform var(--ruch-szybki), background-color var(--ruch-szybki), box-shadow var(--ruch-szybki);
+}
+
+/* Gdy nagłówek ma tło, szkło jest już pod spodem, więc przycisk go nie powtarza. */
+.gora[data-szklo] .okragly {
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.okragly:active {
+  transform: scale(0.92);
+}
+
+.okragly:focus-visible {
+  border-radius: var(--zaokraglenie-pelne);
+}
+
+.pelne {
+  color: var(--kolor-akcent-podstawowy);
+}
+
+.tresc {
+  padding: 0 max(var(--odstep-xl), env(safe-area-inset-right))
+    calc(env(safe-area-inset-bottom) + var(--wymiar-pasek-zakladek) + var(--odstep-xl))
+    max(var(--odstep-xl), env(safe-area-inset-left));
+}
+
+/* Rysunek sięga brzegów kolumny i wchodzi pod przycisk wstecz. */
+.obraz {
+  margin: calc(-1 * (env(safe-area-inset-top) + var(--wymiar-dotyk) + 2 * var(--odstep-s)))
+    calc(-1 * max(var(--odstep-xl), env(safe-area-inset-right))) var(--odstep-xl)
+    calc(-1 * max(var(--odstep-xl), env(safe-area-inset-left)));
+}
+
+.tytulowy {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--odstep-s);
+  margin-bottom: var(--odstep-xl);
+}
+
+/* Serce stoi równo z prawym brzegiem treści, choć jego pole dotyku jest większe. */
+.tytulowy > button {
+  margin-right: -11px;
+}
+
+/* Na zakładce po lewej nie ma przycisku, więc tytuł wsuwa się obok serca. */
+.zakladkowy {
+  margin-top: -40px;
+  padding-right: calc(var(--wymiar-dotyk) + var(--odstep-s));
+}
+
+.tytuly {
+  min-width: 0;
+}
+
+.nadtytul {
+  font: var(--typografia-pomocniczy);
+  color: var(--kolor-tekst-drugi);
+}
+
+.tytul {
+  font: var(--typografia-duzy-tytul);
+  /* Jak w iOS duży tytuł rośnie mniej niż reszta, żeby najdłuższe słowo mieściło się w wierszu. */
+  font-size: min(2rem, 9.6vw);
+  letter-spacing: var(--typografia-duzy-tytul-swiatlo);
+  text-wrap: balance;
+  hyphens: auto;
+}
+
+.wglab {
+  animation: wglab var(--ruch-ekran) var(--krzywa-ekran);
+}
+
+.wstecz {
+  animation: wstecz var(--ruch-ekran) var(--krzywa-ekran);
+}
+
+.zakladka {
+  animation: pojawienie var(--ruch-szybki) ease-out;
+}
+
+@keyframes wglab {
+  from {
+    opacity: 0;
+    transform: translateX(56px);
+  }
+}
+
+@keyframes wstecz {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+}
+
+@keyframes pojawienie {
+  from {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,44 @@
+.miejsce {
+  position: fixed;
+  z-index: 30;
+  inset-inline: 0;
+  bottom: calc(env(safe-area-inset-bottom) + var(--wymiar-pasek-zakladek) + var(--odstep-xl));
+  display: flex;
+  justify-content: center;
+  padding-inline: var(--odstep-l);
+  pointer-events: none;
+}
+
+.dymek {
+  display: flex;
+  align-items: center;
+  min-height: var(--wymiar-dotyk);
+  padding-inline: var(--odstep-l);
+  border-radius: var(--zaokraglenie-arkusz);
+  background: var(--kolor-nocna-tlo);
+  color: var(--kolor-nocna-tekst);
+  font: var(--typografia-pomocniczy);
+  pointer-events: auto;
+  animation: wejscie var(--ruch-ekran) var(--krzywa-ekran);
+}
+
+.akcja {
+  min-height: var(--wymiar-dotyk);
+  margin-right: calc(-1 * var(--odstep-s));
+  padding-inline: var(--odstep-m) var(--odstep-s);
+  color: var(--kolor-akcent-na-ciemnym);
+  font: inherit;
+  font-weight: 600;
+}
+
+.akcja:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -4px;
+}
+
+@keyframes wejscie {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}

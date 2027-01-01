@@ -1,0 +1,83 @@
+/* Tekst karty wyróżnionej na zakładce. */
+.kartaTytul {
+  font: var(--typografia-tytul);
+  letter-spacing: var(--typografia-tytul-swiatlo);
+  text-wrap: balance;
+}
+
+.kartaOpis {
+  margin-top: var(--odstep-xs);
+  color: var(--ton-drugi);
+  font: var(--typografia-pomocniczy);
+  text-wrap: pretty;
+}
+
+.kartaDane {
+  margin-top: auto;
+  padding-top: var(--odstep-m);
+  color: var(--ton-drugi);
+  font: var(--typografia-pomocniczy);
+  font-variant-numeric: tabular-nums;
+}
+
+.kartaDane strong {
+  display: block;
+  color: var(--ton-tekst);
+  font: var(--typografia-naglowek);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cała karta jest jednym odnośnikiem. */
+.kartaOdnosnik::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: var(--zaokraglenie-karta);
+}
+
+.kartaOdnosnik:focus-visible {
+  outline: none;
+}
+
+.kartaOdnosnik:focus-visible::after {
+  outline: 3px solid var(--ton-tekst);
+  outline-offset: -6px;
+}
+
+.opis {
+  text-wrap: pretty;
+}
+
+.drobny {
+  margin-top: var(--odstep-l);
+  color: var(--kolor-tekst-drugi);
+  font: var(--typografia-pomocniczy);
+  text-wrap: pretty;
+}
+
+/* Scena od brzegu do brzegu nad tytułem. */
+.scena {
+  display: grid;
+  place-items: center;
+  height: clamp(220px, 38svh, 320px);
+  padding-top: var(--odstep-xl);
+  overflow: hidden;
+}
+
+.ceglana {
+  background: var(--kolor-ceglana-tlo);
+}
+
+.nocna {
+  background: var(--kolor-nocna-tlo);
+}
+
+.polna {
+  background: var(--kolor-ilustracja-tlo-pole);
+}
+
+.rysunekSceny {
+  width: 208px;
+  height: 208px;
+}

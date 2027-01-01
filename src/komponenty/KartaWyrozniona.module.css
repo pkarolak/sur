@@ -1,0 +1,51 @@
+.karta {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  overflow: hidden;
+  border-radius: var(--zaokraglenie-karta);
+  background: var(--ton-tlo);
+  color: var(--ton-tekst);
+  transition: transform var(--ruch-szybki);
+}
+
+.karta:has(a:active) {
+  transform: scale(0.985);
+}
+
+.ceglana {
+  --ton-tlo: var(--kolor-ceglana-tlo);
+  --ton-tekst: var(--kolor-ceglana-tekst);
+  --ton-drugi: var(--kolor-ceglana-drugi);
+}
+
+.zielona {
+  --ton-tlo: var(--kolor-zielona-tlo);
+  --ton-tekst: var(--kolor-zielona-tekst);
+  --ton-drugi: var(--kolor-zielona-drugi);
+}
+
+.nocna {
+  --ton-tlo: var(--kolor-nocna-tlo);
+  --ton-tekst: var(--kolor-nocna-tekst);
+  --ton-drugi: var(--kolor-nocna-drugi);
+}
+
+.tresc {
+  flex: 1 1 10rem;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 148px;
+  padding: var(--odstep-l) 0 var(--odstep-l) var(--odstep-l);
+}
+
+.rysunek {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 136px;
+  margin-left: auto;
+  background: var(--ton-tlo);
+}

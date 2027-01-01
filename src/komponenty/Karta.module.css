@@ -1,0 +1,125 @@
+.lista {
+  border-top: 1px solid var(--kolor-linia);
+}
+
+.lista > li {
+  position: relative;
+  border-bottom: 1px solid var(--kolor-linia);
+}
+
+.lista > li:last-child {
+  border-bottom: 0;
+}
+
+.sekcja {
+  margin-top: var(--odstep-xxl);
+}
+
+.podsekcja {
+  margin-top: var(--odstep-xl);
+}
+
+.naglowek {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--odstep-xs) var(--odstep-m);
+  margin-bottom: var(--odstep-m);
+}
+
+.podsekcja .naglowek {
+  margin-bottom: var(--odstep-s);
+}
+
+.tytul {
+  font: var(--typografia-tytul);
+  letter-spacing: var(--typografia-tytul-swiatlo);
+}
+
+.podtytul {
+  color: var(--kolor-tekst-drugi);
+  font: var(--typografia-pomocniczy);
+  font-weight: 600;
+}
+
+.obok {
+  font: var(--typografia-pomocniczy);
+  color: var(--kolor-tekst-drugi);
+}
+
+/* Wciśnięty wiersz lekko się cofa, a jego tło sięga brzegów kolumny. */
+.wiersz {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--odstep-xs) var(--odstep-m);
+  min-height: 60px;
+  padding-block: var(--odstep-m);
+  transition: transform var(--ruch-szybki);
+}
+
+.wiersz::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(-1 * var(--odstep-m));
+  border-radius: var(--zaokraglenie-karta);
+  background: var(--kolor-tlo-zaglebienie);
+  opacity: 0;
+  transition: opacity var(--ruch-szybki);
+}
+
+.wiersz:active {
+  transform: scale(0.985);
+}
+
+.wiersz:active::before {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .wiersz:hover .nazwa {
+    color: var(--kolor-akcent-podstawowy);
+  }
+}
+
+.srodek {
+  flex: 1 1 7rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.nazwa {
+  font: var(--typografia-naglowek);
+  font-variant-numeric: tabular-nums;
+  transition: color var(--ruch-szybki);
+}
+
+.opis {
+  font: var(--typografia-pomocniczy);
+  color: var(--kolor-tekst-drugi);
+}
+
+.prawa {
+  margin-left: auto;
+  color: var(--kolor-tekst-drugi);
+  font: var(--typografia-pomocniczy);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.prawa strong {
+  color: var(--kolor-tekst-glowny);
+  font: var(--typografia-naglowek);
+  font-variant-numeric: tabular-nums;
+}
+
+.strzalka {
+  color: var(--kolor-ilustracja-papier-cien);
+}

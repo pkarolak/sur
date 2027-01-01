@@ -1,0 +1,101 @@
+.wiersz {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--odstep-xs) var(--odstep-m);
+  min-height: 60px;
+  padding-block: var(--odstep-m);
+  transition: transform var(--ruch-szybki);
+}
+
+.wiersz::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(-1 * var(--odstep-m));
+  border-radius: var(--zaokraglenie-karta);
+  background: var(--kolor-tlo-zaglebienie);
+  opacity: 0;
+  transition: opacity var(--ruch-szybki);
+}
+
+.wiersz:has(.odnosnik:active) {
+  transform: scale(0.985);
+}
+
+.wiersz:has(.odnosnik:active)::before {
+  opacity: 1;
+}
+
+/* Serce trzyma się prawego brzegu, także gdy dane spadną pod nazwę. Jego pole dotyku jest większe niż znak. */
+.wiersz:has(> button),
+.miejsceNaSerce {
+  padding-right: calc(22px + var(--odstep-m));
+}
+
+.wiersz > button {
+  position: absolute;
+  top: calc(50% - var(--wymiar-dotyk) / 2);
+  right: -11px;
+}
+
+.srodek {
+  flex: 1 1 5rem;
+  min-width: 0;
+}
+
+.nazwa {
+  font: var(--typografia-naglowek);
+  text-wrap: pretty;
+}
+
+.odnosnik {
+  transition: color var(--ruch-szybki);
+}
+
+.odnosnik::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.odnosnik:focus-visible {
+  outline: none;
+}
+
+.odnosnik:focus-visible::after {
+  border-radius: var(--zaokraglenie-etykieta);
+  outline: 3px solid var(--kolor-akcent-podstawowy);
+}
+
+@media (hover: hover) {
+  .odnosnik:hover {
+    color: var(--kolor-akcent-podstawowy);
+  }
+}
+
+.opis {
+  margin-top: 2px;
+  color: var(--kolor-tekst-drugi);
+  font: var(--typografia-pomocniczy);
+  text-wrap: pretty;
+}
+
+/* Dane trzymają się prawej strony, także gdy przy dużym tekście spadną pod nazwę. */
+.prawa {
+  margin-left: auto;
+  text-align: right;
+}
+
+.cena {
+  font: var(--typografia-naglowek);
+  font-variant-numeric: tabular-nums;
+}
+
+.uwaga {
+  color: var(--kolor-tekst-drugi);
+  font: var(--typografia-pomocniczy);
+  font-variant-numeric: tabular-nums;
+}

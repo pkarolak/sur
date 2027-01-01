@@ -1,0 +1,36 @@
+.plyta {
+  width: 220px;
+  height: 220px;
+}
+
+.dj {
+  display: flex;
+  align-items: center;
+  gap: var(--odstep-m);
+}
+
+.dj > button {
+  margin-right: -11px;
+}
+
+.opis {
+  flex: 1;
+  min-width: 0;
+  padding-block: 14px;
+}
+
+.opis h3 {
+  font: var(--typografia-naglowek);
+}
+
+.opis p {
+  margin-top: 2px;
+  color: var(--kolor-tekst-drugi);
+  font: var(--typografia-pomocniczy);
+  text-wrap: pretty;
+}
+
+.odwolane {
+  color: var(--kolor-akcent-podstawowy);
+  font: var(--typografia-naglowek);
+}

@@ -1,0 +1,13 @@
+.obraz {
+  display: block;
+  overflow: visible;
+}
+
+.dodatek {
+  opacity: 0;
+  transition: opacity var(--ruch-odsloniecie) ease-out;
+}
+
+.dodatek[data-jest] {
+  opacity: 1;
+}

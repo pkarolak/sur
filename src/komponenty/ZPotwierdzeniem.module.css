@@ -1,0 +1,28 @@
+.dzialanie {
+  margin-top: var(--odstep-xl);
+}
+
+.potwierdzenie {
+  display: flex;
+  gap: var(--odstep-m);
+  padding: var(--odstep-l);
+  border-radius: var(--zaokraglenie-karta);
+  background: var(--kolor-stan-dostepny-tlo);
+  animation: wejscie var(--ruch-ekran) var(--krzywa-ekran);
+  scroll-margin-bottom: 7rem;
+}
+
+.potwierdzenie svg {
+  color: var(--kolor-stan-dostepny);
+}
+
+.tytul {
+  font: var(--typografia-naglowek);
+}
+
+@keyframes wejscie {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}

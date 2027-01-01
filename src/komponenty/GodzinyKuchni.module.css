@@ -1,0 +1,66 @@
+.godziny {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--odstep-m);
+  min-height: 52px;
+  padding-block: var(--odstep-s);
+  border-block: 1px solid var(--kolor-linia);
+}
+
+.wiersz {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--odstep-s);
+}
+
+.podpis {
+  color: var(--kolor-tekst-drugi);
+  font: var(--typografia-pomocniczy);
+}
+
+.zakres {
+  font: var(--typografia-naglowek);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Widoczna pigułka jest niska, a pole dotyku ma 44 pt. */
+.status {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  margin-block: 3px;
+  padding-inline: var(--odstep-m) 10px;
+  border-radius: var(--zaokraglenie-pelne);
+  background: var(--kolor-akcent-tlo);
+  color: var(--kolor-akcent-podstawowy);
+  font: var(--typografia-pomocniczy);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: transform var(--ruch-szybki);
+}
+
+.status::after {
+  content: "";
+  position: absolute;
+  inset: -7px 0;
+}
+
+.status:active {
+  transform: scale(0.96);
+}
+
+.status:focus-visible {
+  border-radius: var(--zaokraglenie-pelne);
+}
+
+.szczegoly {
+  padding-bottom: var(--odstep-m);
+  color: var(--kolor-tekst-drugi);
+  font: var(--typografia-pomocniczy);
+  text-wrap: pretty;
+}
