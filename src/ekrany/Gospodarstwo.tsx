@@ -5,7 +5,7 @@ import { KartaWyrozniona } from "@/komponenty/KartaWyrozniona";
 import { Ksztalt, Rysunek } from "@/komponenty/Rysunek";
 import { Serduszko } from "@/komponenty/Serduszko";
 import { Stan } from "@/komponenty/Stan";
-import p from "@/komponenty/WierszProduktu.module.css";
+import p from "@/komponenty/WierszWpisu.module.css";
 import { Odnosnik } from "@/nawigacja/Odnosnik";
 import { t } from "@/typografia";
 import s from "./Gospodarstwo.module.css";

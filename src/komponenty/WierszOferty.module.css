@@ -38,6 +38,9 @@
 
 .wiersz > :first-child {
   grid-area: zdjecie;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--zaokraglenie-etykieta);
 }
 
 .nazwa {
@@ -104,6 +107,10 @@
 .wyprzedane .cena {
   color: var(--kolor-tekst-drugi);
   text-decoration: line-through;
+}
+
+.brak .cena {
+  color: var(--kolor-tekst-drugi);
 }
 
 /* Przy bardzo dużym tekście zdjęcie ma własny rząd, a nazwa z ceną dalej stoją na jednej linii pisma. */

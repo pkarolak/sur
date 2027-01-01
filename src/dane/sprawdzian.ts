@@ -59,6 +59,7 @@ export function sprawdzZbior(zbior: Zbior): string[] {
   for (const u of zbior.uprawy) wskazuje(`uprawy/${u.id}`, "rosliny", [u.roslina]);
   for (const w of zbior.wydarzenia) wskazuje(`wydarzenia/${w.id}`, "rosliny", w.rosliny);
   for (const p of zbior.produkty) wskazuje(`produkty/${p.id}`, "rosliny", p.roslina ? [p.roslina] : []);
+  for (const p of zbior.produkty) if (!(p.cena > 0)) bledy.push(`produkty/${p.id}: brak ceny`);
   const sprawdzPorcje = (gdzie: string, { cena, wielkosc, druga }: Cennik) => {
     if (druga && (cena === undefined || ![wielkosc, druga.wielkosc].every((w) => /^\d+ ml$/.test(w ?? "")))) bledy.push(`${gdzie}: dwie ceny bez wielkości w ml albo bez pierwszej ceny`);
   };

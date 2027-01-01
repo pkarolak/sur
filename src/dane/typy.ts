@@ -61,9 +61,10 @@ export interface Produkt extends Wpis {
   forma: Forma;
   opis?: string;
   grupa: GrupaProduktu;
-  cena?: number;
+  cena: number;
+  /** Za co jest cena, jednym słowem, np. „pęczek”. */
+  jednostka: string;
   dostepny: boolean;
-  uwaga?: string;
   roslina?: Id;
 }
 
@@ -118,7 +119,7 @@ export interface Przepis extends Wpis {
 }
 
 export type StanPublikacji = "szkic" | "opublikowana";
-/** LIMIT to mała liczba porcji, także wtedy, gdy zostały ostatnie. */
+/** LIMIT to mała liczba porcji albo sztuk, także wtedy, gdy zostały ostatnie. */
 export type Oznaczenie = "LIMIT" | "NOWOŚĆ";
 
 export interface PozycjaKarty extends Cennik {
@@ -176,7 +177,8 @@ export interface ListaWypiekow extends Wpis {
   data: DzienWpisu;
   stan: StanPublikacji;
   ostatniaZmiana: Godzina;
-  wypieki: { produkt: Id; uwaga?: string }[];
+  /** `uwaga` to godzina, np. „od 10:00”. */
+  wypieki: { produkt: Id; oznaczenie?: Oznaczenie; uwaga?: string }[];
 }
 
 export interface GodzinyPublikacji {

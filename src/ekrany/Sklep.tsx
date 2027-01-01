@@ -58,7 +58,7 @@ function Widok({ stan }: { stan: Stan }) {
           <Sekcja tytul="Dziś z pieca" obok={pelnaData(dzis.data)}>
             <Lista>
               {dzis.wypieki.map((x) => (
-                <WierszProduktu key={x.produkt.id} produkt={x.produkt} uwaga={x.uwaga} />
+                <li key={x.produkt.id}><WierszProduktu produkt={x.produkt} wypiek={x} /></li>
               ))}
             </Lista>
           </Sekcja>
@@ -69,7 +69,7 @@ function Widok({ stan }: { stan: Stan }) {
         <Sekcja tytul="Jutro z pieca" obok={pelnaData(jutro.data)}>
           <Lista>
             {jutro.wypieki.map((x) => (
-              <WierszProduktu key={x.produkt.id} produkt={x.produkt} uwaga={x.uwaga} zeStanem={false} />
+              <li key={x.produkt.id}><WierszProduktu produkt={x.produkt} wypiek={x} zeStanem={false} /></li>
             ))}
           </Lista>
         </Sekcja>
@@ -79,7 +79,7 @@ function Widok({ stan }: { stan: Stan }) {
         <Sekcja key={g.grupa} tytul={g.nazwa}>
           <Lista>
             {g.produkty.map((p) => (
-              <WierszProduktu key={p.id} produkt={p} uwaga={zamkniete ? undefined : p.uwaga} zeStanem={!zamkniete} />
+              <li key={p.id}><WierszProduktu produkt={p} zeStanem={!zamkniete} /></li>
             ))}
           </Lista>
         </Sekcja>

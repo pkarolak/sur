@@ -30,7 +30,7 @@ export function Danie({ id }: { id: Id }) {
     <Ekran
       tytul={t(danie.nazwa)}
       nadtytul={grupa}
-      podTytulem={<Etykiety danie={danie} pozycja={pozycja} />}
+      podTytulem={<Etykiety oznaczenie={pozycja?.stan === "jest" ? pozycja.oznaczenie : undefined} cechy={danie.cechy} />}
       karta="restauracja"
       obraz={danie.zdjecie && <ZdjecieDania danie={danie} duze />}
       serce={<Serduszko naSzkle typ="danie" id={danie.id} nazwa={danie.nazwa} />}

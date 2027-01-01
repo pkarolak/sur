@@ -1,32 +1,32 @@
-import { slowoDostepny, type Produkt } from "@/dane";
-import { Odnosnik } from "@/nawigacja/Odnosnik";
-import { t, zloty } from "@/typografia";
+import type { Produkt, WypiekWidok } from "@/dane";
+import { Etykiety } from "./Etykiety";
 import { Rysunek } from "./Rysunek";
 import { Serduszko } from "./Serduszko";
-import { Stan } from "./Stan";
-import s from "./WierszProduktu.module.css";
+import { WierszOferty } from "./WierszOferty";
 
-/** Uwaga, np. „od 10:00”, zastępuje słowo o dostępności. Na liście na jutro stanu nie ma, zostaje sama uwaga. */
-export const WierszProduktu = ({ produkt, uwaga, zeStanem = true }: { produkt: Produkt; uwaga?: string; zeStanem?: boolean }) => (
-  <li className={s.wiersz}>
-    <Rysunek wpis={produkt.id} przygaszony={zeStanem && !produkt.dostepny} />
-    <div className={s.srodek}>
-      <p className={s.nazwa}>
-        <Odnosnik href={`/sklep/${produkt.id}`} className={s.odnosnik}>{t(produkt.nazwa)}</Odnosnik>
-      </p>
-      {produkt.opis && <p className={s.opis}>{t(produkt.opis)}</p>}
-    </div>
-    <div className={s.prawa}>
-      {produkt.cena !== undefined && <p className={s.cena}>{zloty(produkt.cena)}</p>}
-      {zeStanem ? (
-        <Stan jest={produkt.dostepny}>
-          {uwaga && <span className="tylko-czytnik">{`${slowoDostepny(produkt)}, `}</span>}
-          {uwaga ?? slowoDostepny(produkt)}
-        </Stan>
-      ) : (
-        uwaga && <p className={s.uwaga}>{uwaga}</p>
-      )}
-    </div>
-    <Serduszko typ="produkt" id={produkt.id} nazwa={produkt.nazwa} />
-  </li>
-);
+/**
+ * Pod nazwą stoi jedna rzecz: „brak” albo LIMIT, potem godzina, potem jednostka. Reszta jest na stronie produktu.
+ * Na liście na jutro i w dzień wolny (`zeStanem={false}`) dzisiejszy brak nic nie znaczy.
+ */
+export function WierszProduktu({ produkt, wypiek, notatka, zeStanem = true }: {
+  produkt: Produkt;
+  wypiek?: Omit<WypiekWidok, "produkt">;
+  /** Ważniejsza od reszty, np. „sklep zamknięty” w Ulubionych. */
+  notatka?: string;
+  zeStanem?: boolean;
+}) {
+  const brak = zeStanem && !produkt.dostepny;
+  const oznaczenie = brak || notatka ? undefined : wypiek?.oznaczenie;
+  return (
+    <WierszOferty
+      href={`/sklep/${produkt.id}`}
+      obraz={<Rysunek wpis={produkt.id} przygaszony={brak} />}
+      nazwa={produkt.nazwa}
+      etykiety={oznaczenie && <Etykiety oznaczenie={oznaczenie} />}
+      dopisek={notatka ?? (brak ? "brak" : oznaczenie ? undefined : (wypiek?.uwaga ?? produkt.jednostka))}
+      cena={produkt.cena}
+      serce={<Serduszko typ="produkt" id={produkt.id} nazwa={produkt.nazwa} />}
+      nieMa={brak ? "brak" : undefined}
+    />
+  );
+}

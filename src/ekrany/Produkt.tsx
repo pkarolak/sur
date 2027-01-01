@@ -2,6 +2,7 @@
 
 import { dane, dzienMiesiac, slowoDostepny, slowoUprawy, wielka, wzglednie, type Id } from "@/dane";
 import { Ekran } from "@/komponenty/Ekran";
+import { Etykiety } from "@/komponenty/Etykiety";
 import { Fakty } from "@/komponenty/Fakty";
 import { Lista, Sekcja, WierszOdnosnik } from "@/komponenty/Karta";
 import { Rysunek } from "@/komponenty/Rysunek";
@@ -18,12 +19,13 @@ export function Produkt({ id }: { id: Id }) {
   const uprawa = powiazana?.uprawa;
   const przedZbiorem = Boolean(uprawa?.zbior && uprawa.zbior > dane.dzis);
   const zamkniete = dane.czyZamkniete("sklep");
-  const uwaga = dane.uwagaProduktu(produkt);
+  const wypiek = dane.dzisiejszyWypiek(id);
 
   return (
     <Ekran
       tytul={produkt.nazwa}
       nadtytul={GRUPY[produkt.grupa]}
+      podTytulem={!zamkniete && produkt.dostepny && wypiek?.oznaczenie && <Etykiety oznaczenie={wypiek.oznaczenie} />}
       karta="sklep"
       obraz={<Rysunek wpis={produkt.id} duzy />}
       serce={<Serduszko naSzkle typ="produkt" id={produkt.id} nazwa={produkt.nazwa} />}
@@ -34,9 +36,9 @@ export function Produkt({ id }: { id: Id }) {
           {
             nazwa: "Dziś",
             wartosc: zamkniete ? "sklep zamknięty" : <Stan jest={produkt.dostepny}>{slowoDostepny(produkt)}</Stan>,
-            dopisek: !zamkniete && uwaga,
+            dopisek: !zamkniete && wypiek?.uwaga,
           },
-          { nazwa: "Cena", wartosc: produkt.cena !== undefined && zloty(produkt.cena) },
+          { nazwa: "Cena", wartosc: zloty(produkt.cena), dopisek: produkt.jednostka },
           {
             nazwa: przedZbiorem ? "Najbliższy zbiór" : "Ostatni zbiór",
             wartosc: uprawa?.zbior && dzienMiesiac(uprawa.zbior),

@@ -49,7 +49,7 @@ export function Przypis({ stany, dopisek = "dane przykładowe" }: { stany?: Wybo
           <p>{t("Adres, telefon, godziny kuchni, sobotnie milongi i wejście za 25 zł, imiona zespołu i DJ-ów. Nazwy dań i ich zdjęcia, oprócz dwóch zup.")}</p>
           <h3 className={s.podtytul}>Przykładowe</h3>
           <p>{t("Zestaw dań na dziś i jutro, wstęp do karty wzorowany na wpisie Południa, przerwa w kuchni, wypieki, stany w sklepie, uprawy, przepis i to, kto gra w którą sobotę.")}</p>
-          <p>{t("Ceny dań są z wpisów Południa z różnych dni. Dorsz, ryba w tom-yum, szparagi, placki z cukinii, leniwe i knedle mają ceny podobnych dań.")}</p>
+          <p>{t("Ceny dań są z wpisów Południa z różnych dni. Dorsz, ryba w tom-yum, szparagi, placki z cukinii, leniwe i knedle mają ceny podobnych dań. W sklepie prawdziwa jest tylko cena Tytki dobroci z pola.")}</p>
           <p>{t("Składy, alergeny i zdjęcia obu zup też są przykładowe.")}</p>
           <h3 className={s.podtytul}>Propozycje</h3>
           <p>{t("Tytka na piątek, karnet milongowy i klub. Ceny i zasady zatwierdza właściciel.")}</p>

@@ -2,7 +2,7 @@ import {
   dodajDni, dzienMiesiac, dzienTygodnia, naDate, najblizszy, nazwaDnia, roznicaDni, wielka,
 } from "./daty";
 import type {
-  Alergen, Cennik, DataIso, Danie, Dj, Forma, Godzina, GrupaDania, GrupaProduktu, Id, KartaDnia, Miejsce, Osoba, Paczka,
+  Alergen, Cennik, DataIso, Danie, Dj, Forma, Godzina, GrupaDania, GrupaProduktu, Id, KartaDnia, Miejsce, Osoba, Oznaczenie, Paczka,
   PozycjaKarty, Produkt, Przedzial, Przepis, Roslina, StanUprawy, TrybMaili, TypUlubionego,
   WydarzenieGospodarstwa, Zakres, Zbior,
 } from "./typy";
@@ -34,6 +34,7 @@ export interface DanieWidok {
 
 export interface WypiekWidok {
   produkt: Produkt;
+  oznaczenie?: Oznaczenie;
   uwaga?: string;
 }
 
@@ -209,7 +210,7 @@ export function utworzWarstwe(zbior: Zbior, dzis: DataIso) {
     return {
       data: data(lista.data),
       ostatniaZmiana: lista.ostatniaZmiana,
-      wypieki: lista.wypieki.map((w) => ({ produkt: znajdz(zbior.produkty, w.produkt), uwaga: w.uwaga })),
+      wypieki: lista.wypieki.map((w) => ({ ...w, produkt: znajdz(zbior.produkty, w.produkt) })),
     };
   }
 
@@ -219,8 +220,8 @@ export function utworzWarstwe(zbior: Zbior, dzis: DataIso) {
   const pobierzGrupyProduktow = () =>
     GRUPY_PRODUKTOW.map((g) => ({ ...g, produkty: zbior.produkty.filter((p) => p.grupa === g.grupa) }));
 
-  const uwagaProduktu = (p: Produkt): string | undefined =>
-    pobierzWypieki("dzis")?.wypieki.find((w) => w.produkt.id === p.id)?.uwaga ?? p.uwaga;
+  /** Wpis na dzisiejszej liście wypieków, jeśli produkt na niej jest. */
+  const dzisiejszyWypiek = (id: Id) => pobierzWypieki("dzis")?.wypieki.find((w) => w.produkt.id === id);
 
   const uprawaRosliny = (id: Id): UprawaWidok | null => {
     const u = zbior.uprawy.find((w) => w.roslina === id);
@@ -448,7 +449,7 @@ export function utworzWarstwe(zbior: Zbior, dzis: DataIso) {
     pobierzProdukt,
     pobierzProdukty,
     pobierzGrupyProduktow,
-    uwagaProduktu,
+    dzisiejszyWypiek,
     pobierzUprawy,
     uprawaRosliny,
     pobierzRosline,

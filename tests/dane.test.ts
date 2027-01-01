@@ -175,6 +175,13 @@ describe("gospodarstwo i sklep", () => {
     expect(warstwa({ uprawy }).pobierzProdukt("rukola-peczek")?.dostepny).toBe(false);
   });
 
+  it("każdy produkt ma cenę, a tytka na piątek kosztuje tyle, co jej zawartość", () => {
+    const paczka = warstwa().pobierzPaczke();
+    expect(paczka.zawarte.reduce((suma, p) => suma + p.cena, 0) * paczka.liczbaOdbiorow).toBe(paczka.cena);
+    const produkty = zbiorPrzykladowy.produkty.map((p, i) => (i === 0 ? { ...p, cena: 0 } : p));
+    expect(sprawdzZbior({ ...zbiorPrzykladowy, produkty })).toEqual(["produkty/chleb-poludniowy: brak ceny"]);
+  });
+
   it("odbiory tytki zaczynają się w pierwszy piątek po dniu pokazu", () => {
     expect(warstwa().pobierzPaczke().odbiory).toEqual(["2027-01-08", "2027-01-15", "2027-01-22", "2027-01-29"]);
     expect(warstwa({}, "2027-01-08").pobierzPaczke().odbiory[0]).toBe("2027-01-15");

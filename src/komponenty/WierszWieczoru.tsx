@@ -2,7 +2,7 @@ import { miesiacKrotko, nazwaDnia, numerDnia, type WieczorWidok } from "@/dane";
 import { Odnosnik } from "@/nawigacja/Odnosnik";
 import { t, zloty } from "@/typografia";
 import { Serduszko } from "./Serduszko";
-import p from "./WierszProduktu.module.css";
+import p from "./WierszWpisu.module.css";
 import s from "./WierszWieczoru.module.css";
 
 /** Sobota na liście milong. Odwołana zostaje na swoim miejscu, a zamiast ceny ma słowo „odwołane”. */

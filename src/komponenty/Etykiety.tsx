@@ -1,5 +1,5 @@
 import { LeafIcon } from "@phosphor-icons/react/dist/ssr";
-import type { CechaDania, Danie, Oznaczenie, PozycjaWidok } from "@/dane";
+import type { CechaDania, Oznaczenie } from "@/dane";
 import s from "./Etykiety.module.css";
 
 /** Wielkimi literami, tak jak we wpisach Południa. */
@@ -14,10 +14,9 @@ const CECHY: Record<CechaDania, { tekst: string; ton: string; lisc?: boolean }> 
   ostre: { tekst: "OSTRE", ton: s.zwykla },
 };
 
-/** Oznaczenie z karty dnia i cechy dania, wszędzie tak samo. */
-export function Etykiety({ danie, pozycja }: { danie: Danie; pozycja?: PozycjaWidok }) {
-  const oznaczenie = pozycja?.stan === "jest" && pozycja.oznaczenie;
-  const lista = [...(oznaczenie ? [OZNACZENIA[oznaczenie]] : []), ...danie.cechy.map((c) => CECHY[c])];
+/** Oznaczenie dnia i cechy dania, wszędzie tak samo. */
+export function Etykiety({ oznaczenie, cechy = [] }: { oznaczenie?: Oznaczenie; cechy?: CechaDania[] }) {
+  const lista = [...(oznaczenie ? [OZNACZENIA[oznaczenie]] : []), ...cechy.map((c) => CECHY[c])];
   if (!lista.length) return null;
   return (
     <ul className={s.etykiety}>

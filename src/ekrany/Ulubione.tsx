@@ -9,7 +9,8 @@ import { Serduszko } from "@/komponenty/Serduszko";
 import { Stan } from "@/komponenty/Stan";
 import { StanPusty } from "@/komponenty/StanPusty";
 import { WierszDania } from "@/komponenty/WierszDania";
-import p from "@/komponenty/WierszProduktu.module.css";
+import { WierszProduktu } from "@/komponenty/WierszProduktu";
+import p from "@/komponenty/WierszWpisu.module.css";
 import { Odnosnik } from "@/nawigacja/Odnosnik";
 import { t } from "@/typografia";
 import { ustawMaile, useUlubione } from "@/ulubione/stan";
@@ -73,10 +74,18 @@ export function Ulubione() {
           <Lista>
             {g.wpisy.map((u) => {
               const danie = u.typ === "danie" ? dane.pobierzDanie(u.id) : null;
+              const produkt = u.typ === "produkt" ? dane.pobierzProdukt(u.id) : null;
               return (
                 <li key={u.id}>
                   {danie ? (
                     <WierszDania danie={danie.danie} pozycja={danie.dzis ?? danie.jutro} notatka={wKarcie(danie)} />
+                  ) : produkt ? (
+                    <WierszProduktu
+                      produkt={produkt}
+                      wypiek={dane.dzisiejszyWypiek(u.id)}
+                      notatka={dane.czyZamkniete("sklep") ? "sklep zamknięty" : undefined}
+                      zeStanem={!dane.czyZamkniete("sklep")}
+                    />
                   ) : (
                     <div className={p.wiersz}>
                       <div className={p.srodek}>

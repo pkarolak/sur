@@ -6,7 +6,7 @@ Nazwy pól są w `src/dane/typy.ts`. Ważny komunikat (`dzien`, `od`, `do`, `tre
 | --- | --- | --- |
 | Restauracja | `/restauracja` | karta dnia: `data`, `stan`, `ostatniaZmiana`, `wstep`, `zNaszychUpraw`; pozycja: `cena`, `wielkosc`, `druga`, `oznaczenie`, `odGodziny`, `stan`; danie: `nazwa`, `zdjecie`, `grupa`, `cechy`, `rosliny`; godziny kuchni; godzina publikacji karty |
 | Danie | `/restauracja/[danie]` | danie: `nazwa`, `zdjecie`, `skladniki`, `alergeny`, `cechy`, `cena`, `rosliny`; pozycja w karcie na dziś i jutro: `cena`, `wielkosc`, `druga`, `oznaczenie`, `odGodziny`, `stan` |
-| Sklep | `/sklep` | produkt: `nazwa`, `opis`, `grupa`, `cena`, `dostepny`, `uwaga`; lista wypieków: `data`, `stan`, `ostatniaZmiana`, `wypieki`; paczka: `nazwa`, `zawartosc`, `cena`, `przyklad`; godziny sklepu: `wyjatki` |
+| Sklep | `/sklep` | produkt: `nazwa`, `opis`, `grupa`, `cena`, `jednostka`, `dostepny`; lista wypieków: `data`, `stan`, `ostatniaZmiana`, `wypieki` (`oznaczenie`, `uwaga`); paczka: `nazwa`, `zawartosc`, `cena`, `przyklad`; godziny sklepu: `wyjatki` |
 | Produkt | `/sklep/[produkt]` | pola produktu, `roslina`, najbliższy `zbior` uprawy |
 | Tytka na piątek | `/sklep/tytka-na-piatek` | paczka: `cena`, `liczbaOdbiorow`, `dzienOdbioru`, `miejscaRazem`, `miejscaWolne`, `przykladoweImie`, `przyklad`, `produkty` |
 | Gospodarstwo | `/gospodarstwo` | uprawa: `stan`, `ilosc`, `zbior`; roślina: `nazwa`; wydarzenie: `data`, `tytul`, `tresc`, `rosliny` |

@@ -73,6 +73,7 @@ test("prowadzący zmienia porę dnia także z arkusza", async ({ page }) => {
 test("ścieżka rukoli działa w obie strony", async ({ page }) => {
   await page.goto("/sklep");
   await page.getByRole("link", { name: "Rukola" }).click();
+  await tytul(page, "Rukola");
   await expect(page.getByText("brak", { exact: true })).toBeVisible();
   await expect(page.getByText("Najbliższy zbiór")).toBeVisible();
   await page.getByRole("link", { name: /^Rukola/ }).click();
@@ -197,7 +198,7 @@ test("ulubione czterech typów i tryb maili zostają po odświeżeniu", async ({
   await page.goto("/ulubione");
   await page.getByText("Mail, gdy wraca").click();
   await page.reload();
-  for (const stan of [/^dziś i jutro$/, /^dostępny$/, /^rośnie, zbiór/, /^gra /]) await expect(page.getByText(stan)).toBeVisible();
+  for (const stan of [/^dziś i\sjutro$/, /^bochenek$/, /^rośnie, zbiór/, /^gra /]) await expect(page.getByText(stan)).toBeVisible();
   await expect(page.getByRole("radio", { name: "Mail, gdy wraca" })).toBeChecked();
 
   await page.getByRole("button", { name: "Ulubione: Rukola" }).click();
@@ -400,9 +401,12 @@ test("menu nie pokazuje składu, a etykiety są takie same na każdym ekranie", 
 
 const WSZYSTKIE_DANIA = EKRANY.filter((e) => e.startsWith("/restauracja/")).map((e) => e.split("/")[2]);
 
-/** Położenie pól w każdym wierszu dania, liczone od góry wiersza. */
+/** Obraz w wierszu oferty. Karta wyróżniona nie ma serca, więc tu nie wpada. */
+const WIERSZE = "main [data-wspolny]:has(~ button)";
+
+/** Położenie pól w każdym wierszu dania i produktu, liczone od góry wiersza. */
 const siatkaWierszy = (page: Page) =>
-  page.locator('main img[data-wspolny^="danie-"]').evaluateAll((zdjecia) =>
+  page.locator(WIERSZE).evaluateAll((zdjecia) =>
     zdjecia.map((zdjecie) => {
       const wiersz = zdjecie.parentElement!;
       const pole = (e: Element) => e.getBoundingClientRect();
@@ -415,6 +419,7 @@ const siatkaWierszy = (page: Page) =>
       return {
         nazwa: nazwa.textContent!,
         linie: r(pole(nazwa).height / parseFloat(getComputedStyle(nazwa).lineHeight)),
+        obraz: [r(pole(zdjecie).width), r(pole(zdjecie).height)].join(),
         wysokosc: r(pole(wiersz).height),
         cenaPrawy: r(zakres.getBoundingClientRect().right),
         cenaGora: r(pole(cena).top - pole(wiersz).top),
@@ -426,22 +431,26 @@ const siatkaWierszy = (page: Page) =>
     }),
   );
 
+const PRODUKTY = ["chleb-poludniowy", "cynamonki", "chachalki", "rukola-peczek", "tytka-z-pola", "hummus"];
 const wszystkieUlubione = (page: Page) =>
-  page.evaluate((dania) => localStorage.setItem("poludnie.ulubione.v1", JSON.stringify(dania.map((id) => ({ typ: "danie", id })))), WSZYSTKIE_DANIA);
+  page.evaluate(
+    ([dania, produkty]) => localStorage.setItem("poludnie.ulubione.v1", JSON.stringify([...dania.map((id) => ({ typ: "danie", id })), ...produkty.map((id) => ({ typ: "produkt", id }))])),
+    [WSZYSTKIE_DANIA, PRODUKTY],
+  );
 
-test("wiersze dań: cena i serce w jednej linii, równe wysokości i najwyżej dwie linie nazwy", async ({ page }) => {
+test("wiersze dań i produktów: cena i serce w jednej linii, równe wysokości i najwyżej dwie linie nazwy", async ({ page }) => {
   await page.goto("/sklep", { waitUntil: "networkidle" });
   await wszystkieUlubione(page);
   for (const width of [360, 375, 390]) {
     await page.setViewportSize({ width, height: 844 });
     const wiersze = [];
-    for (const [adres, ile] of [["/restauracja?stan=wieczor", 16], ["/ulubione", WSZYSTKIE_DANIA.length]] as const) {
+    for (const [adres, ile] of [["/restauracja?stan=wieczor", 16], ["/sklep?stan=wieczor", 15], ["/ulubione", WSZYSTKIE_DANIA.length + PRODUKTY.length]] as const) {
       await page.goto(adres, { waitUntil: "networkidle" });
-      await expect(page.locator('main img[data-wspolny^="danie-"]')).toHaveCount(ile);
+      await expect(page.locator(WIERSZE)).toHaveCount(ile);
       wiersze.push(...(await siatkaWierszy(page)));
     }
     expect(wiersze.filter((w) => w.linie > 2).map((w) => w.nazwa), `${width}`).toEqual([]);
-    for (const pole of ["wysokosc", "cenaPrawy", "cenaGora", "serceX", "serceY"] as const)
+    for (const pole of ["obraz", "wysokosc", "cenaPrawy", "cenaGora", "serceX", "serceY"] as const)
       expect([...new Set(wiersze.map((w) => w[pole]))], `${pole} przy ${width}`).toHaveLength(1);
     for (const w of wiersze) {
       expect(w.dotyk[0], w.nazwa).toBeGreaterThanOrEqual(44);
@@ -531,4 +540,20 @@ test("LIMIT stoi przy daniu raz", async ({ page }) => {
   await expect(page.locator("#jutro")).toBeVisible();
   const limity = await page.getByRole("main").getByText("LIMIT", { exact: true }).evaluateAll((e) => e.map((x) => x.closest("li[id]")!.id));
   expect(limity).toEqual(["dzis-makaron-carbonara", "dzis-dorsz-w-pesto", "jutro-knedle-ze-sliwkami"]);
+});
+
+test("sklep: pod nazwą stoi jedna rzecz, a brak nie zabiera ceny", async ({ page }) => {
+  await page.goto("/sklep?stan=wieczor", { waitUntil: "networkidle" });
+  const wiersz = (sekcja: string, nazwa: string) =>
+    page.locator("section").filter({ has: page.getByRole("heading", { name: sekcja }) }).getByRole("listitem").filter({ has: page.getByRole("link", { name: nazwa }) }).first();
+  for (const [sekcja, nazwa, tekst] of [
+    ["Dziś z pieca", "Cynamonki", /^Cynamonki\s*LIMIT\s*14\szł$/],
+    ["Dziś z pieca", "Chachałki", /^Chachałki\s*brak\s*9\szł$/],
+    ["Dziś z pieca", "Fokaccia", /^Fokaccia\s*od\s10:00\s*16\szł$/],
+    ["Jutro z pieca", "Chachałki", /^Chachałki\s*od\s9:00\s*9\szł$/],
+    ["Z gospodarstwa", "Rukola", /^Rukola\s*brak\s*7\szł$/],
+  ] as const)
+    await expect(wiersz(sekcja, nazwa), `${sekcja}: ${nazwa}`).toHaveText(tekst);
+  await page.goto("/sklep/cynamonki");
+  await expect(page.getByRole("main")).toContainText(/LIMIT.*14\szł/);
 });
