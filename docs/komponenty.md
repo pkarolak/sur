@@ -30,7 +30,7 @@ Ten opis ma wystarczyć do zbudowania tych samych części w React Native albo F
 - **Przeznaczenie:** mówi, gdzie jest gość. Zamyka kartę, prowadzi wstecz albo do Ulubionych.
 - **Tokeny:** `typografia.duzy-tytul`, `typografia.drobny` (wiersz nad tytułem), `typografia.naglowek` (mały tytuł), `szklo.*`.
 - **Wymiary:** okrągłe przyciski 44, ikona 22.
-- **Stany:** rozwinięty; zwinięty, gdy duży tytuł wyjechał poza ekran. Wtedy między przyciskami pojawia się mały tytuł na własnym szkle.
+- **Stany:** rozwinięty; zwinięty, gdy duży tytuł wyjechał poza ekran. Wtedy między przyciskami pojawia się mały tytuł na własnym szkle. Strona Południe ma zamiast tytułu logo lokalu szerokości 110, a po zwinięciu jego mniejszą wersję. Godziny i stan kuchni stoją pod logo.
 - **Zachowanie:** na zakładce po prawej jest serce Ulubionych. Karta ma po lewej krzyżyk, a po prawej serce wpisu. Ulubione, Klub i inne pełne ekrany mają po lewej „Wstecz”, które wraca tam, skąd gość przyszedł.
 - **Czytnik ekranu:** duży tytuł jest nagłówkiem pierwszego poziomu, mały jest pomijany. Przyciski: „Zamknij”, „Wstecz”, „Ulubione”.
 

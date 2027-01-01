@@ -18,7 +18,7 @@ import { LISTA_POR, PORY, useStanEkranu, type Pora } from "./useStanEkranu";
 import s from "./Poludnie.module.css";
 import w from "./wspolne.module.css";
 
-/** Jedna linia nad tytułem. Przerwa w kuchni dzieli godziny na dwa przedziały. */
+/** Jedna linia pod logo. Przerwa w kuchni dzieli godziny na dwa przedziały. */
 function Dzis({ pora }: { pora: Pora }) {
   const godziny = dane.godzinyDnia("kuchnia", dane.dzis);
   const otwarcie = dane.najblizszeOtwarcie("kuchnia");
@@ -112,7 +112,8 @@ function Widok({ pora }: { pora: Pora }) {
   return (
     <EkranZakladki
       tytul="Południe"
-      nadtytul={<span className={s.dzis}><Dzis pora={pora} /></span>}
+      logo
+      podTytulem={<Dzis pora={pora} />}
       stany={{ aktualny: pora, sciezka: "/", lista: LISTA_POR }}
       kuchniaZamknieta={pora === "zamkniete"}
     >

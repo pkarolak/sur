@@ -1,10 +1,3 @@
-/* Na wąskim telefonie godziny zostają w jednej linii obok serca. */
-@media (max-width: 375px) {
-  .dzis > span {
-    font-size: 0.8125rem;
-  }
-}
-
 /* Główny kafel: jedno duże zdjęcie i dwa mniejsze. */
 .kolaz {
   display: grid;

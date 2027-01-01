@@ -8,13 +8,16 @@ import { kluczDuzego, przejdz, saPrzejscia, type Ruch } from "@/nawigacja/przejs
 import { cofnij, odczytajRuch, zacznijPowrot } from "@/nawigacja/stan";
 import { poczatekZakladki, type IdZakladki } from "@/nawigacja/zakladki";
 import { useUlubione } from "@/ulubione/stan";
+import { Logo } from "./Logo";
 import { Przypis, type WyborStanu } from "./Przypis";
 import { useKarta } from "./useKarta";
 import s from "./Ekran.module.css";
 
 interface Wlasciwosci {
   tytul: string;
-  nadtytul?: ReactNode;
+  /** Logo lokalu zamiast słowa. Tytuł zostaje jego opisem, a wiersza nad nim nie ma. */
+  logo?: boolean;
+  nadtytul?: string;
   /** Karta wpisu i jej własna zakładka. Zamyka się krzyżykiem i odsłania ekran, z którego ją otwarto. */
   karta?: IdZakladki;
   /** Pełny ekran poza zakładkami, z przyciskiem wstecz. Tu jest adres na wypadek wejścia prosto z linku. */
@@ -37,7 +40,7 @@ const ruchEkranu = (): Ruch => {
   return ruch !== "zakladka" && saPrzejscia() ? "brak" : ruch;
 };
 
-export function Ekran({ tytul, nadtytul, karta, wstecz, podTytulem, serce, obraz, stany, przypis, children }: Wlasciwosci) {
+export function Ekran({ tytul, logo, nadtytul, karta, wstecz, podTytulem, serce, obraz, stany, przypis, children }: Wlasciwosci) {
   const router = useRouter();
   const naglowek = useRef<HTMLHeadingElement>(null);
   const blok = useRef<HTMLDivElement>(null);
@@ -96,7 +99,7 @@ export function Ekran({ tytul, nadtytul, karta, wstecz, podTytulem, serce, obraz
         ) : (
           <span />
         )}
-        <span className={`szklo ${s.malyTytul}`} aria-hidden="true"><span>{tytul}</span></span>
+        <span className={`szklo ${s.malyTytul}`} aria-hidden="true">{logo ? <Logo /> : <span>{tytul}</span>}</span>
         {wyzej ? (
           serce ?? <span />
         ) : (
@@ -109,8 +112,8 @@ export function Ekran({ tytul, nadtytul, karta, wstecz, podTytulem, serce, obraz
         {obraz && <div data-scena="" className={`${s.scena} ${wyzej ? "" : s.niska}`}>{obraz}</div>}
         <div className={`${s.tresc} ${obraz ? s.warstwa : ""}`} data-tresc-wpisu={(obraz && wyzej) || undefined}>
           <div ref={blok} className={`${s.tytulowy} ${wyzej || obraz ? "" : s.zakladkowy}`}>
-            <p className={s.nadtytul}>{nadtytul ?? "Południe"}</p>
-            <h1 className={s.tytul} ref={naglowek}>{tytul}</h1>
+            {!logo && <p className={s.nadtytul}>{nadtytul ?? "Południe"}</p>}
+            <h1 className={logo ? s.logo : s.tytul} ref={naglowek}>{logo ? <Logo alt={tytul} /> : tytul}</h1>
             {podTytulem && <div className={s.podTytulem}>{podTytulem}</div>}
           </div>
           {children}

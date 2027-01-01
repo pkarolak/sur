@@ -57,6 +57,11 @@
   white-space: nowrap;
 }
 
+.malyTytul img {
+  width: auto;
+  height: 36px;
+}
+
 .gora[data-zwiniety] .malyTytul {
   visibility: visible;
   opacity: 1;
@@ -179,6 +184,13 @@
   letter-spacing: var(--typografia-duzy-tytul-swiatlo);
   text-wrap: balance;
   hyphens: auto;
+}
+
+/* Górna krawędź równo z sercem. */
+.logo img {
+  width: 110px;
+  height: auto;
+  margin-top: -4px;
 }
 
 .wglab {
