@@ -74,7 +74,7 @@ for (const plik of globSync("src/**/*.{css,tsx,ts}")) {
   for (const m of tresc.matchAll(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/g)) bledy.push(`${plik}: kolor poza tokenami „${m[0]}”`);
 }
 const zdefiniowane = new Set([...css.matchAll(/--([\w-]+):/g)].map((m) => m[1]));
-const lokalne = new Set(["ton-tlo", "ton-tekst", "ton-drugi", "skad", "dokad", "kadr", "od", "szer", "kola", "kolo", "srodek", "udzial", "plan", "ile", "szklo-kolor", "szklo-filtr"]);
+const lokalne = new Set(["ton-tlo", "ton-tekst", "ton-drugi", "skad", "dokad", "kadr", "od", "szer", "kola", "u1", "u2", "u3", "u4", "luz", "srodek", "udzial", "plan", "ile", "szklo-kolor", "szklo-filtr"]);
 for (const u of uzyte) if (!zdefiniowane.has(u) && !lokalne.has(u)) bledy.push(`użyty, a niezdefiniowany token --${u}`);
 
 if (bledy.length) {

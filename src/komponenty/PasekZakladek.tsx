@@ -1,37 +1,20 @@
 "use client";
 
-import { BreadIcon, ForkKnifeIcon, PlantIcon, SunIcon, VinylRecordIcon, type Icon } from "@phosphor-icons/react";
+import { BreadIcon, ForkKnifeIcon, PlantIcon, VinylRecordIcon, type Icon } from "@phosphor-icons/react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { kluczDuzego, przejdz, spokojnyRuch } from "@/nawigacja/przejscia";
 import { cofnij, przygotujZakladke, useNawigacja, zacznijPowrot, zamknijKarty } from "@/nawigacja/stan";
 import { ZAKLADKI, poczatekZakladki, zakladkaAdresu, type IdZakladki } from "@/nawigacja/zakladki";
+import { ZnakPoludnia } from "./ZnakPoludnia";
 import s from "./PasekZakladek.module.css";
 
-const IKONY: Record<IdZakladki, Icon> = {
+const IKONY: Record<Exclude<IdZakladki, "poludnie">, Icon> = {
   restauracja: ForkKnifeIcon,
   sklep: BreadIcon,
-  poludnie: SunIcon,
   gospodarstwo: PlantIcon,
   milonga: VinylRecordIcon,
-};
-
-/**
- * Podpisy mają różną długość, więc zakładki po bokach też. Obie strony mają razem tyle samo, dlatego koło stoi
- * dokładnie na środku. `od` to udziały po lewej, a `szer` własny. Te same liczby ma siatka w CSS.
- */
-const MIEJSCA: Record<IdZakladki, { od: number; szer: number; kola: 0 | 1; kolo: 0 | 1 }> = {
-  restauracja: { od: 0, szer: 1.24, kola: 0, kolo: 0 },
-  sklep: { od: 1.24, szer: 0.76, kola: 0, kolo: 0 },
-  poludnie: { od: 2, szer: 0, kola: 0, kolo: 1 },
-  gospodarstwo: { od: 2, szer: 1.26, kola: 1, kolo: 0 },
-  milonga: { od: 3.26, szer: 0.74, kola: 1, kolo: 0 },
-};
-
-const miejsce = (id: IdZakladki) => {
-  const { od, szer, kola, kolo } = MIEJSCA[id];
-  return { "--od": od, "--szer": szer, "--kola": kola, "--kolo": kolo } as CSSProperties;
 };
 
 const useEfektUkladu = typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -112,18 +95,21 @@ export function PasekZakladek() {
 
   return (
     <nav ref={pasek} className={s.pasek} aria-label="Zakładki">
-      <div className={`szklo ${s.szyba}`} data-ksztalt="pasek">
-      {aktywna && <span ref={kropla} className={s.kropla} style={miejsce(aktywna)} aria-hidden="true" />}
+      <div className={s.szyba} data-ksztalt="pasek">
+      {/* Szkło paska leży obok koła, a nie pod nim w drzewie, bo inaczej koło nie rozmywałoby strony. */}
+      <div className={`szklo ${s.tafla}`}>
+        {aktywna && <span ref={kropla} className={s.kropla} data-znacznik={aktywna} aria-hidden="true" />}
+      </div>
       <ul className={s.lista}>
         {ZAKLADKI.map(({ id, nazwa, href }) => {
           const jest = id === aktywna;
-          const Ikona = IKONY[id];
+          const Ikona = id === "poludnie" ? null : IKONY[id];
           return (
             <li key={id}>
               <Link
                 href={jest ? href : ostatnie[id]}
                 scroll={false}
-                className={`${s.zakladka} ${id === "poludnie" ? s.srodkowa : ""}`}
+                className={`${s.zakladka} ${Ikona ? "" : s.srodkowa}`}
                 aria-current={jest ? "page" : undefined}
                 onClick={(e) => {
                   if (e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -131,10 +117,10 @@ export function PasekZakladek() {
                   przejdzDo(id);
                 }}
               >
-                {id === "poludnie" ? (
-                  <div className={s.kolo}><Ikona size={32} weight={jest ? "fill" : "regular"} aria-hidden="true" /></div>
-                ) : (
+                {Ikona ? (
                   <Ikona size={24} weight={jest ? "fill" : "regular"} aria-hidden="true" />
+                ) : (
+                  <div className={`szklo szklo-geste ${s.kolo}`}><ZnakPoludnia /></div>
                 )}
                 <span>{nazwa}</span>
               </Link>

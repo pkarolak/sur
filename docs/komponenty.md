@@ -20,8 +20,8 @@ Ten opis ma wystarczyć do zbudowania tych samych części w React Native albo F
 
 - **Przeznaczenie:** przełącza pięć głównych działów. Środkowy to „Południe”, strona startowa. Jest na każdym ekranie gościa, nie ma go na stronie zespołu.
 - **Tokeny:** `szklo.*`, `akcent.tlo`, `akcent.podstawowy`, `tekst.glowny`, `typografia.zakladka`, `zaokraglenie.pelne`, `sprezyna.zywa`.
-- **Wymiary:** kapsuła ze szkła nad dolną bezpieczną krawędzią, ikona 24, pole dotyku co najmniej 44. Środkowy przycisk jest kołem 56 ze znakiem słońca i wystaje nad pasek.
-- **Stany:** wybrana zakładka ma wypełnioną ikonę, a wybrany środek całe koło w kolorze akcentu. Jeden wspólny znacznik przepływa pod nią. Pasek maleje przy czytaniu w dół i wraca przy ruchu w górę.
+- **Wymiary:** kapsuła ze szkła nad dolną bezpieczną krawędzią, ikona 24, pole dotyku co najmniej 44. Środkowy przycisk jest kołem 56 z kompasem 28, którego igła wskazuje południe. Koło leży nad krawędzią paska.
+- **Stany:** wybrana zakładka ma wypełnioną ikonę, a jeden wspólny znacznik przepływa pod nią. Środkowy przycisk nie ma znacznika: niewybrany jest z jasnego szkła, a wybrany cały w kolorze akcentu z białym kompasem. Znacznik wpływa w koło i tam znika. Pasek maleje przy czytaniu w dół i wraca przy ruchu w górę.
 - **Zachowanie:** dotknięcie zakładki zamyka otwarte karty. Zakładka otwiera się na swoim początku i pamięta przewinięcie. Ponowne dotknięcie wybranej przewija do góry.
 - **Czytnik ekranu:** obszar „Zakładki”; nazwa zakładki i informacja, która jest bieżąca.
 
@@ -215,7 +215,7 @@ Ten opis ma wystarczyć do zbudowania tych samych części w React Native albo F
 - **Przeznaczenie:** liczy wejścia. Obrazek u góry i pola pod tytułem to dwie osobne części, nic nie leży na rysunku.
 - **Tokeny:** pole `ilustracja.papier` (obrys), odbite `akcent.tlo` i `akcent.podstawowy`; `ruch.odsloniecie`, `krzywa.odsloniecie`.
 - **Wymiary:** pięć równych pól wysokości 60 w jednym rzędzie. Obrazek ma od 210 do 400 i maleje na niskim ekranie, żeby obrazek, pola i przycisk było widać naraz.
-- **Stany pola:** wolne (numer), odbite (słońce, lekko obrócone).
+- **Stany pola:** wolne (numer), odbite (kompas, lekko obrócony).
 - **Zachowanie:** stempel siada krótką sprężyną (420 ms), a na obrazku przybywa kolejno: lampki, światła w oknach, druga girlanda, gwiazdy, bandoneon ze światłem na parkiecie. Po piątym wejściu przycisk jest wyłączony, a „Od nowa” przywraca początek. Nic nie jest zapisywane.
 - **Czytnik ekranu:** po odbiciu czytany jest licznik i to, co doszło na obrazku.
 

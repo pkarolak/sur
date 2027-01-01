@@ -127,11 +127,17 @@ test.describe("pasek zakładek", () => {
   test("jeden znacznik staje pod wybraną zakładką", async ({ page }) => {
     await page.goto("/restauracja");
     const pasek = page.getByRole("navigation", { name: "Zakładki" });
+    const znacznik = pasek.locator("[data-znacznik]");
     for (const nazwa of ["Milonga", "Południe", "Sklep"]) {
       await pasek.getByRole("link", { name: nazwa }).click();
       await expect(pasek.getByRole("link", { name: nazwa })).toHaveAttribute("aria-current", "page");
       const cel = (await pasek.getByRole("link", { name: nazwa }).boundingBox())!;
-      await expect.poll(async () => Math.abs((await pasek.locator("[style*='--od']").boundingBox())!.x - cel.x)).toBeLessThan(1);
+      // Przy Południu znacznikiem jest samo koło, więc kropla chowa się pod nim.
+      await expect(znacznik).toHaveCSS("opacity", nazwa === "Południe" ? "0" : "1");
+      if (nazwa !== "Południe") await expect.poll(async () => {
+        const z = (await znacznik.boundingBox())!;
+        return Math.abs(z.x + z.width / 2 - cel.x - cel.width / 2);
+      }).toBeLessThan(1);
     }
   });
 });

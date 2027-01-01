@@ -16,9 +16,9 @@
 
 .znak {
   position: absolute;
-  right: -34px;
-  bottom: -2px;
-  width: 190px;
+  right: -28px;
+  bottom: -28px;
+  width: 150px;
   color: var(--kolor-ceglana-tlo);
 }
 
