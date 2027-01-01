@@ -14,11 +14,9 @@ const adres = (plik: string, szerokosc: number) => `/zdjecia/dania/${plik}-${sze
  * `miniatura` to kwadrat w wierszu, `duze` leży z tyłu karty, `ozdoba` nad początkiem zakładki, a `kafel` wypełnia
  * miejsce, w którym stoi. Opis dla czytnika ma tylko duże, bo przy pozostałych nazwa jest obok.
  */
-export function ZdjecieDania({ danie, rozmiar = "miniatura", wspolny = rozmiar === "miniatura" || rozmiar === "duze" ? `danie-${danie.id}` : undefined }: {
+export function ZdjecieDania({ danie, rozmiar = "miniatura" }: {
   danie: Danie;
   rozmiar?: "miniatura" | "kafel" | "duze" | "ozdoba";
-  /** Klucz przejścia. Ten sam mają małe i duże zdjęcie jednego wpisu. */
-  wspolny?: string;
 }) {
   const [brak, setBrak] = useState(false);
   if (!danie.zdjecie) return null;
@@ -53,7 +51,7 @@ export function ZdjecieDania({ danie, rozmiar = "miniatura", wspolny = rozmiar =
       loading={duze || rozmiar === "ozdoba" ? "eager" : "lazy"}
       fetchPriority={duze || rozmiar === "ozdoba" ? "high" : undefined}
       decoding="async"
-      data-wspolny={wspolny}
+      data-wspolny={rozmiar === "miniatura" || duze ? `danie-${danie.id}` : undefined}
       data-duzy={duze || undefined}
     />
   );

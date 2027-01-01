@@ -87,10 +87,6 @@ export function sprawdzZbior(zbior: Zbior): string[] {
     wskazuje(`paczki/${p.id}`, "produkty", p.produkty);
     if (p.miejscaWolne > p.miejscaRazem) bledy.push(`paczki/${p.id}: więcej miejsc wolnych niż wszystkich`);
   }
-  for (const m of zbior.memy) {
-    wskazuje(`memy/${m.id}`, "dania", [m.danie]);
-    if (zbior.dania.some((d) => d.id === m.danie && d.zdjecie?.zrodlo !== "poludnie")) bledy.push(`memy/${m.id}: danie bez zdjęcia z lokalu`);
-  }
   for (const p of zbior.promocje) {
     wskazuje(`promocje/${p.id}`, "produkty", [p.produkt]);
     if (zbior.produkty.some((x) => x.id === p.produkt && p.cena >= p.sztuk * x.cena)) bledy.push(`promocje/${p.id}: nie jest taniej niż osobno`);

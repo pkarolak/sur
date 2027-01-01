@@ -61,8 +61,8 @@ Ten opis ma wystarczyć do zbudowania tych samych części w React Native albo F
 ## Kafle strony Południe
 
 - **Przeznaczenie:** strona startowa pokazuje po jednej rzeczy z działów: dzisiejszą kartę, oferty i mem dnia.
-- **Tokeny:** `zaokraglenie.arkusz` (karta dnia i mem), `nocna.*` (podpis mema), `ceglana.tlo` (Tytka), `typografia.naglowek`, `typografia.pomocniczy`.
-- **Wymiary:** karta dnia ma jedno duże zdjęcie i dwa małe, oferta 264 w proporcji 4:3, mem jest kwadratem.
+- **Tokeny:** `zaokraglenie.arkusz` (karta dnia i mem), `ceglana.tlo` (Tytka), `typografia.naglowek`, `typografia.pomocniczy`.
+- **Wymiary:** karta dnia ma jedno duże zdjęcie i dwa małe, oferta 264 w proporcji 4:3, mem jest pokazany w całości, we własnych proporcjach.
 - **Stany:** wieczorem kafel pokazuje jutrzejszą kartę. Rano i w dzień wolny zamiast zdjęć jest karta wyróżniona.
 - **Zachowanie:** cały kafel jest przyciskiem, a strzałka przy nagłówku mówi, że dokądś prowadzi. Oferty przesuwa się w bok i następna zawsze wystaje.
 - **Czytnik ekranu:** najpierw nazwa, potem cena i jedna linia opisu.

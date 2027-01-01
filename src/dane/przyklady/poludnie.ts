@@ -10,9 +10,19 @@ export const powitania: Powitanie[] = [
   },
 ];
 
-/** Podpis jest przykładowy, zdjęcie jest z lokalu. */
+/** Prawdziwy mem, nie przykład. */
 export const memy: Mem[] = [
-  { id: "mem-dzis", autor: "emka", data: { za: 0 }, danie: "leniwe-pierogi", podpis: "Leniwe. Leżą, nic nie robią i wszyscy je lubią." },
+  {
+    id: "mem-dzis",
+    autor: "emka",
+    data: { za: 0 },
+    obraz: {
+      plik: "szymi-i-sylwek",
+      alt: "Znajdź kogoś, kto będzie patrzył na Ciebie tak, jak Szymi patrzy na Sylwka",
+      szerokosc: 1024,
+      wysokosc: 767,
+    },
+  },
 ];
 
 /** Oferta przykładowa, w sklepie jej nie ma. */

@@ -124,27 +124,3 @@
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
-
-/* Kwadrat: zdjęcie i podpis na ciemnym pasie. Przy dużym tekście rośnie w dół. */
-.mem {
-  display: flex;
-  flex-direction: column;
-  max-width: 440px;
-  aspect-ratio: 1;
-  border-radius: var(--zaokraglenie-arkusz);
-  background: var(--kolor-nocna-tlo);
-  color: var(--kolor-nocna-tekst);
-  overflow: hidden;
-}
-
-.mem > :first-child {
-  flex: 1 1 0;
-  min-height: 160px;
-}
-
-.mem p {
-  padding: var(--odstep-l) var(--odstep-xl) var(--odstep-xl);
-  font: var(--typografia-tytul);
-  letter-spacing: var(--typografia-tytul-swiatlo);
-  text-wrap: balance;
-}

@@ -144,11 +144,11 @@ export interface Powitanie extends Wpis {
   tresc: string;
 }
 
-/** Zdjęcie dania z lokalu i jedno zdanie. */
+/** Gotowy obrazek z podpisem w środku. Pliki leżą w `public/zdjecia/memy` w szerokościach 640 i 1024. */
 export interface Mem extends Wpis {
   data: DzienWpisu;
-  danie: Id;
-  podpis: string;
+  /** `alt` powtarza podpis z obrazka. Wymiary zachowują jego własne proporcje. */
+  obraz: { plik: string; alt: string; szerokosc: number; wysokosc: number };
 }
 
 /** Jedna oferta na produkt ze sklepu, ważna do końca miesiąca, w którym leży `data`. */

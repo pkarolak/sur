@@ -7,6 +7,7 @@ import { EkranZakladki } from "@/komponenty/EkranZakladki";
 import { Sekcja } from "@/komponenty/Karta";
 import { KartaWyrozniona } from "@/komponenty/KartaWyrozniona";
 import { ObrazTango } from "@/komponenty/karnet/ObrazTango";
+import { ObrazMemu } from "@/komponenty/ObrazMemu";
 import { Ksztalt, Rysunek } from "@/komponenty/Rysunek";
 import { Stan } from "@/komponenty/Stan";
 import { Wiadomosc } from "@/komponenty/Wiadomosc";
@@ -122,10 +123,7 @@ function Widok({ pora }: { pora: Pora }) {
       <Oferty />
       {mem && (
         <Sekcja tytul="Mem dnia" href="/mem-dnia">
-          <div className={s.mem}>
-            <ZdjecieDania danie={mem.danie} rozmiar="kafel" wspolny="mem-dnia" />
-            <p>{t(mem.podpis)}</p>
-          </div>
+          <ObrazMemu obraz={mem.obraz} />
         </Sekcja>
       )}
     </EkranZakladki>

@@ -2,7 +2,7 @@ import {
   dodajDni, dzienMiesiac, dzienTygodnia, koniecMiesiaca, naDate, najblizszy, nazwaDnia, roznicaDni, wielka,
 } from "./daty";
 import type {
-  Alergen, Cennik, DataIso, Danie, Dj, Forma, Godzina, GrupaDania, GrupaProduktu, Id, Miejsce, Osoba, Oznaczenie, Paczka,
+  Alergen, Cennik, DataIso, Danie, Dj, Forma, Godzina, GrupaDania, GrupaProduktu, Id, Mem, Miejsce, Osoba, Oznaczenie, Paczka,
   PozycjaKarty, Produkt, Przedzial, Przepis, Roslina, StanUprawy, TrybMaili, TypUlubionego,
   WydarzenieGospodarstwa, Zakres, Zbior,
 } from "./typy";
@@ -39,8 +39,7 @@ export interface WypiekWidok {
 
 export interface MemWidok {
   data: DataIso;
-  podpis: string;
-  danie: Danie;
+  obraz: Mem["obraz"];
 }
 
 export interface PromocjaWidok {
@@ -175,7 +174,7 @@ export function utworzWarstwe(zbior: Zbior, dzis: DataIso) {
   /** Najnowszy, więc w dzień bez wpisu zostaje poprzedni. */
   function pobierzMem(): MemWidok | null {
     const [mem] = zbior.memy.map((m) => ({ ...m, data: data(m.data) })).filter((m) => m.data <= dzis).sort((a, b) => b.data.localeCompare(a.data));
-    return mem ? { data: mem.data, podpis: mem.podpis, danie: znajdz(zbior.dania, mem.danie) } : null;
+    return mem ? { data: mem.data, obraz: mem.obraz } : null;
   }
 
   function pobierzPromocje(): PromocjaWidok | null {

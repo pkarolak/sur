@@ -13,7 +13,7 @@ test("adres główny to strona Południe, a jej karty wracają do niej", async (
     [/^Tytka na/, "Tytka na piątek", /\/sklep\/tytka-na-piatek$/],
     [/^Karnet na/, "Karnet na milongę", /\/milonga\/karnet$/],
     [/^Promocja/, "Drugi słoik za pół ceny", /\/promocja-miesiaca$/],
-    [/^Mem dnia/, /^Leniwe/, /\/mem-dnia$/],
+    [/^Mem dnia/, "Mem dnia", /\/mem-dnia$/],
   ] as const;
   for (const [nazwa, naglowek, adres] of karty) {
     await expect(page.locator("html[data-ruch]")).toHaveCount(0);

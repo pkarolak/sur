@@ -41,6 +41,11 @@ describe("strona Południe", () => {
     }
   });
 
+  it("obrazek mema jest w repozytorium", () => {
+    for (const { obraz } of zbiorPrzykladowy.memy)
+      for (const szerokosc of [640, 1024]) expect(existsSync(`public/zdjecia/memy/${obraz.plik}-${szerokosc}.webp`), obraz.plik).toBe(true);
+  });
+
   it("mem zostaje do następnego, a promocja kończy się z miesiącem", () => {
     const memy = zbiorPrzykladowy.memy.map((m) => ({ ...m, data: { za: -3 } }));
     expect(warstwa({ memy }).pobierzMem()?.data).toBe("2027-01-02");
