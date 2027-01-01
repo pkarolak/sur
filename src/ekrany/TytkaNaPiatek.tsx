@@ -46,7 +46,7 @@ export function TytkaNaPiatek() {
         <Lista>
           {paczka.zawarte.map((p) => (
             <li key={p.id}>
-              <WierszOdnosnik href={`/sklep/${p.id}`} lewa={<Rysunek wpis={p.id} />} tytul={p.nazwa} opis={t(p.opis)} />
+              <WierszOdnosnik href={`/sklep/${p.id}`} lewa={<Rysunek wpis={p.id} />} tytul={p.nazwa} opis={p.opis && t(p.opis)} />
             </li>
           ))}
         </Lista>

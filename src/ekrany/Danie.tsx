@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment } from "react";
-import { dane, slowoUprawy, wielka, type Id, type PozycjaWidok } from "@/dane";
+import { CECHY, dane, slowoUprawy, wielka, type Id, type PozycjaWidok } from "@/dane";
 import { Ekran } from "@/komponenty/Ekran";
 import { Fakty } from "@/komponenty/Fakty";
 import { Lista, Sekcja, WierszOdnosnik } from "@/komponenty/Karta";
@@ -32,7 +32,7 @@ export function Danie({ id }: { id: Id }) {
   return (
     <Ekran
       tytul={t(danie.nazwa)}
-      nadtytul={grupa}
+      nadtytul={[grupa, ...danie.cechy.map((c) => CECHY[c])].join(", ")}
       wyzej="/restauracja"
       obraz={
         danie.zdjecie && (
@@ -58,11 +58,10 @@ export function Danie({ id }: { id: Id }) {
       ) : (
         <p className={s.bezCeny}>Cenę dopisze kuchnia.</p>
       )}
-      <p className={w.opis}>{t(danie.opis)}</p>
 
       <Sekcja tytul="Skład">
         {danie.skladniki ? (
-          <p className={w.opis}>{wielka(t(danie.skladniki.join(", ")))}.</p>
+          <p className={w.opis}>{t(danie.skladniki.join(", "))}</p>
         ) : (
           <p className={s.drugi}>{t("Skład dopisze kuchnia.")}</p>
         )}

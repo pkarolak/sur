@@ -1,20 +1,20 @@
 .miniatura,
 .duze {
   display: block;
-  aspect-ratio: 4 / 3;
   object-fit: cover;
-  background: var(--kolor-tlo-zaglebienie);
+  background: var(--kolor-tlo-zaglebienie) center / cover;
 }
 
 .miniatura {
   flex: none;
   align-self: flex-start;
   width: 76px;
-  height: auto;
+  height: 76px;
   border-radius: var(--zaokraglenie-etykieta);
 }
 
 .duze {
   width: 100%;
   height: auto;
+  aspect-ratio: 4 / 3;
 }

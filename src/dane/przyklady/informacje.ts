@@ -12,7 +12,7 @@ export const komunikaty: WaznyKomunikat[] = [
 ];
 
 export const informacje: InformacjaPraktyczna[] = [
-  { id: "wynos", autor: "kamila", temat: "Na wynos", tresc: "Opakowanie na wynos 2 zł.", potwierdzona: true },
+  { id: "wynos", autor: "kamila", temat: "Na wynos", tresc: "Opakowanie na wynos do każdego dania 2 zł", potwierdzona: true },
   { id: "rezerwacje", autor: "kamila", temat: "Rezerwacje", tresc: "Rezerwacje. W ruchu możemy nie odebrać.", potwierdzona: true },
   { id: "platnosc", autor: "kamila", temat: "Płatność", tresc: "Sposób płatności: do uzupełnienia.", potwierdzona: false },
   { id: "wejscie", autor: "kamila", temat: "Wejście", tresc: "Schody i dostęp z wózkiem: do uzupełnienia.", potwierdzona: false },

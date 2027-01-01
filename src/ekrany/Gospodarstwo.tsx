@@ -34,7 +34,7 @@ export function Gospodarstwo() {
     <EkranZakladki tytul="Gospodarstwo">
       {dzisZUpraw.length > 0 && (
         <KartaWyrozniona ton="zielona" rysunek={<Ksztalt nazwa="salata" />}>
-          <h2 className={w.kartaOpis}>{t("Dziś na talerzu z naszych upraw")}</h2>
+          <h2 className={w.kartaOpis}>{t("Dziś w karcie z naszych upraw")}</h2>
           <ul className={s.rosliny}>
             {dzisZUpraw.map((r, i) => (
               <li key={r.id}>

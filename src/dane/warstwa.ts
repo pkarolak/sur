@@ -2,7 +2,7 @@ import {
   dodajDni, dzienMiesiac, dzienTygodnia, naDate, najblizszy, nazwaDnia, roznicaDni, wielka,
 } from "./daty";
 import type {
-  Alergen, DataIso, Danie, Dj, Forma, Godzina, GrupaDania, GrupaProduktu, Id, Miejsce, Osoba, Paczka,
+  Alergen, CechaDania, DataIso, Danie, Dj, Forma, Godzina, GrupaDania, GrupaProduktu, Id, Miejsce, Osoba, Paczka,
   PozycjaKarty, Produkt, Przedzial, Przepis, Roslina, StanUprawy, TrybMaili, TypUlubionego,
   WydarzenieGospodarstwa, Zakres, Zbior,
 } from "./typy";
@@ -80,6 +80,9 @@ const GRUPY_DAN: { grupa: GrupaDania; nazwa: string }[] = [
   { grupa: "slodkie", nazwa: "Na słodko" },
 ];
 
+/** Wielkimi literami, tak jak we wpisach Południa. */
+export const CECHY: Record<CechaDania, string> = { jarskie: "JARSKIE", weganskie: "WEGAŃSKIE", ostre: "OSTRE" };
+
 const NAZWY_ALERGENOW: Record<Alergen, string> = {
   gluten: "gluten",
   skorupiaki: "skorupiaki",
@@ -141,6 +144,13 @@ export function utworzWarstwe(zbior: Zbior, dzis: DataIso) {
   const ustawienia = zbior.ustawienia[0];
   const jutroJestPublikowane = ustawienia.tryb === "dzien-wczesniej";
 
+  /** W dzień wolny nie ma godziny do wstawienia, więc wstępu też nie ma. */
+  function wstepNaDzien(wstep: KartaWidok["wstep"], dzien: DataIso): KartaWidok["wstep"] {
+    const g = godzinyDnia("kuchnia", dzien);
+    if (!wstep || !g || g.zamkniete) return undefined;
+    return { ...wstep, tresc: wstep.tresc.replace("{zamkniecie}", g.przedzialy.at(-1)!.do) };
+  }
+
   function pobierzKarte(k: KtoryDzien): KartaWidok | null {
     if (k === "jutro" && !jutroJestPublikowane) return null;
     const karta = zbior.karty.find((w) => data(w.data) === ktoryDzien(k) && w.stan === "opublikowana");
@@ -160,7 +170,7 @@ export function utworzWarstwe(zbior: Zbior, dzis: DataIso) {
     return {
       data: data(karta.data),
       ostatniaZmiana: karta.ostatniaZmiana,
-      wstep: karta.wstep,
+      wstep: wstepNaDzien(karta.wstep, data(karta.data)),
       grupy: GRUPY_DAN.map((g) => ({
         ...g,
         pozycje: pozycje.filter((p) => p.danie.grupa === g.grupa),

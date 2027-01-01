@@ -1,12 +1,12 @@
 import type { Roslina, Uprawa, WydarzenieGospodarstwa } from "../typy";
 
 export const rosliny: Roslina[] = [
-  { id: "rukola", autor: "sly", nazwa: "Rukola", forma: "zenska", opis: "Zrywamy młode liście, tuż przed podaniem." },
-  { id: "salata", autor: "sly", nazwa: "Sałata", forma: "zenska", opis: "Idzie do kuchni i do sklepu, całymi główkami." },
-  { id: "dymka", autor: "sly", nazwa: "Dymka", forma: "zenska", opis: "Biała część na patelnię, zielona na wierzch dania." },
-  { id: "kolendra", autor: "sly", nazwa: "Kolendra", forma: "zenska", opis: "Na wierzch dań z ryżem i makaronem." },
-  { id: "szpinak", autor: "sly", nazwa: "Szpinak", forma: "meska", opis: "Do placków i makaronu, a młode liście także na surowo." },
-  { id: "cukinia", autor: "sly", nazwa: "Cukinia", forma: "zenska", opis: "Wróci, gdy zrobi się ciepło." },
+  { id: "rukola", autor: "sly", nazwa: "Rukola", forma: "zenska", opis: "młode liście, w pęczkach" },
+  { id: "salata", autor: "sly", nazwa: "Sałata", forma: "zenska", opis: "całe główki, do kuchni i do sklepu" },
+  { id: "dymka", autor: "sly", nazwa: "Dymka", forma: "zenska", opis: "w pęczkach, do Kao Pad" },
+  { id: "kolendra", autor: "sly", nazwa: "Kolendra", forma: "zenska", opis: "do zup, Kao Pad i dorsza" },
+  { id: "szpinak", autor: "sly", nazwa: "Szpinak", forma: "meska", opis: "do placków ziemniaczanych" },
+  { id: "cukinia", autor: "sly", nazwa: "Cukinia", forma: "zenska", opis: "wróci, gdy zrobi się ciepło" },
 ];
 
 export const uprawy: Uprawa[] = [
@@ -24,7 +24,7 @@ export const wydarzenia: WydarzenieGospodarstwa[] = [
     autor: "sly",
     data: { za: 0 },
     tytul: "Pierwszy szpinak gotowy do zbioru",
-    tresc: "Dziś część trafi do kuchni, do placków.",
+    tresc: "Część idzie dziś do placków.",
     rosliny: ["szpinak"],
   },
 ];

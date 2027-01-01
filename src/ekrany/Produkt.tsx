@@ -28,7 +28,7 @@ export function Produkt({ id }: { id: Id }) {
       obraz={<Rysunek wpis={produkt.id} duzy />}
       przyTytule={<Serduszko typ="produkt" id={produkt.id} nazwa={produkt.nazwa} />}
     >
-      <p className={w.opis}>{t(produkt.opis)}</p>
+      {produkt.opis && <p className={w.opis}>{t(produkt.opis)}</p>}
       <Fakty
         lista={[
           {

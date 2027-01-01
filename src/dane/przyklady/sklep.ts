@@ -1,17 +1,17 @@
 import type { ListaWypiekow, Paczka, Produkt } from "../typy";
 
 export const produkty: Produkt[] = [
-  { id: "chleb-poludniowy", autor: "szymi", nazwa: "Chleb południowy", forma: "meska", opis: "Bochenek na co dzień.", grupa: "z-pieca", dostepny: true },
-  { id: "chleb-zytni", autor: "szymi", nazwa: "Chleb żytni", forma: "meska", opis: "Dobry też na drugi dzień.", grupa: "z-pieca", dostepny: true },
-  { id: "cynamonki", autor: "szymi", nazwa: "Cynamonki", forma: "mnoga", opis: "Drożdżowe, z cynamonem.", grupa: "z-pieca", dostepny: true },
-  { id: "fokaccia", autor: "szymi", nazwa: "Fokaccia", forma: "zenska", opis: "Na oliwie.", grupa: "z-pieca", dostepny: true },
-  { id: "chachalki", autor: "szymi", nazwa: "Chachałki", forma: "mnoga", opis: "Drożdżowe, z porannej partii.", grupa: "z-pieca", dostepny: false },
-  { id: "rukola-peczek", autor: "szymi", nazwa: "Rukola", forma: "zenska", opis: "Pęczek młodych liści.", grupa: "z-gospodarstwa", dostepny: false, roslina: "rukola" },
-  { id: "salata-glowka", autor: "szymi", nazwa: "Sałata", forma: "zenska", opis: "Cała główka.", grupa: "z-gospodarstwa", dostepny: true, roslina: "salata" },
-  { id: "tytka-z-pola", autor: "szymi", nazwa: "Tytka dobroci z naszego pola", forma: "zenska", opis: "Torba tego, co akurat zebraliśmy.", grupa: "z-gospodarstwa", cena: 15, dostepny: true },
-  { id: "hummus", autor: "szymi", nazwa: "Hummus", forma: "meska", opis: "Do chleba i do warzyw.", grupa: "do-domu", dostepny: true },
-  { id: "sloiki", autor: "szymi", nazwa: "Zupy i sosy w słoikach", forma: "mnoga", opis: "Do podgrzania.", grupa: "do-domu", dostepny: true },
-  { id: "empanady-mrozone", autor: "szymi", nazwa: "Mrożone empanady", forma: "mnoga", opis: "Do upieczenia w domu.", grupa: "do-domu", dostepny: true },
+  { id: "chleb-poludniowy", autor: "szymi", nazwa: "Chleb południowy", forma: "meska", opis: "bochenek", grupa: "z-pieca", dostepny: true },
+  { id: "chleb-zytni", autor: "szymi", nazwa: "Chleb żytni", forma: "meska", opis: "bochenek", grupa: "z-pieca", dostepny: true },
+  { id: "cynamonki", autor: "szymi", nazwa: "Cynamonki", forma: "mnoga", opis: "drożdżowe, z cynamonem", grupa: "z-pieca", dostepny: true },
+  { id: "fokaccia", autor: "szymi", nazwa: "Fokaccia", forma: "zenska", opis: "na oliwie", grupa: "z-pieca", dostepny: true },
+  { id: "chachalki", autor: "szymi", nazwa: "Chachałki", forma: "mnoga", opis: "drożdżowe", grupa: "z-pieca", dostepny: false },
+  { id: "rukola-peczek", autor: "szymi", nazwa: "Rukola", forma: "zenska", opis: "pęczek", grupa: "z-gospodarstwa", dostepny: false, roslina: "rukola" },
+  { id: "salata-glowka", autor: "szymi", nazwa: "Sałata", forma: "zenska", opis: "cała główka", grupa: "z-gospodarstwa", dostepny: true, roslina: "salata" },
+  { id: "tytka-z-pola", autor: "szymi", nazwa: "Tytka dobroci z naszego pola", forma: "zenska", opis: "torba tego, co akurat zebraliśmy", grupa: "z-gospodarstwa", cena: 15, dostepny: true },
+  { id: "hummus", autor: "szymi", nazwa: "Hummus", forma: "meska", grupa: "do-domu", dostepny: true },
+  { id: "sloiki", autor: "szymi", nazwa: "Zupy i sosy w słoikach", forma: "mnoga", opis: "do podgrzania", grupa: "do-domu", dostepny: true },
+  { id: "empanady-mrozone", autor: "szymi", nazwa: "Mrożone empanady", forma: "mnoga", opis: "do upieczenia w domu", grupa: "do-domu", dostepny: true },
 ];
 
 export const listyWypiekow: ListaWypiekow[] = [

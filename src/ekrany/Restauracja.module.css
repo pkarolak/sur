@@ -24,9 +24,8 @@
   text-wrap: pretty;
 }
 
-.wstep blockquote,
-.wstep figcaption {
-  display: inline;
+.wstep blockquote {
+  white-space: pre-line;
 }
 
 .wstep figcaption {
@@ -184,4 +183,9 @@
   color: var(--kolor-tekst-drugi);
   font: var(--typografia-pomocniczy);
   text-wrap: pretty;
+}
+
+.wynos {
+  text-wrap: balance;
+  margin-top: var(--odstep-l);
 }

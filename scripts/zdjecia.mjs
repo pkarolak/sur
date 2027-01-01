@@ -8,7 +8,7 @@ import { mkdirSync } from "node:fs";
 import { parseArgs } from "node:util";
 import sharp from "sharp";
 
-const SZEROKOSCI = [240, 480, 960];
+const SZEROKOSCI = [320, 480, 960];
 const KATALOG = "public/zdjecia/dania";
 
 const { positionals: [zrodlo, nazwa], values } = parseArgs({

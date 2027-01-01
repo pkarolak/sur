@@ -9,6 +9,6 @@ import { utworzWarstwe } from "./warstwa";
 export const dane = utworzWarstwe(zbiorPrzykladowy, DZIEN_POKAZU);
 
 export * from "./daty";
-export { DOMYSLNY_TRYB_MAILI, slowoDostepny, slowoUprawy } from "./warstwa";
+export { CECHY, DOMYSLNY_TRYB_MAILI, slowoDostepny, slowoUprawy } from "./warstwa";
 export type * from "./typy";
 export type * from "./warstwa";

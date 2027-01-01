@@ -57,7 +57,7 @@ export type GrupaProduktu = "z-pieca" | "z-gospodarstwa" | "do-domu";
 export interface Produkt extends Wpis {
   nazwa: string;
   forma: Forma;
-  opis: string;
+  opis?: string;
   grupa: GrupaProduktu;
   cena?: number;
   dostepny: boolean;
@@ -87,11 +87,12 @@ export interface ZdjecieDania {
   alt: string;
   /** „poludnie” to zdjęcie tego dania z lokalu, „pogladowe” dostaje podpis na stronie dania. */
   zrodlo: "poludnie" | "pogladowe";
+  /** Kwadratowa miniatura obcina boki. 0 trzyma lewy brzeg zdjęcia, 100 prawy, a bez pola zostaje środek. */
+  kadr?: number;
 }
 
 export interface Danie extends Wpis {
   nazwa: string;
-  opis: string;
   zdjecie?: ZdjecieDania;
   /** Puste, gdy kuchnia nie podała jeszcze składników. */
   skladniki?: string[];
@@ -135,6 +136,7 @@ export interface KartaDnia extends Wpis {
   data: DzienWpisu;
   stan: StanPublikacji;
   ostatniaZmiana: Godzina;
+  /** Kilka zdań od osoby z zespołu. `{zamkniecie}` zamienia się w godzinę zamknięcia kuchni tego dnia. */
   wstep?: { tresc: string; podpis: string };
   pozycje: PozycjaKarty[];
   zNaszychUpraw: Id[];

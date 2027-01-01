@@ -2,7 +2,7 @@
 
 import { ArrowDownIcon, CookingPotIcon, MoonStarsIcon } from "@phosphor-icons/react";
 import { Suspense } from "react";
-import { dane, pelnaData, wDniu, type CechaDania, type KartaWidok, type KtoryDzien, type Oznaczenie, type PozycjaWidok } from "@/dane";
+import { CECHY, dane, pelnaData, wDniu, type KartaWidok, type KtoryDzien, type Oznaczenie, type PozycjaWidok } from "@/dane";
 import { EkranZakladki } from "@/komponenty/EkranZakladki";
 import { GodzinyKuchni } from "@/komponenty/GodzinyKuchni";
 import { Lista, Sekcja } from "@/komponenty/Karta";
@@ -25,8 +25,8 @@ const LISTA_STANOW = [
   { id: "zamkniete", nazwa: "Dzień wolny" },
 ];
 
-const CECHY: Record<CechaDania, string> = { jarskie: "jarskie", weganskie: "wegańskie", ostre: "ostre" };
-const OZNACZENIA: Record<Oznaczenie, string> = { LIMIT: "limit", OSTATNI: "ostatnie porcje", NOWOŚĆ: "nowość" };
+/** Wielkimi literami, tak jak we wpisach Południa. */
+const OZNACZENIA: Record<Oznaczenie, string> = { LIMIT: "LIMIT", OSTATNI: "OSTATNIE PORCJE", NOWOŚĆ: "NOWOŚĆ" };
 
 function Pozycja({ pozycja, dzien }: { pozycja: PozycjaWidok; dzien: KtoryDzien }) {
   const { danie, cena, wielkosc, druga, oznaczenie, odGodziny, zUpraw } = pozycja;
@@ -87,6 +87,7 @@ const Menu = ({ karta, dzien }: { karta: KartaWidok; dzien: KtoryDzien }) => (
         </Lista>
       </Sekcja>
     ))}
+    <p className={s.wynos}>{t(dane.informacja("wynos") ?? "")}</p>
   </>
 );
 
@@ -129,19 +130,18 @@ function Widok({ stan }: { stan: Stan }) {
           <Sekcja tytul="Dziś" obok={pelnaData(dane.dzis)}>
             <GodzinyKuchni godziny={godziny} komunikat={komunikat} />
             {!dzis || stan === "rano" ? (
-              <StanPusty ikona={<CookingPotIcon size={32} />} tytul={t(`Menu pojawi się około ${dane.godzinaDzisiejszejKarty}`)}>
-                <p>Kuchnia jeszcze je układa.</p>
-              </StanPusty>
+              <StanPusty ikona={<CookingPotIcon size={32} />} tytul={t(`Menu pojawi się około ${dane.godzinaDzisiejszejKarty}`)} />
             ) : (
               <>
                 {dzis.wstep && (
                   <figure className={s.wstep}>
-                    <blockquote>{t(dzis.wstep.tresc)}</blockquote> <figcaption>{dzis.wstep.podpis}</figcaption>
+                    <blockquote>{t(dzis.wstep.tresc)}</blockquote>
+                    <figcaption>{dzis.wstep.podpis}</figcaption>
                   </figure>
                 )}
                 <Menu karta={dzis} dzien="dzis" />
                 <p className={s.podKarta}>
-                  {t(`${dane.informacja("wynos") ?? ""} Skład i alergeny są na stronie dania, na razie niepełne. Przy alergii zapytaj w kuchni. Karta z ${dzis.ostatniaZmiana}.`.trim())}
+                  {t(`Skład i alergeny są na stronie dania, na razie niepełne. Przy alergii zapytaj w kuchni. Karta z ${dzis.ostatniaZmiana}.`)}
                 </p>
               </>
             )}

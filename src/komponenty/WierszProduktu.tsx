@@ -14,7 +14,7 @@ export const WierszProduktu = ({ produkt, uwaga, zeStanem = true }: { produkt: P
       <p className={s.nazwa}>
         <Odnosnik href={`/sklep/${produkt.id}`} className={s.odnosnik}>{t(produkt.nazwa)}</Odnosnik>
       </p>
-      <p className={s.opis}>{t(produkt.opis)}</p>
+      {produkt.opis && <p className={s.opis}>{t(produkt.opis)}</p>}
     </div>
     <div className={s.prawa}>
       {produkt.cena !== undefined && <p className={s.cena}>{zloty(produkt.cena)}</p>}

@@ -99,4 +99,37 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  overflow: clip;
+}
+
+/*
+ * Miniatura dania jest wycinkiem dużego zdjęcia, więc w obie strony widać tylko duże.
+ * Ramka zmienia proporcje, a `--kadr` trzyma ten sam wycinek co miniatura: nic się nie rozciąga ani nie dwoi.
+ */
+[data-wspolne-zdjecie]::view-transition-old(wspolny-rysunek),
+[data-wspolne-zdjecie]::view-transition-new(wspolny-rysunek) {
+  object-position: var(--kadr);
+  mix-blend-mode: normal;
+  animation: zdjecie-rosnie var(--ruch-ekran) var(--krzywa-ekran) both;
+}
+
+[data-ruch="wstecz"][data-wspolne-zdjecie]::view-transition-old(wspolny-rysunek) {
+  animation-name: zdjecie-maleje;
+}
+
+[data-ruch="wglab"][data-wspolne-zdjecie]::view-transition-old(wspolny-rysunek),
+[data-ruch="wstecz"][data-wspolne-zdjecie]::view-transition-new(wspolny-rysunek) {
+  display: none;
+}
+
+@keyframes zdjecie-rosnie {
+  from {
+    border-radius: var(--zaokraglenie-etykieta);
+  }
+}
+
+@keyframes zdjecie-maleje {
+  to {
+    border-radius: var(--zaokraglenie-etykieta);
+  }
 }

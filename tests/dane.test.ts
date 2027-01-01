@@ -28,6 +28,17 @@ describe("karta dnia", () => {
     expect(pozycje(warstwa().pobierzKarte("jutro"))).toHaveLength(7);
   });
 
+  it("godzina we wstępie zgadza się z godzinami kuchni w każdy dzień tygodnia", () => {
+    for (const dzien of ["2027-01-05", "2027-01-06", "2027-01-09", "2027-01-10"]) {
+      const warstwa = utworzWarstwe(zbiorPrzykladowy, dzien);
+      const { tresc } = warstwa.pobierzKarte("dzis")!.wstep!;
+      const godziny = warstwa.godzinyDnia("kuchnia", dzien);
+      if (!godziny || godziny.zamkniete) throw new Error("kuchnia zamknięta");
+      expect(tresc).toContain(`że do ${godziny.przedzialy.at(-1)!.do}.`);
+      expect(tresc).not.toMatch(/[{}]/);
+    }
+  });
+
   it("dopisek o uprawach pojawia się tylko, gdy roślina jest w daniu i na liście dnia", () => {
     const zDopiskiem = (k: "dzis" | "jutro") =>
       pozycje(warstwa().pobierzKarte(k)).filter((p) => p.zUpraw.length).map((p) => p.danie.id);
@@ -65,7 +76,7 @@ describe("dania", () => {
 
   it("każde danie ma zdjęcie w trzech rozmiarach", () => {
     for (const { id, zdjecie } of ZNANE)
-      for (const szerokosc of [240, 480, 960])
+      for (const szerokosc of [320, 480, 960])
         expect(existsSync(`public/zdjecia/dania/${zdjecie?.plik}-${szerokosc}.webp`), id).toBe(true);
   });
 

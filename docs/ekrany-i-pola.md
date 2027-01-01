@@ -5,7 +5,7 @@ Nazwy pól są w `src/dane/typy.ts`. Ważny komunikat (`dzien`, `od`, `do`, `tre
 | Ekran | Adres | Pola |
 | --- | --- | --- |
 | Restauracja | `/restauracja` | karta dnia: `data`, `stan`, `ostatniaZmiana`, `wstep`, `zNaszychUpraw`; pozycja: `cena`, `wielkosc`, `druga`, `oznaczenie`, `odGodziny`, `stan`; danie: `nazwa`, `zdjecie`, `dopisek` albo `skladniki`, `grupa`, `cechy`, `rosliny`; godziny kuchni; godzina publikacji karty |
-| Danie | `/restauracja/[danie]` | danie: `nazwa`, `opis`, `zdjecie`, `skladniki`, `brakuje`, `alergeny`, `cena`, `rosliny`; pozycja w karcie na dziś i jutro: `cena`, `wielkosc`, `druga`, `oznaczenie`, `odGodziny`, `stan` |
+| Danie | `/restauracja/[danie]` | danie: `nazwa`, `zdjecie`, `skladniki`, `brakuje`, `alergeny`, `cechy`, `cena`, `rosliny`; pozycja w karcie na dziś i jutro: `cena`, `wielkosc`, `druga`, `oznaczenie`, `odGodziny`, `stan` |
 | Sklep | `/sklep` | produkt: `nazwa`, `opis`, `grupa`, `cena`, `dostepny`, `uwaga`; lista wypieków: `data`, `stan`, `ostatniaZmiana`, `wypieki`; paczka: `nazwa`, `zawartosc`, `cena`, `przyklad`; godziny sklepu: `wyjatki` |
 | Produkt | `/sklep/[produkt]` | pola produktu, `roslina`, najbliższy `zbior` uprawy |
 | Tytka na piątek | `/sklep/tytka-na-piatek` | paczka: `cena`, `liczbaOdbiorow`, `dzienOdbioru`, `miejscaRazem`, `miejscaWolne`, `przykladoweImie`, `przyklad`, `produkty` |
@@ -26,6 +26,13 @@ Pole `autor` ma każdy wpis. Wartość `null` oznacza, że nikt nie ma jeszcze d
 
 Pole `forma` (rodzaj gramatyczny) nie jest treścią. Służy do odmiany: „dostępny”, „dostępna”, „dostępne”.
 
+## Teksty
+
+- `wstep` pisze konkretna osoba o swoim dniu i podpisuje imieniem. Nie wylicza dań, od tego jest karta.
+- Danie nie ma opisu. Pod nazwą stoją same `skladniki`, małą literą, po przecinku.
+- Opis produktu i rośliny to też krótki rzeczowy wiersz. Gdy nie ma czego podać, zostaje pusty.
+- JARSKIE, LIMIT i pozostałe oznaczenia są pisane tak jak we wpisach Południa.
+
 ## Zdjęcie dania
 
 Zdjęcie należy do dania, więc podmiana pliku albo pola `zdjecie` nie wymaga zmian w kodzie ekranów:
@@ -33,8 +40,9 @@ Zdjęcie należy do dania, więc podmiana pliku albo pola `zdjecie` nie wymaga z
 - `plik`: nazwa bez rozmiaru i rozszerzenia, najlepiej taka sama jak `id` dania, np. `makaron-carbonara`,
 - `alt`: krótki opis po polsku, co widać na zdjęciu,
 - `zrodlo`: `poludnie` (to danie, sfotografowane w lokalu) albo `pogladowe`, które na stronie dania dostaje podpis „Zdjęcie poglądowe”.
+- `kadr`: miniatura na liście jest kwadratem i obcina boki zdjęcia. 0 trzyma lewy brzeg, 100 prawy, a bez tego pola zostaje środek.
 
-Każde zdjęcie ma kadr 4:3 i trzy szerokości: 240, 480 i 960 px, w WebP, w `public/zdjecia/dania`. Pliki robi skrypt, który usuwa też metadane. Oryginał powinien mieć co najmniej 960 px szerokości i zostaje poza repozytorium.
+Każde zdjęcie ma kadr 4:3 i trzy szerokości: 320, 480 i 960 px, w WebP, w `public/zdjecia/dania`. Pliki robi skrypt, który usuwa też metadane. Oryginał powinien mieć co najmniej 960 px szerokości i zostaje poza repozytorium.
 
 ```bash
 npm run zdjecia -- ~/Zdjecia/ryz.jpg kao-pad --srodek 0.5,0.6 --zblizenie 1.2

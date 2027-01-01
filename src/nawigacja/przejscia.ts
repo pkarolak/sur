@@ -42,6 +42,7 @@ export function przejdz(ruch: Exclude<Ruch, "brak">, nawiguj: () => void, klucz?
   const zdejmij = () => oznaczone.splice(0).forEach((e) => e.style.removeProperty("view-transition-name"));
 
   html.dataset.ruch = ruch;
+  delete html.dataset.wspolneZdjecie;
   if (klucz) oznacz(znajdz(klucz, !wglab));
   const przejscie = document.startViewTransition(async () => {
     const gotowe = new Promise<void>((dalej) => {
@@ -53,7 +54,12 @@ export function przejdz(ruch: Exclude<Ruch, "brak">, nawiguj: () => void, klucz?
     narysowano = null;
     const mial = oznaczone.length > 0;
     zdejmij();
-    if (klucz && mial) oznacz(znajdz(klucz, wglab));
+    const cel = klucz && mial ? znajdz(klucz, wglab) : undefined;
+    oznacz(cel);
+    if (cel instanceof HTMLImageElement) {
+      html.dataset.wspolneZdjecie = "";
+      html.style.setProperty("--kadr", cel.style.objectPosition);
+    }
   });
   biezace = przejscie;
   // Przejście przerwane następnym dotknięciem odrzuca `ready`. To zwykła sytuacja, nie błąd.
@@ -63,5 +69,7 @@ export function przejdz(ruch: Exclude<Ruch, "brak">, nawiguj: () => void, klucz?
     if (biezace !== przejscie) return;
     biezace = null;
     delete html.dataset.ruch;
+    delete html.dataset.wspolneZdjecie;
+    html.style.removeProperty("--kadr");
   });
 }

@@ -349,3 +349,20 @@ test("danie z bezpośredniego linku wraca do Restauracji, a z Ulubionych do Ulub
   await wstecz(page);
   await tytul(page, "Ulubione");
 });
+
+test("miniatury dań są kwadratowe i jednakowe na każdej liście", async ({ page }) => {
+  const sprawdz = async (adres: string) => {
+    await page.goto(adres, { waitUntil: "networkidle" });
+    const miniatury = page.locator('main img[data-wspolny^="danie-"]');
+    await expect(miniatury.first()).toBeVisible();
+    for (const m of await miniatury.all()) {
+      const { width, height } = (await m.boundingBox())!;
+      expect([width, height]).toEqual([76, 76]);
+    }
+  };
+  await sprawdz("/restauracja");
+  await sprawdz("/restauracja?stan=wieczor");
+  await sprawdz("/gospodarstwo/salata");
+  await page.evaluate(() => localStorage.setItem("poludnie.ulubione.v1", '[{"typ":"danie","id":"kao-pad"},{"typ":"danie","id":"ryba-tom-yum"}]'));
+  await sprawdz("/ulubione");
+});
