@@ -24,7 +24,7 @@
 
 .ozdoba {
   width: 100%;
-  height: clamp(190px, 30svh, 280px);
+  height: clamp(164px, 25svh, 280px);
 }
 
 .brak {

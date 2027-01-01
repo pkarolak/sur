@@ -13,6 +13,7 @@
     "sprawdz:tokeny": "node scripts/sprawdz-tokeny.mjs",
     "test": "vitest run",
     "e2e": "playwright test",
+    "e2e:safari": "SAFARI=1 playwright test ruch-i-szklo --project=safari",
     "sprawdz": "npm run tokeny && npm run sprawdz:tokeny && npm run typy && npm run lint && npm test"
   },
   "dependencies": {

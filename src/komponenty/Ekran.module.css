@@ -149,6 +149,10 @@
   }
 }
 
+.warstwa .tytulowy + section {
+  margin-top: 0;
+}
+
 .tytulowy {
   margin-bottom: var(--odstep-xl);
 }

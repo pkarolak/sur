@@ -51,11 +51,7 @@
 
 /* Załamanie światła na brzegu. Filtr SVG jako tło działa tylko w Chromium, więc włącza go `Soczewka`. */
 [data-soczewka] .szklo[data-ksztalt="kolo"] {
-  backdrop-filter: url("#soczewka-kolo") saturate(var(--szklo-nasycenie));
-}
-
-[data-soczewka] .szklo[data-ksztalt="pasek"] {
-  backdrop-filter: url("#soczewka-pasek") saturate(var(--szklo-nasycenie));
+  backdrop-filter: url("#soczewka") saturate(var(--szklo-nasycenie));
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
