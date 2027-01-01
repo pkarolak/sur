@@ -81,7 +81,7 @@ Ten opis ma wystarczyć do zbudowania tych samych części w React Native albo F
 - **Tokeny:** `typografia.nazwa-dania` (17, półgruba), `typografia.tekst` (17, cena, cyfry równej szerokości), `typografia.drobny` i `tekst.drugi` (dopisek), `linia`, `zaokraglenie.etykieta` (zdjęcie).
 - **Wymiary:** odstęp 12 w pionie i między kolumnami, 4 między nazwą a dopiskiem. Każdy wiersz ma 96 przy zwykłym tekście. Cena stoi na pierwszej linii nazwy i jest wyrównana do prawej. Serce kończy się równo z ceną i ma pole dotyku 44.
 - **Stany:** zwykły, wciśnięty, od godziny, wyprzedany (przekreślona nazwa i cena, słowo „wyprzedane”, bez LIMIT).
-- **Zachowanie:** cena dotyczy największej porcji. Pozostałe wielkości, pełna nazwa i uprawy są na stronie dania. Większy tekst może podnieść wiersz, ale nie zmienia kolejności ani wyrównania. Gdy środek robi się za wąski, nazwa i dopisek schodzą pod zdjęcie, a cena i serce zostają po prawej. Po dotknięciu zdjęcie rośnie do dużego 4:3, bez rozciągania.
+- **Zachowanie:** cena dotyczy największej porcji. Pozostałe wielkości, pełna nazwa i uprawy są na stronie dania. Większy tekst może podnieść wiersz, ale nie zmienia kolejności ani wyrównania. Gdy środek robi się za wąski, zdjęcie dostaje własny rząd, a nazwa z ceną i dopisek z sercem stoją pod nim. Cena i pierwsza linia nazwy mają zawsze wspólną linię pisma. Po dotknięciu zdjęcie rośnie do dużego 4:3, bez rozciągania.
 - **Czytnik ekranu:** nazwa, etykiety, dopisek, cena, przełącznik „Ulubione” z pełną nazwą dania.
 
 ## Etykieta dania

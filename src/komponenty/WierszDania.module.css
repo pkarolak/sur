@@ -106,14 +106,27 @@
   text-decoration: line-through;
 }
 
-/* Przy bardzo dużym tekście nazwa schodzi pod zdjęcie, a cena i serce zostają w swojej kolumnie. */
+/* Przy bardzo dużym tekście zdjęcie ma własny rząd, a nazwa z ceną dalej stoją na jednej linii pisma. */
 @container (max-width: 15.5rem) {
   .wiersz {
     grid-template:
-      "zdjecie cena" auto
-      "zdjecie serce" 1fr
-      "nazwa nazwa" auto
-      "linia linia" auto
-      / 1fr auto;
+      "zdjecie zdjecie" auto
+      "nazwa cena" auto
+      "linia serce" minmax(20px, auto)
+      / minmax(0, 1fr) 2.75rem;
+  }
+}
+
+/* Przy tekście 200% na wąskim telefonie cena zajmuje miejsce tylko w pierwszej linii nazwy, żeby słowa się nie łamały. */
+@container (max-width: 10rem) {
+  .nazwa {
+    grid-column: 1 / -1;
+  }
+
+  .nazwa::before {
+    content: "";
+    float: right;
+    width: calc(2.5rem + var(--odstep-xs));
+    height: 1lh;
   }
 }

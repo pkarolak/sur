@@ -481,6 +481,38 @@ test("wiersze dań: większy tekst i dwie etykiety nie ruszają ceny ani serca",
   }
 });
 
+test("cena i pierwsza linia nazwy stoją na jednej linii pisma, także przy dużym tekście", async ({ page }) => {
+  await page.goto("/sklep", { waitUntil: "networkidle" });
+  await wszystkieUlubione(page);
+  for (const adres of ["/restauracja?stan=wieczor", "/ulubione"]) {
+    await page.goto(adres, { waitUntil: "networkidle" });
+    await expect(page.locator('main img[data-wspolny^="danie-"]').nth(13)).toBeAttached();
+    for (const width of [320, 360, 375, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      for (const tekst of [100, 125, 150, 200]) {
+        const roznice = await page.locator('main img[data-wspolny^="danie-"]').evaluateAll((zdjecia, tekst) => {
+          document.documentElement.style.fontSize = `${1.0625 * tekst}%`;
+          // Pusty element w wierszu tekstu stoi dolną krawędzią na linii pisma.
+          const liniaPisma = (e: Element) => {
+            const znacznik = document.createElement("span");
+            znacznik.style.cssText = "display:inline-block;width:0;height:0";
+            e.prepend(znacznik);
+            const y = znacznik.getBoundingClientRect().bottom;
+            znacznik.remove();
+            return y;
+          };
+          return zdjecia.map((zdjecie) => {
+            const wiersz = zdjecie.parentElement!;
+            const cena = [...wiersz.querySelectorAll("p")].find((p) => /^\d+\szł$/.test(p.textContent!))!;
+            return Math.abs(liniaPisma(cena) - liniaPisma(wiersz.querySelector("a")!));
+          });
+        }, tekst);
+        expect(Math.max(...roznice), `${adres}, ${width} px, tekst ${tekst}%`).toBeLessThan(0.1);
+      }
+    }
+  }
+});
+
 test("listy dań pokazują cenę pełnej porcji, a wielkości i uprawy są na stronie dania", async ({ page }) => {
   await page.goto("/sklep", { waitUntil: "networkidle" });
   await wszystkieUlubione(page);
