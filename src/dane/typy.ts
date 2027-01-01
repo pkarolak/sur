@@ -219,13 +219,6 @@ export interface UstawieniaPublikacji extends Wpis {
   godziny: Record<TrybPublikacji, GodzinyPublikacji>;
 }
 
-export interface WaznyKomunikat extends Wpis {
-  dzien: DzienWpisu;
-  od: Godzina;
-  do: Godzina;
-  tresc: string;
-}
-
 export interface InformacjaPraktyczna extends Wpis {
   temat: string;
   tresc: string;
@@ -244,7 +237,6 @@ export interface Wyjatek {
   /** Włącznie z tym dniem. */
   doDnia?: DzienWpisu;
   godziny?: Przedzial;
-  przerwa?: Przedzial;
   zamkniete?: boolean;
   powod?: string;
 }
@@ -289,7 +281,6 @@ export interface Zbior {
   kluby: Klub[];
   listyWypiekow: ListaWypiekow[];
   ustawienia: UstawieniaPublikacji[];
-  komunikaty: WaznyKomunikat[];
   informacje: InformacjaPraktyczna[];
   godziny: Godziny[];
   dje: Dj[];

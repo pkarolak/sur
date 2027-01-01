@@ -15,7 +15,6 @@ const ZAKRES_TYPU = {
   promocje: "sklep",
   kluby: "informacje-dnia",
   ustawienia: "informacje-dnia",
-  komunikaty: "informacje-dnia",
   informacje: "informacje-dnia",
   dje: "obsada-milongi",
   wieczory: "obsada-milongi",

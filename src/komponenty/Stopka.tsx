@@ -40,7 +40,7 @@ export function Stopka({ kuchniaZamknieta = false }: { kuchniaZamknieta?: boolea
               <>
                 <span className={k.srodek}><span className={k.nazwa}>Kuchnia dziś</span></span>
                 <span className={k.prawa}>
-                  {kuchniaZamknieta || !dzis || dzis.zamkniete ? "zamknięta" : dzis.przedzialy.map((p) => zakres(p.od, p.do)).join(", ")}
+                  {kuchniaZamknieta || !dzis || dzis.zamkniete ? "zamknięta" : zakres(dzis.od, dzis.do)}
                 </span>
               </>
             }

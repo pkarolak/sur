@@ -26,7 +26,7 @@ export function Wieczor({ wieczor }: { wieczor: WieczorWidok }) {
             lista={[
               { nazwa: "Tango", wartosc: zakres(wieczor.od, wieczor.do) },
               { nazwa: "Wejście", wartosc: wieczor.cenaWejscia !== undefined && zloty(wieczor.cenaWejscia) },
-              { nazwa: "Kuchnia", wartosc: kuchnia && !kuchnia.zamkniete && kuchnia.przedzialy.map((p) => zakres(p.od, p.do)).join(", ") },
+              { nazwa: "Kuchnia", wartosc: kuchnia && !kuchnia.zamkniete && zakres(kuchnia.od, kuchnia.do) },
             ]}
           />
           <Sekcja tytul="Kto gra">

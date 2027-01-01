@@ -1,6 +1,6 @@
 # Ekrany i pola
 
-Nazwy pól są w `src/dane/typy.ts`. Ważny komunikat (`dzien`, `od`, `do`, `tresc`) jest tylko w Restauracji, pod statusem przerwy. Każda zakładka kończy się adresem, telefonem i godzinami kuchni (`tydzien`, `niepotwierdzone`, `wyjatki`). Z informacji praktycznych (`temat`, `tresc`) strona bierze te potwierdzone, każdą w jednym miejscu.
+Nazwy pól są w `src/dane/typy.ts`. Każda zakładka kończy się adresem, telefonem i godzinami kuchni (`tydzien`, `niepotwierdzone`, `wyjatki`). Z informacji praktycznych (`temat`, `tresc`) strona bierze te potwierdzone, każdą w jednym miejscu.
 
 | Ekran | Adres | Pola |
 | --- | --- | --- |

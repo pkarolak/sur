@@ -36,7 +36,7 @@ describe("strona Południe", () => {
       const godziny = warstwa({}, dzien).godzinyDnia("kuchnia", dzien);
       if (!godziny || godziny.zamkniete) throw new Error("kuchnia zamknięta");
       const { tresc } = warstwa({}, dzien).pobierzPowitanie()!;
-      expect(tresc).toContain(`że do ${godziny.przedzialy.at(-1)!.do}.`);
+      expect(tresc).toContain(`że do ${godziny.do}.`);
       expect(tresc).not.toMatch(/[{}]/);
     }
   });
@@ -146,15 +146,14 @@ describe("dania", () => {
 });
 
 describe("godziny", () => {
-  it("przerwa wycina fragment dnia", () => {
-    expect(warstwa().godzinyDnia("kuchnia", WTOREK)).toMatchObject({
-      przedzialy: [{ od: "12:15", do: "15:00" }, { od: "18:00", do: "20:00" }],
-    });
+  it("dzień ma jeden ciągły zakres", () => {
+    expect(warstwa().godzinyDnia("kuchnia", WTOREK)).toMatchObject({ od: "12:15", do: "20:00" });
   });
 
   it("wyjątek świąteczny zastępuje godziny tygodniowe", () => {
     expect(warstwa().godzinyDnia("kuchnia", "2027-01-06")).toMatchObject({
-      przedzialy: [{ od: "12:15", do: "19:30" }],
+      od: "12:15",
+      do: "19:30",
       powod: "Trzech Króli",
     });
   });

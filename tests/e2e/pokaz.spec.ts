@@ -184,16 +184,12 @@ test("milonga: osiem sobót po 25 zł, w każdej najwyżej jeden DJ", async ({ p
   await tytul(page, "Karnet na milongę");
 });
 
-test("przerwa kuchni: mały status tylko w Restauracji, szczegóły po dotknięciu", async ({ page }) => {
-  await page.goto("/restauracja");
-  const status = page.getByRole("button", { name: "Przerwa 15:00–18:00" });
-  await expect(page.getByText(/Na wynos też wtedy/)).toBeHidden();
-  await status.click();
-  await expect(page.getByText(/Na wynos też wtedy/)).toBeVisible();
-  for (const adres of ["/sklep", "/gospodarstwo", "/milonga"]) {
+test("godziny kuchni: jeden ciągły zakres, tydzień po dotknięciu", async ({ page }) => {
+  for (const adres of ["/restauracja", "/sklep", "/gospodarstwo", "/milonga"]) {
     await page.goto(adres);
-    await expect(status).toHaveCount(0);
-    await page.getByRole("button", { name: /^Kuchnia dziś/ }).click();
+    const kuchnia = page.getByRole("button", { name: /^Kuchnia dziś/ });
+    await expect(kuchnia).toContainText(/12:15–\d\d:\d\d$/);
+    await kuchnia.click();
     await expect(page.getByText("piątek, do potwierdzenia")).toBeVisible();
   }
 });

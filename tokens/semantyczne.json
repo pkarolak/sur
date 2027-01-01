@@ -61,7 +61,7 @@
       },
       "tlo": {
         "$value": "{paleta.terakota.50}",
-        "$description": "Delikatne tło: aktywna zakładka, przycisk drugi, status przerwy"
+        "$description": "Delikatne tło: aktywna zakładka, przycisk drugi"
       },
       "na-ciemnym": {
         "$value": "{paleta.terakota.300}",

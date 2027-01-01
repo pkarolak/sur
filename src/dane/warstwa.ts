@@ -72,7 +72,7 @@ export interface WieczorWidok {
 
 export type GodzinyDnia =
   | { zamkniete: true; powod?: string }
-  | { zamkniete: false; przedzialy: Przedzial[]; przerwa?: Przedzial; powod?: string }
+  | { zamkniete: false; od: Godzina; do: Godzina; powod?: string }
   | null;
 
 export interface StanUlubionego {
@@ -169,7 +169,7 @@ export function utworzWarstwe(zbior: Zbior, dzis: DataIso) {
     const wpis = zbior.powitania.find((p) => data(p.data) === dzis);
     const g = godzinyDnia("kuchnia", dzis);
     if (!wpis || !g || g.zamkniete) return null;
-    return { autor: znajdz(zbior.osoby, wpis.autor), tresc: wpis.tresc.replace("{zamkniecie}", g.przedzialy.at(-1)!.do), zakonczenie: wpis.zakonczenie };
+    return { autor: znajdz(zbior.osoby, wpis.autor), tresc: wpis.tresc.replace("{zamkniecie}", g.do), zakonczenie: wpis.zakonczenie };
   }
 
   /** Od najnowszego. W dzień bez wpisu pierwszy jest więc poprzedni. */
@@ -289,7 +289,7 @@ export function utworzWarstwe(zbior: Zbior, dzis: DataIso) {
       rosliny: (w.rosliny ?? []).map((id) => znajdz(zbior.rosliny, id)),
     }));
 
-  /** Wyjątek zastępuje godziny tygodniowe, a przerwa wycina z nich fragment. */
+  /** Jeden ciągły zakres na dzień. Wyjątek zastępuje godziny tygodniowe. */
   function godzinyDnia(miejsce: Miejsce, dzien: DataIso): GodzinyDnia {
     const wpis = zbior.godziny.find((g) => g.miejsce === miejsce);
     if (!wpis) return null;
@@ -303,15 +303,7 @@ export function utworzWarstwe(zbior: Zbior, dzis: DataIso) {
     const inne = wyjatki.find((w) => w.godziny);
     const calosc = inne?.godziny ?? wpis.tydzien?.[dzienTygodnia(dzien)];
     if (!calosc) return wpis.tydzien ? { zamkniete: true } : null;
-    const przerwa = wyjatki.find((w) => w.przerwa)?.przerwa;
-    return {
-      zamkniete: false,
-      przedzialy: przerwa
-        ? [{ od: calosc.od, do: przerwa.od }, { od: przerwa.do, do: calosc.do }]
-        : [calosc],
-      przerwa,
-      powod: inne?.powod,
-    };
+    return { zamkniete: false, od: calosc.od, do: calosc.do, powod: inne?.powod };
   }
 
   const czyZamkniete = (miejsce: Miejsce, dzien: DataIso = dzis) => godzinyDnia(miejsce, dzien)?.zamkniete ?? false;
@@ -320,7 +312,7 @@ export function utworzWarstwe(zbior: Zbior, dzis: DataIso) {
     for (let i = 1; i <= 60; i++) {
       const dzien = dodajDni(po, i);
       const g = godzinyDnia(miejsce, dzien);
-      if (!g?.zamkniete) return { data: dzien, od: g?.przedzialy[0]?.od };
+      if (!g?.zamkniete) return { data: dzien, od: g?.od };
     }
     return null;
   }
@@ -346,7 +338,6 @@ export function utworzWarstwe(zbior: Zbior, dzis: DataIso) {
     return { wiersze, wyjatki };
   }
 
-  const pobierzKomunikat = () => zbior.komunikaty.find((k) => data(k.dzien) === dzis) ?? null;
   /** Treść potwierdzonej informacji. Niepotwierdzonej gość nie widzi. */
   const informacja = (id: Id) => zbior.informacje.find((i) => i.id === id && i.potwierdzona)?.tresc;
 
@@ -432,14 +423,14 @@ export function utworzWarstwe(zbior: Zbior, dzis: DataIso) {
 
   /** Po jednym wpisie z każdego zakresu, razem z miejscem, w którym widzi go gość. */
   function pobierzPodgladZespolu(): PodgladZakresu[] {
-    const komunikat = zbior.komunikaty[0];
+    const praktyczna = zbior.informacje.find((i) => i.potwierdzona)!;
     const wypieki = zbior.listyWypiekow.find((l) => data(l.data) === dzis) ?? zbior.listyWypiekow[0];
     const uprawa = zbior.uprawy[0];
     const wieczor = zbior.wieczory[0];
     const przepis = zbior.przepisy[0];
     const roslina = znajdz(zbior.rosliny, uprawa.roslina);
     const wpisy: Record<Zakres, Omit<PodgladZakresu["wpis"], "imieAutora"> & { autor: Id | null }> = {
-      "informacje-dnia": { rodzaj: "Ważny komunikat", tresc: komunikat.tresc, autor: komunikat.autor, href: "/restauracja", gdzie: "Restauracja" },
+      "informacje-dnia": { rodzaj: "Informacja praktyczna", tresc: `${praktyczna.tresc}.`, autor: praktyczna.autor, href: "/restauracja", gdzie: "Restauracja" },
       sklep: {
         rodzaj: "Lista wypieków na dziś",
         tresc: wielka(wypieki.wypieki.map((w) => znajdz(zbior.produkty, w.produkt).nazwa.toLowerCase()).join(", ")) + ".",
@@ -493,7 +484,6 @@ export function utworzWarstwe(zbior: Zbior, dzis: DataIso) {
     czyZamkniete,
     najblizszeOtwarcie,
     pobierzTydzienKuchni,
-    pobierzKomunikat,
     informacja,
     pobierzWieczory,
     pobierzDjow: () => zbior.dje,

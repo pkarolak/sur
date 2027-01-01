@@ -57,15 +57,6 @@ Ten opis ma wystarczyć do zbudowania tych samych części w React Native albo F
 - **Zachowanie:** zdjęcie albo rysunek z wiersza rośnie do dużego, treść karty wjeżdża od dołu, a lista cofa się w głąb. Karta bez wspólnego obrazu wjeżdża w całości. Zamknięcie jest odwróceniem otwarcia. Pełny ekran wjeżdża z boku, zakładki tylko się przenikają. Na szerokim ekranie jest samo przenikanie.
 - **Bez wsparcia przeglądarki:** animowane jest samo wejście nowego ekranu.
 
-## Status przerwy
-
-- **Przeznaczenie:** mówi o przerwie kuchni, tylko w Restauracji, obok godzin.
-- **Tokeny:** `akcent.tlo`, `akcent.podstawowy`, `typografia.pomocniczy`, `zaokraglenie.pelne`.
-- **Wymiary:** wysokość 30, pole dotyku 44.
-- **Stany:** zwinięty, rozwinięty. W dniu bez przerwy go nie ma.
-- **Zachowanie:** dotknięcie płynnie wysuwa pod spodem pełne zdanie. Tak samo rozwija się tydzień przy „Kuchnia dziś”.
-- **Czytnik ekranu:** przycisk z nazwą i stanem rozwinięcia.
-
 ## Kafle strony Południe
 
 - **Przeznaczenie:** strona startowa pokazuje po jednej rzeczy z działów: dzisiejszą kartę, oferty i mem dnia.

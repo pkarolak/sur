@@ -39,8 +39,6 @@ function Widok({ stan }: { stan: Pora }) {
   const otwarcie = dane.najblizszeOtwarcie("kuchnia");
   // Pierwsze danie główne dnia. Bez menu nie ma czego pokazać, więc ekran zaczyna się od tytułu.
   const naGorze = zamkniete || stan === "rano" ? undefined : dzis?.grupy.flatMap((g) => g.pozycje).find((p) => p.danie.grupa === "dania" && p.danie.zdjecie)?.danie;
-  // Wieczorem przerwa już minęła.
-  const komunikat = stan === "wieczor" ? undefined : dane.pobierzKomunikat()?.tresc;
 
   return (
     <EkranZakladki
@@ -71,7 +69,7 @@ function Widok({ stan }: { stan: Pora }) {
           )}
 
           <Sekcja tytul="Dziś" obok={pelnaData(dane.dzis)}>
-            <GodzinyKuchni godziny={godziny} komunikat={komunikat} />
+            <GodzinyKuchni godziny={godziny} />
             {!dzis || stan === "rano" ? (
               <StanPusty ikona={<CookingPotIcon size={32} />} tytul={t(`Menu pojawi się około ${dane.godzinaDzisiejszejKarty}`)} />
             ) : (

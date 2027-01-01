@@ -1,15 +1,4 @@
-import type { Godziny, InformacjaPraktyczna, Klub, UstawieniaPublikacji, WaznyKomunikat } from "../typy";
-
-export const komunikaty: WaznyKomunikat[] = [
-  {
-    id: "przerwa-dzis",
-    autor: "kamila",
-    dzien: { za: 0 },
-    od: "00:00",
-    do: "18:00",
-    tresc: "Od 15:00 do 18:00 gotujemy dla dużej rezerwacji. Na wynos też wtedy nie wydajemy.",
-  },
-];
+import type { Godziny, InformacjaPraktyczna, Klub, UstawieniaPublikacji } from "../typy";
 
 export const informacje: InformacjaPraktyczna[] = [
   { id: "wynos", autor: "kamila", temat: "Na wynos", tresc: "Opakowanie na wynos do każdego dania 2 zł", potwierdzona: true },
@@ -36,7 +25,6 @@ export const godziny: Godziny[] = [
     },
     niepotwierdzone: [5],
     wyjatki: [
-      { dzien: { za: 0 }, przerwa: { od: "15:00", do: "18:00" }, powod: "duża rezerwacja" },
       { dzien: { data: "2027-01-01" }, godziny: { od: "12:15", do: "19:30" }, powod: "Nowy Rok" },
       { dzien: { data: "2027-01-06" }, godziny: { od: "12:15", do: "19:30" }, powod: "Trzech Króli" },
     ],

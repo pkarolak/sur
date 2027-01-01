@@ -8,7 +8,7 @@ import s from "./Zespol.module.css";
 const ZAKRESY: Record<Zakres, { nazwa: string; obejmuje: string }> = {
   "informacje-dnia": {
     nazwa: "Informacje dnia",
-    obejmuje: "Powitanie, mem dnia, karta dnia, wyprzedane, godziny kuchni, przerwy, informacje praktyczne i klub.",
+    obejmuje: "Powitanie, mem dnia, karta dnia, wyprzedane, godziny kuchni, informacje praktyczne i klub.",
   },
   sklep: { nazwa: "Sklep", obejmuje: "Produkty, ceny, wypieki na dany dzień, Tytka na piątek, promocja miesiąca i dni wolne." },
   gospodarstwo: { nazwa: "Gospodarstwo", obejmuje: "Rośliny, ilości, terminy zbioru i nowości z pola." },
@@ -28,7 +28,7 @@ const W_SANITY = [
   ["Gospodarstwo", "rośliny, uprawy, nowości"],
   ["Przepisy", "powiązane z roślinami, podpisane"],
   ["Milonga", "wieczory, DJ-e, karnet"],
-  ["Lokal", "godziny, komunikaty, klub, pory publikacji"],
+  ["Lokal", "godziny, klub, pory publikacji"],
   ["Osoby", "imię, zakresy, czy konto jest aktywne"],
 ];
 
