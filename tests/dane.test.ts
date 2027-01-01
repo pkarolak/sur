@@ -121,35 +121,12 @@ describe("dania", () => {
     expect(ZNANE.filter((d) => d.zdjecie?.zrodlo === "pogladowe").map((d) => d.id)).toEqual(["zupa-tom-ka", "harira"]);
   });
 
-  it("alergeny grupuje według nazwy i podaje składniki, z których wynikają", () => {
-    expect(warstwa().pobierzDanie("makaron-carbonara")?.alergeny).toEqual([
-      { nazwa: "gluten", skladniki: ["nasz makaron"] },
-      { nazwa: "jaja", skladniki: ["jajko"] },
-      { nazwa: "mleko", skladniki: ["śmietana", "grana padano"] },
-    ]);
-  });
-
-  it("nieznany rodzaj orzechów ma uwagę o orzeszkach ziemnych", () => {
-    const orzechy = (id: string) => warstwa().pobierzDanie(id)?.alergeny.find((a) => a.nazwa === "orzechy");
-    expect(orzechy("kao-pad")?.uwaga).toMatch(/orzeszki ziemne/);
-    expect(orzechy("ciasto-ze-sliwkami")).toMatchObject({ skladniki: ["orzechy", "migdały"], uwaga: expect.stringMatching(/^Poza migdałami.*orzeszki ziemne/) });
-  });
-
-  it("niepełny skład nie może mieć potwierdzonych alergenów", () => {
-    const dania = zbiorPrzykladowy.dania.map((d) =>
-      d.id === "knedle-ze-sliwkami" ? { ...d, alergeny: { stan: "potwierdzone" as const, lista: [{ alergen: "gluten" as const }] } } : d,
-    );
-    expect(sprawdzZbior({ ...zbiorPrzykladowy, dania })).toHaveLength(1);
-  });
-
-  it("alergen spoza składników i pusta lista są błędem", () => {
+  it("każde danie ma składniki i alergeny, a puste listy są błędem", () => {
+    for (const { id } of ZNANE) expect(warstwa().pobierzDanie(id)!.alergeny.length, id).toBeGreaterThan(0);
+    for (const id of ["kao-pad", "ciasto-ze-sliwkami"])
+      expect(warstwa().pobierzDanie(id)?.alergeny).toEqual(expect.arrayContaining(["orzechy", "orzeszki ziemne"]));
     const [pierwsze, drugie, ...reszta] = zbiorPrzykladowy.dania;
-    const dania = [
-      { ...pierwsze, alergeny: { stan: "wstepne" as const, lista: [{ alergen: "ryby" as const, skladnik: "anchois" }] } },
-      { ...drugie, brakuje: undefined, alergeny: { stan: "potwierdzone" as const, lista: [] } },
-      ...reszta,
-    ];
-    expect(sprawdzZbior({ ...zbiorPrzykladowy, dania })).toHaveLength(2);
+    expect(sprawdzZbior({ ...zbiorPrzykladowy, dania: [{ ...pierwsze, alergeny: [] }, { ...drugie, skladniki: [] }, ...reszta] })).toHaveLength(2);
   });
 });
 

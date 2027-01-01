@@ -1,15 +1,10 @@
-import type { Alergen, AlergenyDania, Danie, KartaDnia, Przepis } from "../typy";
-
-const wstepne = (...wpisy: [Alergen, string, string?][]): AlergenyDania => ({
-  stan: "wstepne",
-  lista: wpisy.map(([alergen, skladnik, uwaga]) => ({ alergen, skladnik, ...(uwaga && { uwaga }) })),
-});
+import type { Danie, KartaDnia, Przepis } from "../typy";
 
 /**
  * Nazwy i składniki podało Południe. Zdjęcia są z lokalu, a przy zupach poglądowe.
  * Ceny dorsza, ryby w tom-yum, szparagów, placków z cukinii, leniwych i knedli są przykładowe, wzięte z podobnych dań.
  * Pozostałe ceny są z wpisów Południa.
- * Alergeny wynikają tylko z podanych składników. `brakuje` mówi, czego w tym składzie nie ma.
+ * Alergeny są przykładowe: raczej za dużo niż za mało. Przed wersją produkcyjną podaje je kuchnia.
  */
 export const dania: Danie[] = [
   {
@@ -17,7 +12,7 @@ export const dania: Danie[] = [
     nazwa: "Zupa tom-ka z kurczakiem",
     zdjecie: { plik: "zupa-tom-ka", alt: "Jasna zupa kokosowa z kawałkami kurczaka, warzywami i kolendrą", zrodlo: "pogladowe" },
     skladniki: ["warzywa", "mleko kokosowe", "galangal", "kolendra", "trawa cytrynowa"],
-    brakuje: "wywaru",
+    alergeny: ["skorupiaki", "ryby", "soja", "seler"],
     rosliny: ["kolendra"],
   },
   {
@@ -25,8 +20,7 @@ export const dania: Danie[] = [
     nazwa: "Marokańska zupa harira",
     zdjecie: { plik: "harira", alt: "Gęsta pomidorowa zupa z soczewicą, łyżką śmietany i kolendrą", zrodlo: "pogladowe" },
     skladniki: ["esencjonalny wywar mięsny", "soczewica", "pomidory", "seler", "kumin", "warzywa", "kwaśna śmietana", "kolendra"],
-    brakuje: "składu wywaru",
-    alergeny: wstepne(["seler", "seler"], ["mleko", "kwaśna śmietana"]),
+    alergeny: ["gluten", "mleko", "seler"],
     rosliny: ["kolendra"],
   },
   {
@@ -34,20 +28,14 @@ export const dania: Danie[] = [
     nazwa: "Nasz makaron a’la carbonara",
     zdjecie: { plik: "makaron-carbonara", alt: "Makaron z boczkiem, tartym serem i natką w misce w niebieski wzór", zrodlo: "poludnie", kadr: 100 },
     skladniki: ["nasz makaron", "cebula", "boczek", "jajko", "śmietana", "grana padano", "natka"],
-    alergeny: wstepne(["gluten", "nasz makaron"], ["jaja", "jajko"], ["mleko", "śmietana"], ["mleko", "grana padano"]),
+    alergeny: ["gluten", "jaja", "mleko"],
   },
   {
     id: "kao-pad", autor: "fabri", grupa: "dania", cechy: [], cena: 40,
     nazwa: "Kao Pad, smażony ryż po tajsku",
     zdjecie: { plik: "kao-pad", alt: "Smażony ryż z brokułem, papryką i jajkiem, posypany kolendrą, z ćwiartką cytryny", zrodlo: "poludnie", kadr: 35 },
     skladniki: ["smażony ryż", "sos ostrygowy", "sos sojowy", "jajko", "warzywa", "dymka", "kolendra", "prażony czosnek", "orzechy", "cytryna"],
-    brakuje: "składu obu sosów",
-    alergeny: wstepne(
-      ["jaja", "jajko"],
-      ["soja", "sos sojowy"],
-      ["mieczaki", "sos ostrygowy"],
-      ["orzechy", "orzechy", "Nie wiadomo jeszcze, jakie to orzechy. Mogą to być orzeszki ziemne."],
-    ),
+    alergeny: ["gluten", "skorupiaki", "jaja", "ryby", "orzeszki-ziemne", "soja", "orzechy", "sezam", "mieczaki"],
     rosliny: ["dymka", "kolendra"],
   },
   {
@@ -55,8 +43,7 @@ export const dania: Danie[] = [
     nazwa: "Polędwica z dorsza w zielonym pesto",
     zdjecie: { plik: "dorsz-w-pesto", alt: "Kawałek dorsza w zielonym pesto na czerwonym sosie z warzyw, obok sałata i ćwiartka cytryny", zrodlo: "poludnie", kadr: 75 },
     skladniki: ["polędwica z dorsza", "zielone pesto", "cebula", "marchew", "papryka", "seler naciowy", "kolendra", "ryż jaśminowy", "sałata z winegretem"],
-    brakuje: "składu pesto i winegretu",
-    alergeny: wstepne(["ryby", "polędwica z dorsza"], ["seler", "seler naciowy"]),
+    alergeny: ["gluten", "ryby", "mleko", "orzechy", "seler", "gorczyca", "siarczyny"],
     rosliny: ["salata", "kolendra"],
   },
   {
@@ -65,15 +52,14 @@ export const dania: Danie[] = [
     nazwaNaLiscie: "Empanady z wołowiną",
     zdjecie: { plik: "empanady-z-wolowina", alt: "Upieczone na złoto empanady z zaplecionym brzegiem na blasze", zrodlo: "poludnie" },
     skladniki: ["wołowina", "oliwki", "papryka", "mozzarella", "oregano", "salsa pomidorowa"],
-    brakuje: "ciasta",
-    alergeny: wstepne(["mleko", "mozzarella"]),
+    alergeny: ["gluten", "jaja", "mleko"],
   },
   {
     id: "placki-ziemniaczane", autor: "fabri", grupa: "dania", cechy: ["jarskie"], cena: 38,
     nazwa: "Placki ziemniaczane z kiszoną kapustą",
     zdjecie: { plik: "placki-ziemniaczane", alt: "Ciemno upieczony placek ze szpinakiem, pieczonymi korzeniami, burakiem i białym kleksem na wierzchu", zrodlo: "poludnie" },
     skladniki: ["ziemniaki", "kiszona kapusta", "mąka z ciecierzycy", "szpinak na mleku kokosowym", "pieczone warzywa okopowe"],
-    brakuje: "białego dodatku, który widać na zdjęciu",
+    alergeny: ["gluten", "jaja", "mleko"],
     rosliny: ["szpinak"],
   },
   {
@@ -82,7 +68,7 @@ export const dania: Danie[] = [
     nazwaNaLiscie: "Szparagi z ziemniakami",
     zdjecie: { plik: "szparagi", alt: "Zielone szparagi, chutney z rabarbaru, kawałek zapiekanych ziemniaków i miseczka mizerii", zrodlo: "poludnie" },
     skladniki: ["szparagi", "chutney z rabarbaru", "ziemniaki dauphinoise", "mizeria z ogórków i rzodkiewek"],
-    brakuje: "składu ziemniaków dauphinoise i mizerii",
+    alergeny: ["mleko", "gorczyca", "siarczyny"],
   },
   {
     id: "makaron-kastylijski", autor: "fabri", grupa: "dania", cechy: [], cena: 46,
@@ -90,16 +76,14 @@ export const dania: Danie[] = [
     nazwaNaLiscie: "Makaron kastylijski z polędwiczką",
     zdjecie: { plik: "makaron-kastylijski", alt: "Makaron w pomarańczowym sosie z plastrami mięsa, oliwkami, serem w słupkach i natką", zrodlo: "poludnie" },
     skladniki: ["nasz makaron", "polędwiczka wieprzowa", "sos śmietanowo-pomidorowy", "pieczarki", "borowik", "tymianek", "owczy ser Manchego", "oliwki hiszpańskie", "natka"],
-    brakuje: "pełnego składu sosu",
-    alergeny: wstepne(["gluten", "nasz makaron"], ["mleko", "sos śmietanowo-pomidorowy"], ["mleko", "owczy ser Manchego"]),
+    alergeny: ["gluten", "jaja", "mleko", "seler", "siarczyny"],
   },
   {
     id: "placki-z-cukinii", autor: "fabri", grupa: "dania", cechy: [], cena: 38,
     nazwa: "Placki z cukinii i ziemniaków",
     zdjecie: { plik: "placki-z-cukinii", alt: "Rumiany placek z cukinii i ziemniaków, miseczka pomidorów z dymką i biały sos", zrodlo: "poludnie", kadr: 78 },
     skladniki: ["cukinia", "ziemniaki", "sos tzatziki", "sałatka z pomidorów"],
-    brakuje: "reszty składników placków i sosu",
-    alergeny: wstepne(["mleko", "sos tzatziki"]),
+    alergeny: ["gluten", "jaja", "mleko"],
     rosliny: ["cukinia"],
   },
   {
@@ -108,24 +92,21 @@ export const dania: Danie[] = [
     nazwaNaLiscie: "Ryba w bulionie tom-yum",
     zdjecie: { plik: "ryba-tom-yum", alt: "Ryż z kawałkiem ryby, jarmużem, burakiem i pieczonymi warzywami w żółtym bulionie", zrodlo: "poludnie", kadr: 64 },
     skladniki: ["ryba", "pieczone warzywa", "bulion tom-yum", "jarmuż", "burak", "ryż jaśminowy"],
-    brakuje: "składu bulionu",
-    alergeny: wstepne(["ryby", "ryba"]),
+    alergeny: ["skorupiaki", "ryby", "soja", "seler", "mieczaki"],
   },
   {
     id: "leniwe-pierogi", autor: "fabri", grupa: "slodkie", cechy: [], cena: 38,
     nazwa: "Leniwe pierogi z czarną porzeczką",
     zdjecie: { plik: "leniwe-pierogi", alt: "Leniwe pierogi polane masłem, z jogurtem i czarną porzeczką na środku", zrodlo: "poludnie" },
     skladniki: ["skórka z pomarańczy", "klarowane masło", "jogurt", "czarna porzeczka"],
-    brakuje: "składników samych pierogów",
-    alergeny: wstepne(["mleko", "klarowane masło"], ["mleko", "jogurt"]),
+    alergeny: ["gluten", "jaja", "mleko"],
   },
   {
     id: "knedle-ze-sliwkami", autor: "fabri", grupa: "slodkie", cechy: [], cena: 38,
     nazwa: "Knedle ze śliwkami",
     zdjecie: { plik: "knedle-ze-sliwkami", alt: "Cztery knedle w jasnym sosie, posypane zrumienioną bułką", zrodlo: "poludnie" },
     skladniki: ["śliwki", "bułka na maśle", "redukcja cynamonowa"],
-    brakuje: "ciasta na knedle i składu redukcji",
-    alergeny: wstepne(["gluten", "bułka na maśle"], ["mleko", "bułka na maśle"]),
+    alergeny: ["gluten", "jaja", "mleko"],
   },
   {
     id: "ciasto-ze-sliwkami", autor: "fabri", grupa: "slodkie", cechy: [], cena: 20,
@@ -133,11 +114,7 @@ export const dania: Danie[] = [
     nazwaNaLiscie: "Ciasto orzechowo-migdałowe",
     zdjecie: { plik: "ciasto-ze-sliwkami", alt: "Okrągłe ciasto z połówkami śliwek, jeszcze w tortownicy", zrodlo: "poludnie", kadr: 42 },
     skladniki: ["orzechy", "migdały", "śliwki"],
-    brakuje: "reszty składników ciasta",
-    alergeny: wstepne(
-      ["orzechy", "orzechy", "Poza migdałami nie wiadomo jeszcze, jakie to orzechy. Mogą to być orzeszki ziemne."],
-      ["orzechy", "migdały"],
-    ),
+    alergeny: ["gluten", "jaja", "orzeszki-ziemne", "mleko", "orzechy"],
   },
 ];
 

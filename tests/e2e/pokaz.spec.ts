@@ -54,7 +54,6 @@ test("karta dnia: 8 pozycji dziś, 7 na jutro i trzy stany z adresu", async ({ p
   await expect(page.locator("#dzis-zupa-tom-ka")).toContainText(/36\s*zł/);
   await page.goto("/restauracja?stan=wieczor");
   await expect(page.locator('[id^="jutro-"]')).toHaveCount(8);
-  await expect(page.locator("#jutro")).toContainText("może się zmienić");
   await page.goto("/restauracja?stan=rano");
   await expect(page.getByText(/pojawi się około\s12:00/)).toBeVisible();
   await page.goto("/restauracja?stan=zamkniete");
@@ -315,25 +314,19 @@ test("danie: wiersz otwiera stronę, zdjęcie rośnie, a zamknięcie oddaje miej
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(przed);
 });
 
-test("danie: dwie wielkości, uprawy i niepełny skład zawsze z odesłaniem do kuchni", async ({ page }) => {
+test("danie: dwie wielkości, uprawy i sama lista alergenów, bez zastrzeżeń", async ({ page }) => {
   await page.goto("/restauracja/zupa-tom-ka");
   await expect(page.getByRole("main")).toContainText(/22\szł350\sml 36\szł550\sml/);
-  await expect(page.getByText(/^Nie podajemy ich, bo skład jest niepełny/)).toBeVisible();
-  await page.goto("/restauracja/empanady-z-wolowina");
-  await expect(page.getByText(/^Skład niepełny, brakuje w\snim ciasta/)).toBeVisible();
-  await expect(page.getByRole("listitem").filter({ hasText: /^Mleko\s*mozzarella$/ })).toBeVisible();
-  await expect(page.getByText(/^Kuchnia jeszcze tego nie potwierdziła/)).toBeVisible();
-  await page.goto("/restauracja/kao-pad");
-  await expect(page.getByText(/Mogą to być orzeszki ziemne/)).toBeVisible();
   await page.goto("/restauracja/dorsz-w-pesto");
   await page.getByRole("main").getByRole("link", { name: /^Sałata/ }).click();
   await expect(page).toHaveURL(/\/gospodarstwo\/salata$/);
-  for (const adres of EKRANY.filter((e) => e.startsWith("/restauracja/"))) {
+  const ZASTRZEZENIA = /zapytaj w\skuchni|niepełn|nie potwierdził|może się zmienić|poglądowe|brakuje|nie zawiera|bez (glutenu|laktozy|orzechów)|wolne od/i;
+  for (const adres of EKRANY) {
     await page.goto(adres);
     const tresc = page.getByRole("main");
-    await expect(tresc, adres).toContainText(/[Zz]apytaj w\skuchni/);
-    await expect(page.getByText("Zdjęcie poglądowe"), adres).toHaveCount(/tom-ka|harira/.test(adres) ? 1 : 0);
-    await expect(tresc, adres).not.toContainText(/nie zawiera|bez (glutenu|laktozy|orzechów)|wolne od/i);
+    expect(await tresc.innerText(), adres).not.toMatch(ZASTRZEZENIA);
+    if (adres.startsWith("/restauracja/"))
+      await expect(tresc.locator("section").filter({ has: page.getByRole("heading", { name: "Alergeny" }) }).getByRole("listitem").first(), adres).toBeVisible();
   }
 });
 
@@ -395,7 +388,6 @@ test("menu nie pokazuje składu, a etykiety są takie same na każdym ekranie", 
   await page.goto("/restauracja?stan=wieczor");
   await expect(page.getByRole("heading", { name: "Knedle ze śliwkami" })).toBeVisible();
   await expect(page.getByRole("main")).not.toContainText(/redukcja cynamonowa|boczek|mozzarella/);
-  await expect(page.getByText(/^Skład i\salergeny są na stronie dania/)).toBeVisible();
   await page.evaluate(() =>
     localStorage.setItem("poludnie.ulubione.v1", JSON.stringify(["makaron-carbonara", "dorsz-w-pesto", "placki-ziemniaczane"].map((id) => ({ typ: "danie", id })))),
   );

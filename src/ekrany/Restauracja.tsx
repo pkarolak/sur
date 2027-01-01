@@ -90,14 +90,14 @@ function Widok({ stan }: { stan: Stan }) {
                 {dzis.wstep && <Wiadomosc autor={dzis.wstep.autor} tresc={dzis.wstep.tresc} />}
                 <Menu karta={dzis} dzien="dzis" />
                 <p className={s.podKarta}>
-                  {t(`Skład i alergeny są na stronie dania, na razie niepełne. Przy alergii zapytaj w kuchni. Karta z ${dzis.ostatniaZmiana}.`)}
+                  {t(`Karta z ${dzis.ostatniaZmiana}.`)}
                 </p>
               </>
             )}
           </Sekcja>
 
           {jutro && (
-            <Sekcja id="jutro" tytul="Jutro" obok={`${pelnaData(jutro.data)}, może się zmienić`}>
+            <Sekcja id="jutro" tytul="Jutro" obok={pelnaData(jutro.data)}>
               <GodzinyKuchni godziny={dane.godzinyDnia("kuchnia", jutro.data)} />
               <Menu karta={jutro} dzien="jutro" />
             </Sekcja>

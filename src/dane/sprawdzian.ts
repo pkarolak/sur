@@ -68,10 +68,7 @@ export function sprawdzZbior(zbior: Zbior): string[] {
     if (d.nazwaNaLiscie && !slowa(d.nazwaNaLiscie).every((w) => slowa(d.nazwa).includes(w))) bledy.push(`dania/${d.id}: nazwa na liście ma słowo spoza pełnej nazwy`);
     wskazuje(`dania/${d.id}`, "rosliny", d.rosliny);
     if (d.zdjecie && !d.zdjecie.alt.trim()) bledy.push(`dania/${d.id}: zdjęcie bez opisu`);
-    if (d.alergeny?.lista.length === 0) bledy.push(`dania/${d.id}: pusta lista alergenów wygląda jak „nie zawiera”`);
-    if (d.brakuje && d.alergeny?.stan === "potwierdzone") bledy.push(`dania/${d.id}: potwierdzone alergeny przy niepełnym składzie`);
-    for (const { alergen, skladnik } of d.alergeny?.lista ?? [])
-      if (skladnik && !d.skladniki?.includes(skladnik)) bledy.push(`dania/${d.id}: „${alergen}” wynika ze składnika, którego nie ma na liście`);
+    if (!d.skladniki.length || !d.alergeny.length) bledy.push(`dania/${d.id}: brak składników albo alergenów`);
   }
   for (const p of zbior.przepisy) {
     if (!p.rosliny.length || !p.skladniki.length || !p.kroki.length) bledy.push(`przepisy/${p.id}: brak rośliny, składników albo kroków`);

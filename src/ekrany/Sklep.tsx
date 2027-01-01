@@ -66,7 +66,7 @@ function Widok({ stan }: { stan: Stan }) {
       )}
 
       {jutro && (
-        <Sekcja tytul="Jutro z pieca" obok="może się zmienić">
+        <Sekcja tytul="Jutro z pieca" obok={pelnaData(jutro.data)}>
           <Lista>
             {jutro.wypieki.map((x) => (
               <WierszProduktu key={x.produkt.id} produkt={x.produkt} uwaga={x.uwaga} zeStanem={false} />

@@ -75,19 +75,11 @@ export type Alergen =
   | "gluten" | "skorupiaki" | "jaja" | "ryby" | "orzeszki-ziemne" | "soja" | "mleko"
   | "orzechy" | "seler" | "gorczyca" | "sezam" | "siarczyny" | "lubin" | "mieczaki";
 
-/**
- * Wstępne wynikają wprost z podanych składników, a potwierdzone podaje kuchnia.
- * Brak grupy na liście nie znaczy, że danie jej nie zawiera.
- */
-export type AlergenyDania =
-  | { stan: "wstepne"; lista: { alergen: Alergen; skladnik: string; uwaga?: string }[] }
-  | { stan: "potwierdzone"; lista: { alergen: Alergen; skladnik?: string; uwaga?: string }[] };
-
 export interface ZdjecieDania {
   /** Nazwa bez rozmiaru i rozszerzenia, np. „makaron-carbonara”. Pliki leżą w `public/zdjecia/dania`. */
   plik: string;
   alt: string;
-  /** „poludnie” to zdjęcie tego dania z lokalu, „pogladowe” dostaje podpis na stronie dania. */
+  /** „poludnie” to zdjęcie tego dania z lokalu, „pogladowe” jest do podmiany. */
   zrodlo: "poludnie" | "pogladowe";
   /** Kwadratowa miniatura obcina boki. 0 trzyma lewy brzeg zdjęcia, 100 prawy, a bez pola zostaje środek. */
   kadr?: number;
@@ -106,11 +98,9 @@ export interface Danie extends Wpis, Cennik {
   /** Krótsza nazwa na listy, tylko ze słów pełnej. Potrzebna, gdy pełna nie mieści się w dwóch wierszach. */
   nazwaNaLiscie?: string;
   zdjecie?: ZdjecieDania;
-  /** Puste, gdy kuchnia nie podała jeszcze składników. */
-  skladniki?: string[];
-  /** Czego w składzie nie ma, choć musi być w daniu, np. „ciasta”. Dopełniacz, bo strona pisze „brakuje w nim…”. */
-  brakuje?: string;
-  alergeny?: AlergenyDania;
+  skladniki: string[];
+  /** W pokazie przykładowe. Przed wersją produkcyjną podaje je kuchnia. */
+  alergeny: Alergen[];
   grupa: GrupaDania;
   cechy: CechaDania[];
   rosliny?: Id[];

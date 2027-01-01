@@ -38,7 +38,7 @@ export function PrzykladowyMail() {
             </li>
           ))}
         </ul>
-        <p className={`${s.stopka} ${s.drobny}`}>{t("Jutrzejsze menu może się zmienić. O czym piszemy, ustawisz w Ulubionych.")}</p>
+        <p className={`${s.stopka} ${s.drobny}`}>{t("O czym piszemy, ustawisz w Ulubionych.")}</p>
       </article>
     </Ekran>
   );

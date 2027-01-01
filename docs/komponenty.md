@@ -13,32 +13,40 @@ Ten opis ma wystarczyć do zbudowania tych samych części w React Native albo F
 - Ceny, godziny i liczniki mają cyfry równej szerokości.
 - Wciśnięty przycisk zmniejsza się do 97%, wiersz do 98,5%.
 - O tym, że dane są przykładowe, mówi tylko przypis na dole ekranu. O tym, że oferta jest propozycją, mówi jedno słowo na ekran.
-- Treść omija wycięcia ekranu i pasek systemowy. Na szerokim ekranie aplikacja jest kolumną szerokości 480.
+- Treść omija wycięcia ekranu i pasek systemowy. Na szerokim ekranie aplikacja jest kolumną szerokości 600.
+- Przyciski w nagłówku, pasek zakładek i arkusze są ze szkła: rozmywają to, co pod nimi, mają jasną krawędź i cień. Tekst na szkle jest czytelny nad bielą i nad czernią. Bez rozmycia zostaje pełne tło.
 
 ## Pasek zakładek
 
 - **Przeznaczenie:** przełącza cztery główne działy. Jest na każdym ekranie gościa, nie ma go na stronie zespołu.
-- **Tokeny:** `tlo.pasek`, `linia`, `akcent.tlo`, `akcent.podstawowy`, `tekst.glowny`, `typografia.zakladka`, `zaokraglenie.pelne`.
-- **Wymiary:** wysokość 60, odstęp 12 od boków i od dolnej bezpiecznej krawędzi, ikona 24. Kapsuła z półprzezroczystym tłem, rozmyciem 20, cienką krawędzią i lekkim cieniem.
-- **Stany:** wybrana zakładka ma wypełnioną ikonę i tło akcentu; pozostałe mają ikonę konturową.
-- **Zachowanie:** zakładka pamięta ostatni ekran i przewinięcie. Dotknięcie wybranej zakładki wraca na jej początek. Przy bardzo dużym tekście pasek rośnie w górę.
+- **Tokeny:** `szklo.*`, `akcent.tlo`, `akcent.podstawowy`, `tekst.glowny`, `typografia.zakladka`, `zaokraglenie.pelne`, `sprezyna.zywa`.
+- **Wymiary:** kapsuła ze szkła nad dolną bezpieczną krawędzią, ikona 24, pole dotyku co najmniej 44.
+- **Stany:** wybrana zakładka ma wypełnioną ikonę, a jeden wspólny znacznik przepływa pod nią. Pasek maleje przy czytaniu w dół i wraca przy ruchu w górę.
+- **Zachowanie:** dotknięcie zakładki zamyka otwarte karty. Zakładka otwiera się na swoim początku i pamięta przewinięcie. Ponowne dotknięcie wybranej przewija do góry.
 - **Czytnik ekranu:** obszar „Zakładki”; nazwa zakładki i informacja, która jest bieżąca.
 
 ## Nagłówek z dużym tytułem
 
-- **Przeznaczenie:** mówi, gdzie jest gość, i prowadzi wstecz albo do Ulubionych.
-- **Tokeny:** `typografia.duzy-tytul`, `typografia.drobny` (wiersz nad tytułem), `typografia.naglowek` (mały tytuł), `tlo.naglowek`, `linia`.
+- **Przeznaczenie:** mówi, gdzie jest gość. Zamyka kartę, prowadzi wstecz albo do Ulubionych.
+- **Tokeny:** `typografia.duzy-tytul`, `typografia.drobny` (wiersz nad tytułem), `typografia.naglowek` (mały tytuł), `szklo.*`.
 - **Wymiary:** okrągłe przyciski 44, ikona 22.
-- **Stany:** rozwinięty; zwinięty, gdy duży tytuł wyjechał poza ekran. Wtedy pojawia się mały tytuł na rozmytym tle z cienką krawędzią. Na ekranie szczegółów tło pojawia się już wtedy, gdy tytuł wjeżdża pod przycisk wstecz.
-- **Zachowanie:** na zakładce po prawej jest serce, na ekranie szczegółów po lewej „Wstecz”. Wstecz wraca do poprzedniego ekranu, a po wejściu z linku o poziom wyżej.
-- **Czytnik ekranu:** duży tytuł jest nagłówkiem pierwszego poziomu, mały jest pomijany. Przyciski: „Wstecz”, „Ulubione”.
+- **Stany:** rozwinięty; zwinięty, gdy duży tytuł wyjechał poza ekran. Wtedy między przyciskami pojawia się mały tytuł na własnym szkle.
+- **Zachowanie:** na zakładce po prawej jest serce Ulubionych. Karta ma po lewej krzyżyk, a po prawej serce wpisu. Ulubione, Klub i inne pełne ekrany mają po lewej „Wstecz”, które wraca tam, skąd gość przyszedł.
+- **Czytnik ekranu:** duży tytuł jest nagłówkiem pierwszego poziomu, mały jest pomijany. Przyciski: „Zamknij”, „Wstecz”, „Ulubione”.
+
+## Karta wpisu
+
+- **Przeznaczenie:** danie, produkt, Tytka, roślina, przepis, wieczór i karnet. Leży na ekranie, z którego ją otwarto.
+- **Tokeny:** `zaokraglenie.arkusz`, `glebia.*`, `sprezyna.arkusz`, `ruch.otwarcie`.
+- **Zachowanie:** krzyżyk, ściągnięcie w dół, Escape i powrót przeglądarki robią to samo: odsłaniają ekran pod spodem, w tym samym miejscu i stanie. Karta otwarta z karty kładzie się na niej, a zaznaczona zakładka się nie zmienia. Karta otwarta z linku zamyka się do początku swojej zakładki.
+- **Ściąganie:** palcem od początku treści, myszą za zdjęcie albo rysunek. Zamyka po 28% wysokości ekranu albo przy szybkim ruchu, inaczej wraca.
+- **Czytnik ekranu:** przycisk „Zamknij”; po zamknięciu fokus trafia na treść odsłoniętego ekranu.
 
 ## Przejścia między ekranami
 
-- **Przeznaczenie:** pokazują, czy gość wszedł głębiej, wrócił, czy zmienił zakładkę.
-- **Tokeny:** `ruch.ekran`, `krzywa.ekran`; zmiana zakładki `ruch.szybki`.
-- **Wymiary:** nowy ekran wjeżdża z 32% szerokości i nabiera krycia, stary cofa się o 10% i gaśnie. Wstecz odwrotnie. Zakładki tylko się przenikają. Na szerokim ekranie jest samo przenikanie.
-- **Zachowanie:** rysunek z wiersza rośnie do rysunku na ekranie szczegółów, a przy powrocie maleje. Nagłówek i pasek zakładek stoją w miejscu. Lista wraca na swoje przewinięcie.
+- **Przeznaczenie:** pokazują, czy gość otworzył kartę, zamknął ją, wszedł na pełny ekran, czy zmienił zakładkę.
+- **Tokeny:** `ruch.otwarcie` i `sprezyna.arkusz` (karta), `ruch.ekran` i `krzywa.ekran` (pełny ekran), `ruch.szybki` (zakładka).
+- **Zachowanie:** zdjęcie albo rysunek z wiersza rośnie do dużego, treść karty wjeżdża od dołu, a lista cofa się w głąb. Karta bez wspólnego obrazu wjeżdża w całości. Zamknięcie jest odwróceniem otwarcia. Pełny ekran wjeżdża z boku, zakładki tylko się przenikają. Na szerokim ekranie jest samo przenikanie.
 - **Bez wsparcia przeglądarki:** animowane jest samo wejście nowego ekranu.
 
 ## Status przerwy
@@ -108,7 +116,7 @@ Ten opis ma wystarczyć do zbudowania tych samych części w React Native albo F
 - **Tokeny:** w tekście `stan.dostepny` i podkreślenie; jako wiersz `typografia.naglowek` ze strzałką.
 - **Wymiary:** pole dotyku 44 także w środku zdania.
 - **Stany:** zwykły, wciśnięty. Powiązanie, którego nie ma, nie zostawia pustego miejsca.
-- **Zachowanie:** otwiera ekran o poziom głębiej; wstecz wraca w to samo miejsce.
+- **Zachowanie:** otwiera kartę na bieżącym ekranie; zamknięcie wraca w to samo miejsce.
 - **Czytnik ekranu:** nagłówek nad wierszem mówi, dokąd prowadzi, np. „W sklepie”.
 
 ## Lista kroków przepisu
@@ -186,10 +194,10 @@ Ten opis ma wystarczyć do zbudowania tych samych części w React Native albo F
 ## Przypis o wersji pokazowej
 
 - **Przeznaczenie:** jedyne miejsce na ekranie, które mówi, że dane są przykładowe. W pełnej wersji znika.
-- **Tokeny:** `tekst.drugi`, `typografia.drobny`; arkusz `tlo.karta`, `zaokraglenie.arkusz`, `tlo.zaslona`.
+- **Tokeny:** `tekst.drugi`, `typografia.drobny`; arkusz `szklo.*`, `zaokraglenie.arkusz`, `tlo.zaslona`.
 - **Wymiary:** jeden wiersz na końcu treści, pole dotyku 44.
 - **Stany:** arkusz zamknięty, arkusz otwarty.
-- **Zachowanie:** otwiera arkusz od dołu: wybór pory dnia (Restauracja i Sklep), co jest prawdziwe, co przykładowe, a co jest propozycją. Zamyka go „Gotowe”, dotknięcie tła albo klawisz Escape.
+- **Zachowanie:** otwiera arkusz od dołu: wybór pory dnia (Restauracja i Sklep), co jest prawdziwe, co przykładowe, a co jest propozycją. Zamyka go „Gotowe”, ściągnięcie w dół, dotknięcie tła albo klawisz Escape.
 - **Czytnik ekranu:** okno „Wersja pokazowa”; fokus zostaje w środku, a po zamknięciu wraca na przypis.
 
 ## Karnet z polami
