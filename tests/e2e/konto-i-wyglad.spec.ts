@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const ZAKLADKI = ["/restauracja", "/sklep", "/gospodarstwo", "/milonga"];
+const ZAKLADKI = ["/", "/restauracja", "/sklep", "/gospodarstwo", "/milonga"];
 const motyw = (page: Page) => page.evaluate(() => document.documentElement.dataset.motyw);
 const pasek = (page: Page) => page.locator('meta[name="theme-color"]').getAttribute("content");
 const menu = (page: Page) => page.getByRole("dialog", { name: "Więcej" });
@@ -9,7 +9,7 @@ const otworzMenu = async (page: Page) => {
   await expect(menu(page)).toBeVisible();
 };
 
-test("cztery zakładki mają w rogu logowanie i menu, a strona Południe nie", async ({ page }) => {
+test("każda zakładka ma w rogu logowanie i menu", async ({ page }) => {
   for (const szerokosc of [320, 390]) {
     await page.setViewportSize({ width: szerokosc, height: 844 });
     for (const adres of ZAKLADKI) {
@@ -25,8 +25,32 @@ test("cztery zakładki mają w rogu logowanie i menu, a strona Południe nie", a
       expect(await maly.evaluate((e) => e.scrollWidth - e.clientWidth), `${adres} ${szerokosc}`).toBeLessThanOrEqual(0);
     }
   }
-  await page.goto("/");
-  await expect(page.locator("header[data-naglowek]").getByRole("button")).toHaveCount(0);
+});
+
+test("przyciski na stronie Południe nie nachodzą na logo i zostają na pasku po przewinięciu", async ({ page }) => {
+  for (const szerokosc of [320, 390]) {
+    await page.setViewportSize({ width: szerokosc, height: 844 });
+    await page.goto("/", { waitUntil: "networkidle" });
+    const konto = page.getByRole("button", { name: "Zaloguj", exact: true });
+    const obok = async (logo: string) => {
+      const [l, k] = [(await page.locator(logo).boundingBox())!, (await konto.boundingBox())!];
+      expect(l.x + l.width, `${logo} ${szerokosc}`).toBeLessThanOrEqual(k.x);
+    };
+    await obok("main h1 img");
+    await page.evaluate(() => scrollTo(0, 400));
+    const male = page.locator("header img");
+    await expect(male).toBeVisible();
+    // Przyciski stoją na środku wysokości paska i dają się dotknąć.
+    await expect.poll(async () => {
+      const [l, k] = [(await male.boundingBox())!, (await konto.boundingBox())!];
+      return Math.round(l.y + l.height / 2 - k.y - k.height / 2);
+    }).toBe(0);
+    await obok("header img");
+    const r = (await page.getByRole("button", { name: "Więcej" }).boundingBox())!;
+    await page.mouse.click(r.x + r.width / 2, r.y + r.height / 2);
+    await expect(menu(page)).toBeVisible();
+    expect(await page.evaluate(() => scrollY)).toBe(400);
+  }
 });
 
 test("logowanie, konto i wylogowanie", async ({ page }) => {

@@ -15,7 +15,7 @@ import s from "./Ekran.module.css";
 
 interface Wlasciwosci {
   tytul: string;
-  /** Samo logo lokalu na środku, bez przycisków i wiersza nad nim. Tytuł zostaje jego opisem. */
+  /** Logo lokalu w miejscu tytułu, bez wiersza nad nim. Tytuł zostaje jego opisem. */
   logo?: boolean;
   nadtytul?: string;
   /** Karta wpisu i jej własna zakładka. Zamyka się krzyżykiem i odsłania ekran, z którego ją otwarto. */
@@ -87,7 +87,7 @@ export function Ekran({ tytul, logo, nadtytul, karta, wstecz, podTytulem, serce,
 
   return (
     <>
-      <header ref={gora} className={s.gora} data-naglowek="" data-logo={logo || undefined} data-zakladka={(!wyzej && !logo) || undefined} data-brzeg={(wyzej ? podTrescia || zwiniety : zwiniety) || undefined} data-zwiniety={zwiniety || undefined}>
+      <header ref={gora} className={s.gora} data-naglowek="" data-logo={logo || undefined} data-zakladka={!wyzej || undefined} data-brzeg={(wyzej ? podTrescia || zwiniety : zwiniety) || undefined} data-zwiniety={zwiniety || undefined}>
         {wyzej ? (
           <button
             type="button"
@@ -102,7 +102,7 @@ export function Ekran({ tytul, logo, nadtytul, karta, wstecz, podTytulem, serce,
           <span />
         )}
         <span ref={pasek} className={`szklo ${logo ? `szklo-geste ${s.pasekLogo}` : s.malyTytul}`} aria-hidden="true">{logo ? <Logo /> : <span>{tytul}</span>}</span>
-        {wyzej || logo ? (
+        {wyzej ? (
           serce ?? <span />
         ) : (
           <div className={s.akcje}>

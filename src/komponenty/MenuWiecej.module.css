@@ -1,10 +1,10 @@
 /* Menu wyrasta z przycisku. Przeglądarka bez `@starting-style` pokazuje je od razu. */
 .menu {
   position: fixed;
-  inset: calc(env(safe-area-inset-top) + var(--wymiar-naglowek))
+  inset: calc(env(safe-area-inset-top) + var(--wymiar-naglowek) + var(--zjazd, 0px))
     max(var(--odstep-l), env(safe-area-inset-right), calc(50% - var(--wymiar-kolumna) / 2 + var(--odstep-l))) auto auto;
   width: min(276px, 100vw - 2 * var(--odstep-l));
-  max-height: calc(100dvh - env(safe-area-inset-top) - var(--wymiar-naglowek) - var(--odstep-l));
+  max-height: calc(100dvh - env(safe-area-inset-top) - var(--wymiar-naglowek) - var(--zjazd, 0px) - var(--odstep-l));
   border: 0;
   border-radius: var(--zaokraglenie-arkusz);
   color: var(--kolor-tekst-glowny);

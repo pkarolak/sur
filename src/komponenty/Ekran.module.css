@@ -1,3 +1,9 @@
+/* Miejsce na dwa przyciski w rogu i odstęp przed nimi, liczone od marginesu treści. */
+.gora,
+.tytulowy {
+  --obok-przyciskow: calc(2 * (var(--wymiar-dotyk) + var(--odstep-s)) + var(--odstep-s));
+}
+
 /* Nagłówek to trzy osobne szkła nad treścią: przycisk, tytuł i serce albo dwa przyciski zakładki. Sam nie ma tła. */
 .gora {
   position: sticky;
@@ -19,6 +25,7 @@
 
 .akcje {
   display: flex;
+  grid-column: -2;
   gap: var(--odstep-s);
   justify-self: end;
 }
@@ -79,13 +86,21 @@
   grid-template-rows: var(--wymiar-dotyk);
 }
 
+/* Pasek z logo jest wyższy od przycisków, więc zjeżdżają na jego środek, a menu razem z nimi. */
+.gora[data-logo] .akcje {
+  transform: translateY(var(--zjazd, 0px));
+  transition: transform var(--czas-sprezyna-arkusz) var(--krzywa-sprezyna-arkusz);
+}
+
+.gora[data-logo][data-zwiniety] {
+  --zjazd: 10px;
+}
+
 /* Logo po przewinięciu: pasek na całą szerokość, także pod paskiem stanu. Leży nad treścią, więc niczego nie przesuwa. */
 .gora > .pasekLogo {
   position: absolute;
   inset: 0 0 auto;
-  display: grid;
-  justify-items: center;
-  padding: calc(env(safe-area-inset-top) + var(--odstep-s)) 0 var(--odstep-m);
+  padding: calc(env(safe-area-inset-top) + var(--odstep-s)) 0 var(--odstep-m) max(var(--odstep-xl), env(safe-area-inset-left));
   box-shadow: 0 1px 0 var(--kolor-linia);
   visibility: hidden;
   opacity: 0;
@@ -100,11 +115,14 @@
 
 /* Wysokość jest stała, a szerokość wynika z proporcji pliku. */
 .pasekLogo img {
+  display: block;
   width: auto;
   height: 64px;
-  max-width: 62vw;
+  max-width: calc(100% - var(--obok-przyciskow));
   object-fit: contain;
+  object-position: left;
   transform: scale(1.3);
+  transform-origin: left;
   transition: transform var(--czas-sprezyna-arkusz) var(--krzywa-sprezyna-arkusz);
 }
 
@@ -239,16 +257,15 @@
   hyphens: auto;
 }
 
-/* Nagłówek nad logo jest pusty, więc logo wchodzi pod niego. */
+/* Logo stoi przy lewej krawędzi, jak tytuły innych zakładek, i mieści się obok przycisków. */
 .zLogo {
-  margin-block: calc(var(--odstep-xxl) - var(--wymiar-naglowek)) var(--odstep-xxl);
+  margin-block: calc(var(--odstep-l) - var(--wymiar-naglowek)) var(--odstep-xl);
 }
 
 .zLogo img {
   display: block;
-  width: min(62vw, 240px);
+  width: min(100% - var(--obok-przyciskow), 240px);
   height: auto;
-  margin-inline: auto;
 }
 
 /* Plik jest ciemny na przezroczystym tle. Odwrócenie jasności działa z każdym takim plikiem i zachowuje barwy. */
