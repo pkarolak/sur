@@ -11,7 +11,7 @@ Nazwy pól są w `src/dane/typy.ts`. Ważny komunikat (`dzien`, `od`, `do`, `tre
 | Gospodarstwo | `/gospodarstwo` | uprawa: `stan`, `ilosc`, `zbior`; roślina: `nazwa`; wydarzenie: `data`, `tytul`, `tresc`, `rosliny` |
 | Roślina | `/gospodarstwo/[roslina]` | roślina: `nazwa`, `opis`; uprawa; przepisy i produkty z tą rośliną; dania z dzisiejszej karty, gdy roślina jest na liście `zNaszychUpraw` |
 | Przepis | `/gospodarstwo/przepisy/[przepis]` | `tytul`, `podpis`, `porcje`, `czas`, `skladniki`, `kroki`, `notka`, `rosliny` |
-| Milonga | `/milonga` | wieczór: `data`, `od`, `do`, `stan`, `muzyka`, `cenaWejscia`, `dje`; karnet: `nazwa`, `cena`, `liczbaWejsc`, `przyklad` |
+| Milonga | `/milonga` | wieczór: `data`, `od`, `do`, `stan`, `muzyka`, `cenaWejscia`, `dj` (jeden albo `null`); karnet: `nazwa`, `cena`, `liczbaWejsc`, `przyklad` |
 | Wieczór | `/milonga/[data]` | pola wieczoru, `dlaPoczatkujacych`; DJ: `pseudonim`, `opis`; godziny kuchni tego dnia |
 | Karnet milongowy | `/milonga/karnet` | karnet: `liczbaWejsc`, `cena`, `cenaOsobno`, `waznoscMiesiecy`, `przykladoweImie`, `przyklad` |
 | Klub Południa | `/klub` | `nazwa`, `cenaRoczna`, `korzysci`, `przyklad` |

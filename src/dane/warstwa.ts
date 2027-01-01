@@ -42,7 +42,7 @@ export interface WieczorWidok {
   muzyka?: string;
   cenaWejscia?: number;
   dlaPoczatkujacych?: string;
-  dje: Dj[];
+  dj: Dj | null;
 }
 
 export type GodzinyDnia =
@@ -270,11 +270,11 @@ export function utworzWarstwe(zbior: Zbior, dzis: DataIso) {
         muzyka: w.muzyka,
         cenaWejscia: w.cenaWejscia,
         dlaPoczatkujacych: w.dlaPoczatkujacych,
-        dje: w.dje.map((id) => znajdz(zbior.dje, id)),
+        dj: w.dj === null ? null : znajdz(zbior.dje, w.dj),
       }))
       .filter((w) => w.data >= dzis)
       .sort((a, b) => a.data.localeCompare(b.data))
-      .slice(0, 5);
+      .slice(0, 8);
 
   const pobierzWieczor = (d: DataIso) => pobierzWieczory().find((w) => w.data === d) ?? null;
 
@@ -330,7 +330,7 @@ export function utworzWarstwe(zbior: Zbior, dzis: DataIso) {
     }
     const dj = zbior.dje.find((d) => d.id === id);
     if (!dj) return null;
-    const wieczor = pobierzWieczory().find((w) => !w.odwolany && w.dje.some((d) => d.id === id));
+    const wieczor = pobierzWieczory().find((w) => !w.odwolany && w.dj?.id === id);
     return {
       nazwa: `DJ ${dj.pseudonim}`,
       stan: wieczor ? `gra ${dzienMiesiac(wieczor.data)}` : "nie ma w grafiku",
@@ -364,7 +364,7 @@ export function utworzWarstwe(zbior: Zbior, dzis: DataIso) {
       },
       "obsada-milongi": {
         rodzaj: "Wieczór",
-        tresc: [`${wielka(nazwaDnia(data(wieczor.data)))}, ${dzienMiesiac(data(wieczor.data))}: ${wieczor.dje.map((id) => `DJ ${znajdz(zbior.dje, id).pseudonim}`).join(", ")}.`, wieczor.muzyka].filter(Boolean).join(" "),
+        tresc: [`${wielka(nazwaDnia(data(wieczor.data)))}, ${dzienMiesiac(data(wieczor.data))}${wieczor.dj === null ? "" : `: DJ ${znajdz(zbior.dje, wieczor.dj).pseudonim}`}.`, wieczor.muzyka].filter(Boolean).join(" "),
         autor: wieczor.autor, href: `/milonga/${data(wieczor.data)}`, gdzie: "karta wieczoru",
       },
       kuchnia: { rodzaj: "Przepis", tresc: `${przepis.tytul}, ${przepis.czas}, podpis „${przepis.podpis}”.`, autor: przepis.autor, href: `/gospodarstwo/przepisy/${przepis.id}`, gdzie: "przepis" },

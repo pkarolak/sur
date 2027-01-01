@@ -5,9 +5,6 @@ import { Serduszko } from "./Serduszko";
 import p from "./WierszProduktu.module.css";
 import s from "./WierszWieczoru.module.css";
 
-export const obsada = (w: WieczorWidok) =>
-  w.dje.length ? w.dje.map((d) => `DJ ${d.pseudonim}`).join(", ") : "Obsadę podamy wkrótce";
-
 /** Sobota na liście milong. Odwołana zostaje na swoim miejscu, a zamiast ceny ma słowo „odwołane”. */
 export const WierszWieczoru = ({ wieczor: w }: { wieczor: WieczorWidok }) => (
   <li className={`${p.wiersz} ${p.miejsceNaSerce} ${w.odwolany ? s.odwolany : ""}`}>
@@ -16,10 +13,10 @@ export const WierszWieczoru = ({ wieczor: w }: { wieczor: WieczorWidok }) => (
       <span className={s.miesiac}>{miesiacKrotko(w.data)}</span>
     </span>
     <div className={p.srodek}>
-      <p className={`${p.nazwa} ${w.dje.length ? "" : s.bezObsady}`}>
+      <p className={`${p.nazwa} ${w.dj ? "" : s.bezDja}`}>
         <Odnosnik href={`/milonga/${w.data}`} className={p.odnosnik}>
           <span className="tylko-czytnik">{`${nazwaDnia(w.data)}, ${numerDnia(w.data)} ${miesiacKrotko(w.data)}: `}</span>
-          {obsada(w)}
+          {w.dj ? `DJ ${w.dj.pseudonim}` : t("DJ-a podamy wkrótce")}
         </Odnosnik>
       </p>
       {w.muzyka && !w.odwolany && <p className={p.opis}>{t(w.muzyka)}</p>}
@@ -34,6 +31,6 @@ export const WierszWieczoru = ({ wieczor: w }: { wieczor: WieczorWidok }) => (
         </>
       )}
     </div>
-    {w.dje.length === 1 && <Serduszko typ="dj" id={w.dje[0].id} nazwa={`DJ ${w.dje[0].pseudonim}`} />}
+    {w.dj && <Serduszko typ="dj" id={w.dj.id} nazwa={`DJ ${w.dj.pseudonim}`} />}
   </li>
 );

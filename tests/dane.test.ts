@@ -111,15 +111,18 @@ describe("gospodarstwo i sklep", () => {
 });
 
 describe("milonga", () => {
-  it("pokazuje pięć najbliższych sobót", () => {
-    expect(warstwa().pobierzWieczory().map((w) => w.data)).toEqual(["2027-01-09", "2027-01-16", "2027-01-23", "2027-01-30", "2027-02-06"]);
-    expect(warstwa().pobierzWieczory().filter((w) => !w.dje.length)).toHaveLength(1);
+  it("pokazuje osiem najbliższych sobót, każdą z jednym DJ-em albo jeszcze bez niego", () => {
+    expect(warstwa().pobierzWieczory().map((w) => [w.data, w.dj?.pseudonim])).toEqual([
+      ["2027-01-09", "M&M's"], ["2027-01-16", "Darek"], ["2027-01-23", "Paweł"], ["2027-01-30", "Patryk"],
+      ["2027-02-06", "Marek"], ["2027-02-13", "Maryna"], ["2027-02-20", "Sly"], ["2027-02-27", undefined],
+    ]);
+    expect(zbiorPrzykladowy.dje.some((d) => d.opis)).toBe(false);
   });
 
-  it("każdy z siedmiu DJ-ów gra raz, a pseudonimy są bez opisów", () => {
-    const grajacy = warstwa().pobierzWieczory().flatMap((w) => w.dje);
-    expect(grajacy.map((d) => d.pseudonim)).toEqual(["M&M's", "Darek", "Paweł", "Patryk", "Marek", "Maryna", "Sly"]);
-    expect(grajacy.some((d) => d.opis)).toBe(false);
+  it("drugi wpis na tę samą sobotę jest błędem", () => {
+    const [pierwszy, ...reszta] = zbiorPrzykladowy.wieczory;
+    const wieczory = [pierwszy, { ...pierwszy, id: "drugi", dj: "darek" }, ...reszta];
+    expect(sprawdzZbior({ ...zbiorPrzykladowy, wieczory })).toEqual(["wieczory: dwa wpisy na ten sam dzień"]);
   });
 
   it("karnet to 5 wejść za 110 zł zamiast 125 zł, ważny 2 miesiące", () => {

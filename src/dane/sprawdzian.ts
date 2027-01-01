@@ -74,6 +74,7 @@ export function sprawdzZbior(zbior: Zbior): string[] {
     if (p.miejscaWolne > p.miejscaRazem) bledy.push(`paczki/${p.id}: więcej miejsc wolnych niż wszystkich`);
   }
   for (const k of zbior.karnety) if (k.cena >= k.cenaOsobno) bledy.push(`karnety/${k.id}: karnet nie jest tańszy od osobnych wejść`);
-  for (const w of zbior.wieczory) wskazuje(`wieczory/${w.id}`, "dje", w.dje);
+  for (const w of zbior.wieczory) wskazuje(`wieczory/${w.id}`, "dje", w.dj === null ? [] : [w.dj]);
+  if (new Set(zbior.wieczory.map((w) => JSON.stringify(w.data))).size !== zbior.wieczory.length) bledy.push("wieczory: dwa wpisy na ten sam dzień");
   return bledy;
 }

@@ -14,7 +14,7 @@ export const dje: Dj[] = [
 /** Prawdziwa cena wejścia od stycznia 2027, a nie przykład. */
 const CENA_WEJSCIA = 25;
 
-const wieczor = (sobota: number, dje: Id[]): Wieczor => ({
+const wieczor = (sobota: number, dj: Id | null): Wieczor => ({
   id: `wieczor-${sobota + 1}`,
   autor: null,
   data: { sobota },
@@ -22,16 +22,19 @@ const wieczor = (sobota: number, dje: Id[]): Wieczor => ({
   do: "23:00",
   stan: "planowany",
   cenaWejscia: CENA_WEJSCIA,
-  dje,
+  dj,
 });
 
 /** Kto gra w którą sobotę, to przykład. */
 export const wieczory: Wieczor[] = [
-  wieczor(0, ["m-and-ms"]),
-  wieczor(1, ["darek", "pawel"]),
-  wieczor(2, ["patryk", "marek"]),
-  wieczor(3, ["maryna", "sly"]),
-  wieczor(4, []),
+  wieczor(0, "m-and-ms"),
+  wieczor(1, "darek"),
+  wieczor(2, "pawel"),
+  wieczor(3, "patryk"),
+  wieczor(4, "marek"),
+  wieczor(5, "maryna"),
+  wieczor(6, "sly"),
+  wieczor(7, null),
 ];
 
 /** Oferta przykładowa, karnetu nie ma w sprzedaży. */

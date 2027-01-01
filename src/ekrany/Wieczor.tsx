@@ -30,17 +30,15 @@ export function Wieczor({ wieczor }: { wieczor: WieczorWidok }) {
             ]}
           />
           <Sekcja tytul="Kto gra">
-            {wieczor.dje.length ? (
+            {wieczor.dj ? (
               <Lista>
-                {wieczor.dje.map((d) => (
-                  <li key={d.id} className={s.dj}>
-                    <div className={s.opis}>
-                      <h3>DJ {d.pseudonim}</h3>
-                      {d.opis && <p>{t(d.opis)}</p>}
-                    </div>
-                    <Serduszko typ="dj" id={d.id} nazwa={`DJ ${d.pseudonim}`} />
-                  </li>
-                ))}
+                <li className={s.dj}>
+                  <div className={s.opis}>
+                    <h3>DJ {wieczor.dj.pseudonim}</h3>
+                    {wieczor.dj.opis && <p>{t(wieczor.dj.opis)}</p>}
+                  </div>
+                  <Serduszko typ="dj" id={wieczor.dj.id} nazwa={`DJ ${wieczor.dj.pseudonim}`} />
+                </li>
                 {wieczor.muzyka && (
                   <li className={s.opis}>
                     <h3>Muzyka</h3>
@@ -49,7 +47,7 @@ export function Wieczor({ wieczor }: { wieczor: WieczorWidok }) {
                 )}
               </Lista>
             ) : (
-              <p>{t("Obsadę podamy wkrótce.")}</p>
+              <p>{t("DJ-a podamy wkrótce.")}</p>
             )}
           </Sekcja>
         </>

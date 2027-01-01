@@ -218,7 +218,8 @@ export interface Wieczor extends Wpis {
   muzyka?: string;
   cenaWejscia?: number;
   dlaPoczatkujacych?: string;
-  dje: Id[];
+  /** Wieczór gra jedna osoba. `null`, dopóki nie wiadomo kto. */
+  dj: Id | null;
 }
 
 export interface Zbior {

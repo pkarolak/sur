@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { EKRANY, PIERWSZA_SOBOTA } from "./ekrany";
+import { EKRANY, PIERWSZA_SOBOTA, SOBOTY } from "./ekrany";
 
 const tytul = (page: Page, nazwa: string) => expect(page.getByRole("heading", { level: 1, name: nazwa, exact: true })).toBeVisible();
 const zakladka = (page: Page, nazwa: string) => page.getByRole("navigation", { name: "Zakładki" }).getByRole("link", { name: nazwa });
@@ -117,12 +117,18 @@ test("Tytka na piątek potwierdza na niby i o nic nie pyta", async ({ page }) =>
   await expect(page.locator("main input")).toHaveCount(0);
 });
 
-test("milonga: pięć sobót po 25 zł, jedna bez obsady", async ({ page }) => {
+test("milonga: osiem sobót po 25 zł, w każdej najwyżej jeden DJ", async ({ page }) => {
   await page.goto("/milonga");
   const wieczory = page.getByRole("listitem").filter({ hasText: /25\szł\s*19:00/ });
-  await expect(wieczory).toHaveCount(5);
-  await expect(wieczory.filter({ has: page.getByRole("link") })).toHaveCount(5);
-  await expect(wieczory.filter({ hasText: /Obsadę podamy wkrótce/ })).toHaveCount(1);
+  await expect(wieczory).toHaveCount(8);
+  await expect(wieczory.filter({ has: page.getByRole("link") })).toHaveCount(8);
+  await expect(wieczory.filter({ has: page.getByRole("button", { name: /^Ulubione: DJ / }) })).toHaveCount(7);
+  await expect(wieczory.filter({ hasText: /DJ-a podamy\swkrótce/ })).toHaveCount(1);
+  for (const data of SOBOTY) {
+    await page.goto(`/milonga/${data}`);
+    await expect(page.getByRole("heading", { level: 3, name: /^DJ / }), data).toHaveCount(data === SOBOTY.at(-1) ? 0 : 1);
+  }
+  await page.goto("/milonga");
   await page.getByRole("link", { name: /Karnet milongowy/ }).click();
   await tytul(page, "Karnet milongowy");
 });
