@@ -88,7 +88,7 @@ export function Ekran({ tytul, logo, nadtytul, karta, wstecz, podTytulem, serce,
 
   return (
     <>
-      <header ref={gora} className={s.gora} data-naglowek="" data-logo={logo || undefined} data-zakladka={!wyzej || undefined} data-brzeg={(wyzej ? podTrescia || zwiniety : zwiniety) || undefined} data-zwiniety={zwiniety || undefined}>
+      <header ref={gora} className={s.gora} data-naglowek="" data-zakladka={!wyzej || undefined} data-brzeg={podTrescia || zwiniety || undefined} data-zwiniety={zwiniety || undefined}>
         {wyzej ? (
           <button
             type="button"
@@ -102,9 +102,9 @@ export function Ekran({ tytul, logo, nadtytul, karta, wstecz, podTytulem, serce,
         ) : logo ? (
           <Logo />
         ) : (
-          <span />
+          <span className={s.tytulZakladki} aria-hidden="true">{tytul}</span>
         )}
-        <span ref={pasek} className={`szklo ${logo ? `szklo-geste ${s.pasekLogo}` : s.malyTytul}`} aria-hidden="true">{!logo && <span>{tytul}</span>}</span>
+        <span ref={pasek} className={`szklo ${wyzej ? s.malyTytul : `szklo-geste ${s.pasekZakladki}`}`} aria-hidden="true">{wyzej && <span>{tytul}</span>}</span>
         {wyzej ? (
           serce ?? <span />
         ) : (
@@ -115,13 +115,17 @@ export function Ekran({ tytul, logo, nadtytul, karta, wstecz, podTytulem, serce,
         )}
       </header>
       <main id="tresc" tabIndex={-1} className={`${s.ekran} ${s[ruch] ?? ""}`}>
-        {obraz && <div data-scena="" className={`${s.scena} ${wyzej ? "" : s.niska}`}>{obraz}</div>}
+        {/* Widoczny tytuł zakładki stoi w nagłówku, obok przycisków. Ten jest dla czytnika ekranu i wyznacza chwilę, w której pojawia się szkło. */}
+        {!wyzej && <div className={`${s.start} ${obraz ? "" : s.zOdstepem}`}><h1 className="tylko-czytnik" ref={naglowek}>{tytul}</h1></div>}
+        {obraz && <div data-scena="" className={`${s.scena} ${wyzej ? "" : s.podNaglowkiem}`}>{obraz}</div>}
         <div className={`${s.tresc} ${obraz ? s.warstwa : ""}`} data-tresc-wpisu={(obraz && wyzej) || undefined}>
-          <div ref={blok} className={`${s.tytulowy} ${logo ? s.zLogo : wyzej || obraz ? "" : s.zakladkowy}`}>
-            {!logo && <p className={s.nadtytul}>{nadtytul ?? "Południe"}</p>}
-            <h1 className={logo ? "tylko-czytnik" : s.tytul} ref={naglowek}>{tytul}</h1>
-            {podTytulem && <div className={s.podTytulem}>{podTytulem}</div>}
-          </div>
+          {wyzej && (
+            <div ref={blok} className={s.tytulowy}>
+              <p className={s.nadtytul}>{nadtytul ?? "Południe"}</p>
+              <h1 className={s.tytul} ref={naglowek}>{tytul}</h1>
+              {podTytulem && <div className={s.podTytulem}>{podTytulem}</div>}
+            </div>
+          )}
           {children}
           <Przypis stany={stany} dopisek={przypis} />
         </div>

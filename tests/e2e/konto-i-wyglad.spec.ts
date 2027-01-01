@@ -39,6 +39,27 @@ test("przyciski są tak samo daleko od góry jak od boku", async ({ page }) => {
   }
 });
 
+test("tytuł zakładki stoi w wierszu przycisków, mieści się obok nich i nie rusza się po przewinięciu", async ({ page }) => {
+  for (const [szerokosc, skala] of [[320, 1], [390, 1], [390, 2], [1280, 1]]) {
+    await page.setViewportSize({ width: szerokosc, height: 844 });
+    for (const adres of ZAKLADKI.slice(1)) {
+      await page.goto(adres, { waitUntil: "networkidle" });
+      await page.addStyleTag({ content: `html{font-size:${106.25 * skala}%}` });
+      const opis = `${adres} ${szerokosc} x${skala}`;
+      const tytul = page.locator("header > span").first();
+      const polozenie = async () => [(await tytul.boundingBox())!, (await page.getByRole("button", { name: "Zaloguj", exact: true }).boundingBox())!];
+      const przed = await polozenie();
+      const [t, k] = przed;
+      expect(t.y + t.height / 2, opis).toBeCloseTo(k.y + k.height / 2, 0);
+      expect(t.x + t.width, opis).toBeLessThan(k.x);
+      expect(await tytul.evaluate((e) => e.scrollWidth - e.clientWidth), opis).toBeLessThanOrEqual(0);
+      await page.evaluate(() => scrollTo(0, 200));
+      await expect(page.locator("header > .szklo")).toBeVisible();
+      expect(await polozenie(), opis).toEqual(przed);
+    }
+  }
+});
+
 test("logo ma wspólną oś z przyciskami, a po przewinięciu dochodzi tylko szkło", async ({ page }) => {
   for (const szerokosc of [320, 390]) {
     await page.setViewportSize({ width: szerokosc, height: 844 });

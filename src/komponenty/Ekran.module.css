@@ -15,14 +15,30 @@
   pointer-events: none;
 }
 
-/* Po lewej nic nie ma, więc długi tytuł może się przesunąć ze środka, zamiast się ucinać. */
+/* Zakładka ma jeden wiersz: logo albo tytuł tam, gdzie zaczyna się treść, i dwa przyciski na tej samej osi. */
 .gora[data-zakladka] {
-  grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(max-content, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
+  /* Logo jest wyższe od przycisków i wystaje poza wiersz. */
+  grid-template-rows: var(--wymiar-dotyk);
+  padding-left: max(var(--odstep-xl), env(safe-area-inset-left));
+}
+
+/*
+ * Zawsze w jednym wierszu. Rozmiar jest wspólny dla wszystkich zakładek, a na wąskim telefonie i przy dużym tekście
+ * ogranicza go miejsce obok przycisków (156 px zajmują one i marginesy). Najdłuższy tytuł ma szerokość 7,9 em.
+ */
+.tytulZakladki {
+  overflow: hidden;
+  font: var(--typografia-duzy-tytul);
+  font-size: min(1.65rem, (100vw - 156px) / 7.9);
+  letter-spacing: var(--typografia-duzy-tytul-swiatlo);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .akcje {
   display: flex;
-  grid-column: -2;
+  grid-column: 2;
   gap: var(--odstep-s);
   justify-self: end;
 }
@@ -43,7 +59,7 @@
   pointer-events: none;
 }
 
-.gora[data-brzeg]:not([data-logo])::before {
+.gora[data-brzeg]:not([data-zakladka])::before {
   opacity: 1;
 }
 
@@ -79,12 +95,6 @@
   transition-delay: 0s;
 }
 
-/* Logo zaczyna się tam, gdzie treść, i ma wspólną oś z przyciskami. Jest od nich wyższe, więc wystaje poza wiersz. */
-.gora[data-logo] {
-  grid-template-rows: var(--wymiar-dotyk);
-  padding-left: max(var(--odstep-xl), env(safe-area-inset-left));
-}
-
 /* Wysokość jest stała, a szerokość wynika z proporcji pliku. */
 .gora > img {
   width: auto;
@@ -94,8 +104,8 @@
   object-position: left;
 }
 
-/* Po przewinięciu pod logo i przyciskami pojawia się szkło na całą szerokość. One same się nie ruszają. */
-.gora > .pasekLogo {
+/* Po przewinięciu pod wierszem zakładki pojawia się szkło na całą szerokość. Sam wiersz się nie rusza. */
+.gora > .pasekZakladki {
   position: absolute;
   z-index: -1;
   inset: 0 0 calc(var(--odstep-s) * -1);
@@ -107,11 +117,11 @@
     visibility 0s var(--ruch-szybki);
 }
 
-.pasekLogo::after {
+.pasekZakladki::after {
   display: none;
 }
 
-.gora[data-zwiniety] .pasekLogo {
+.gora[data-zwiniety] .pasekZakladki {
   visibility: visible;
   opacity: 1;
   transition-delay: 0s;
@@ -147,6 +157,12 @@
   z-index: var(--warstwa-scena);
   top: 0;
   margin-top: calc(-1 * (env(safe-area-inset-top) + var(--wymiar-naglowek)));
+}
+
+/* Zdjęcie zakładki zaczyna się pod wierszem z tytułem, żeby tytuł był zawsze czytelny. */
+.podNaglowkiem {
+  top: calc(env(safe-area-inset-top) + var(--wymiar-naglowek) + var(--odstep-s));
+  margin-top: 0;
 }
 
 .scena::after {
@@ -202,22 +218,13 @@
   }
 }
 
+.tresc > section:first-child,
 .warstwa .tytulowy + section {
   margin-top: 0;
 }
 
 .tytulowy {
   margin-bottom: var(--odstep-xl);
-}
-
-/* Na zakładce po lewej nie ma przycisku, więc mały wiersz stoi na wysokości przycisków, a pod nimi tytuł na całą szerokość. */
-.zakladkowy {
-  margin-top: -40px;
-}
-
-.zakladkowy .nadtytul {
-  margin-bottom: var(--odstep-m);
-  padding-right: calc(2 * (var(--wymiar-dotyk) + var(--odstep-s)));
 }
 
 .podTytulem:not(:empty) {
@@ -238,10 +245,13 @@
   hyphens: auto;
 }
 
-/* Logo jest w nagłówku. Zostaje odstęp, który jest też drogą do pojawienia się szkła. */
-.zLogo {
-  margin-bottom: var(--odstep-l);
+/* Po przewinięciu o tyle pojawia się szkło. */
+.start {
   padding-top: var(--odstep-s);
+}
+
+.zOdstepem {
+  margin-bottom: var(--odstep-l);
 }
 
 /* Plik jest ciemny na przezroczystym tle. Odwrócenie jasności działa z każdym takim plikiem i zachowuje barwy. */
