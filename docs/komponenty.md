@@ -18,10 +18,10 @@ Ten opis ma wystarczyć do zbudowania tych samych części w React Native albo F
 
 ## Pasek zakładek
 
-- **Przeznaczenie:** przełącza cztery główne działy. Jest na każdym ekranie gościa, nie ma go na stronie zespołu.
+- **Przeznaczenie:** przełącza pięć głównych działów. Środkowy to „Południe”, strona startowa. Jest na każdym ekranie gościa, nie ma go na stronie zespołu.
 - **Tokeny:** `szklo.*`, `akcent.tlo`, `akcent.podstawowy`, `tekst.glowny`, `typografia.zakladka`, `zaokraglenie.pelne`, `sprezyna.zywa`.
-- **Wymiary:** kapsuła ze szkła nad dolną bezpieczną krawędzią, ikona 24, pole dotyku co najmniej 44.
-- **Stany:** wybrana zakładka ma wypełnioną ikonę, a jeden wspólny znacznik przepływa pod nią. Pasek maleje przy czytaniu w dół i wraca przy ruchu w górę.
+- **Wymiary:** kapsuła ze szkła nad dolną bezpieczną krawędzią, ikona 24, pole dotyku co najmniej 44. Środkowy przycisk jest kołem 56 ze znakiem słońca i wystaje nad pasek.
+- **Stany:** wybrana zakładka ma wypełnioną ikonę, a wybrany środek całe koło w kolorze akcentu. Jeden wspólny znacznik przepływa pod nią. Pasek maleje przy czytaniu w dół i wraca przy ruchu w górę.
 - **Zachowanie:** dotknięcie zakładki zamyka otwarte karty. Zakładka otwiera się na swoim początku i pamięta przewinięcie. Ponowne dotknięcie wybranej przewija do góry.
 - **Czytnik ekranu:** obszar „Zakładki”; nazwa zakładki i informacja, która jest bieżąca.
 
@@ -36,7 +36,7 @@ Ten opis ma wystarczyć do zbudowania tych samych części w React Native albo F
 
 ## Karta wpisu
 
-- **Przeznaczenie:** danie, produkt, Tytka, roślina, przepis, wieczór i karnet. Leży na ekranie, z którego ją otwarto.
+- **Przeznaczenie:** danie, produkt, Tytka, roślina, przepis, wieczór, karnet, promocja miesiąca i mem dnia. Leży na ekranie, z którego ją otwarto.
 - **Tokeny:** `zaokraglenie.arkusz`, `glebia.*`, `sprezyna.arkusz`, `ruch.otwarcie`.
 - **Zachowanie:** krzyżyk, ściągnięcie w dół, Escape i powrót przeglądarki robią to samo: odsłaniają ekran pod spodem, w tym samym miejscu i stanie. Karta otwarta z karty kładzie się na niej, a zaznaczona zakładka się nie zmienia. Karta otwarta z linku zamyka się do początku swojej zakładki.
 - **Ściąganie:** palcem od początku treści, myszą za zdjęcie albo rysunek. Zamyka po 28% wysokości ekranu albo przy szybkim ruchu, inaczej wraca.
@@ -57,6 +57,15 @@ Ten opis ma wystarczyć do zbudowania tych samych części w React Native albo F
 - **Stany:** zwinięty, rozwinięty. W dniu bez przerwy go nie ma.
 - **Zachowanie:** dotknięcie płynnie wysuwa pod spodem pełne zdanie. Tak samo rozwija się tydzień przy „Kuchnia dziś”.
 - **Czytnik ekranu:** przycisk z nazwą i stanem rozwinięcia.
+
+## Kafle strony Południe
+
+- **Przeznaczenie:** strona startowa pokazuje po jednej rzeczy z działów: dzisiejszą kartę, oferty i mem dnia.
+- **Tokeny:** `zaokraglenie.arkusz` (karta dnia i mem), `nocna.*` (podpis mema), `ceglana.tlo` (Tytka), `typografia.naglowek`, `typografia.pomocniczy`.
+- **Wymiary:** karta dnia ma jedno duże zdjęcie i dwa małe, oferta 264 w proporcji 4:3, mem jest kwadratem.
+- **Stany:** wieczorem kafel pokazuje jutrzejszą kartę. Rano i w dzień wolny zamiast zdjęć jest karta wyróżniona.
+- **Zachowanie:** cały kafel jest przyciskiem, a strzałka przy nagłówku mówi, że dokądś prowadzi. Oferty przesuwa się w bok i następna zawsze wystaje.
+- **Czytnik ekranu:** najpierw nazwa, potem cena i jedna linia opisu.
 
 ## Karta wyróżniona
 
@@ -176,7 +185,7 @@ Ten opis ma wystarczyć do zbudowania tych samych części w React Native albo F
 
 ## Wiadomość dnia
 
-- **Przeznaczenie:** kilka zdań od osoby z zespołu nad dzisiejszą kartą, w układzie przychodzącej wiadomości.
+- **Przeznaczenie:** kilka zdań od osoby z zespołu na stronie Południe, w układzie przychodzącej wiadomości.
 - **Tokeny:** `tlo.zaglebienie` (dymek), `zaokraglenie.karta`, `typografia.tekst`; imię `typografia.drobny` i `tekst.drugi`; inicjał `akcent.tlo` i `akcent.podstawowy`.
 - **Wymiary:** awatar 40, odstęp 12, wnętrze dymka 10 × 16. Ogonek jest przy lewym dolnym rogu, obok awatara.
 - **Stany:** ze zdjęciem, z inicjałem. Dymek rośnie z tekstem, a awatar trzyma się dołu.
@@ -198,7 +207,7 @@ Ten opis ma wystarczyć do zbudowania tych samych części w React Native albo F
 - **Tokeny:** `tekst.drugi`, `typografia.drobny`; arkusz `szklo.*`, `zaokraglenie.arkusz`, `tlo.zaslona`.
 - **Wymiary:** jeden wiersz na końcu treści, pole dotyku 44.
 - **Stany:** arkusz zamknięty, arkusz otwarty.
-- **Zachowanie:** otwiera arkusz od dołu: wybór pory dnia (Restauracja i Sklep), co jest prawdziwe, co przykładowe, a co jest propozycją. Zamyka go „Gotowe”, ściągnięcie w dół, dotknięcie tła albo klawisz Escape.
+- **Zachowanie:** otwiera arkusz od dołu: wybór pory dnia (Południe, Restauracja i Sklep), co jest prawdziwe, co przykładowe, a co jest propozycją. Zamyka go „Gotowe”, ściągnięcie w dół, dotknięcie tła albo klawisz Escape.
 - **Czytnik ekranu:** okno „Wersja pokazowa”; fokus zostaje w środku, a po zamknięciu wraca na przypis.
 
 ## Karnet z polami

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useTransition, type ComponentProps } from "react";
 import { przejdz } from "./przejscia";
 import { przygotujWejscie } from "./stan";
-import { czyKarta } from "./zakladki";
+import { czyKarta, czyPoczatekZakladki } from "./zakladki";
 
 /** Odnośnik do innego ekranu. Rysunek z dotkniętego wiersza przechodzi w duży rysunek nowego ekranu. */
 export function Odnosnik({ href, onClick, ...reszta }: Omit<ComponentProps<typeof Link>, "href"> & { href: string }) {
@@ -19,13 +19,16 @@ export function Odnosnik({ href, onClick, ...reszta }: Omit<ComponentProps<typeo
       onClick={(e) => {
         onClick?.(e);
         if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        if (new URL(href, location.href).pathname === location.pathname) return;
+        const sciezka = new URL(href, location.href).pathname;
+        if (sciezka === location.pathname) return;
         e.preventDefault();
         const rysunek = e.currentTarget.closest("li, [data-wiersz]")?.querySelector<HTMLElement>("[data-wspolny]");
         przygotujWejscie(href);
-        przejdz("wglab", () => zacznij(() => router.push(href)), {
+        const nawiguj = () => zacznij(() => router.push(href));
+        if (czyPoczatekZakladki(sciezka)) return nawiguj();
+        przejdz("wglab", nawiguj, {
           klucz: rysunek?.dataset.wspolny,
-          karta: czyKarta(new URL(href, location.href).pathname),
+          karta: czyKarta(sciezka),
         });
       }}
     />

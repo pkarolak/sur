@@ -14,4 +14,4 @@ Pismo jest systemowe, więc strona nie dołącza plików kroju.
 
 ## Treści
 
-Nazwy i składniki dań podało Południe, a ceny pochodzą z jego publicznych wpisów z różnych dni. Ceny dorsza, ryby w bulionie tom-yum, szparagów, placków z cukinii, leniwych i knedli są przykładowe, wzięte z podobnych dań. Składy nie są pełne, a alergeny są przykładowe. W sklepie z wpisów pochodzi tylko cena Tytki dobroci z naszego pola, pozostałe ceny i jednostki są przykładowe. Przed wersją produkcyjną potwierdza je kuchnia.
+Nazwy i składniki dań podało Południe, a ceny pochodzą z jego publicznych wpisów z różnych dni. Ceny dorsza, ryby w bulionie tom-yum, szparagów, placków z cukinii, leniwych i knedli są przykładowe, wzięte z podobnych dań. Składy nie są pełne, a alergeny są przykładowe. W sklepie z wpisów pochodzi tylko cena Tytki dobroci z naszego pola, pozostałe ceny i jednostki są przykładowe. Podpis mema dnia i promocja miesiąca są przykładowe, a zdjęcie w memie jest z lokalu. Przed wersją produkcyjną potwierdza je kuchnia.

@@ -5,10 +5,64 @@ const tytul = (page: Page, nazwa: string) => expect(page.getByRole("heading", { 
 const zakladka = (page: Page, nazwa: string) => page.getByRole("navigation", { name: "Zakładki" }).getByRole("link", { name: nazwa });
 const zamknij = (page: Page) => page.getByRole("button", { name: "Zamknij", exact: true }).click();
 
-test("adres główny prowadzi do Restauracji", async ({ page }) => {
-  await page.goto("/");
-  await expect(page).toHaveURL(/\/restauracja$/);
+test("adres główny to strona Południe, a jej karty wracają do niej", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  await tytul(page, "Południe");
+  await expect(zakladka(page, "Południe")).toHaveAttribute("aria-current", "page");
+  const karty = [
+    [/^Tytka na/, "Tytka na piątek", /\/sklep\/tytka-na-piatek$/],
+    [/^Karnet na/, "Karnet na milongę", /\/milonga\/karnet$/],
+    [/^Promocja/, "Drugi słoik za pół ceny", /\/promocja-miesiaca$/],
+    [/^Mem dnia/, /^Leniwe/, /\/mem-dnia$/],
+  ] as const;
+  for (const [nazwa, naglowek, adres] of karty) {
+    await expect(page.locator("html[data-ruch]")).toHaveCount(0);
+    await page.getByRole("main").getByRole("link", { name: nazwa }).click();
+    await expect(page).toHaveURL(adres);
+    await expect(page.getByRole("heading", { level: 1, name: naglowek })).toBeVisible();
+    await expect(zakladka(page, "Południe")).toHaveAttribute("aria-current", "page");
+    await zamknij(page);
+    await tytul(page, "Południe");
+  }
+  await page.getByRole("link", { name: "Dziś w karcie" }).click();
   await tytul(page, "Restauracja");
+  await expect(zakladka(page, "Restauracja")).toHaveAttribute("aria-current", "page");
+});
+
+test("strona Południe zna porę dnia", async ({ page }) => {
+  const main = page.getByRole("main");
+  for (const [stan, status, sekcja, dymek] of [
+    ["", /^Otwarte/, "Dziś w karcie", 1],
+    ["?stan=rano", /^Zamknięte, otwieramy/, "Dziś w karcie", 1],
+    ["?stan=wieczor", /^Zamknięte, jutro/, "Jutro w karcie", 0],
+    ["?stan=zamkniete", /^Dziś zamknięte$/, "Dziś zamknięte", 0],
+  ] as const) {
+    await page.goto(`/${stan}`, { waitUntil: "networkidle" });
+    await expect(main.getByText(status).first()).toBeVisible();
+    await expect(main.getByRole("link", { name: sekcja })).toBeVisible();
+    await expect(main.locator("blockquote")).toHaveCount(dymek);
+  }
+  await page.goto("/?stan=wieczor", { waitUntil: "networkidle" });
+  await main.getByRole("link", { name: "Jutro w karcie" }).click();
+  await expect(page.getByRole("heading", { name: "Jutro", exact: true })).toBeInViewport();
+});
+
+test("pięć zakładek mieści się przy 360 px, a środkowa stoi na środku", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto("/");
+  const pasek = page.getByRole("navigation", { name: "Zakładki" });
+  await expect(pasek.getByRole("link")).toHaveText(["Restauracja", "Sklep", "Południe", "Gospodarstwo", "Milonga"]);
+  const pola = await pasek.getByRole("link").evaluateAll((e) =>
+    e.map((a) => {
+      const [pole, podpis] = [a.getBoundingClientRect(), a.querySelector(":scope > span")!.getBoundingClientRect()];
+      return { pole: pole.width, zapas: pole.width - podpis.width, srodek: pole.x + pole.width / 2 };
+    }),
+  );
+  for (const p of pola) {
+    expect(p.pole).toBeGreaterThanOrEqual(44);
+    expect(p.zapas).toBeGreaterThanOrEqual(2);
+  }
+  expect(Math.abs(pola[2].srodek - 180)).toBeLessThan(1);
 });
 
 test("każdy adres otwiera się z bezpośredniego linku, bez błędów w konsoli", async ({ page }) => {
@@ -125,8 +179,8 @@ test("milonga: osiem sobót po 25 zł, w każdej najwyżej jeden DJ", async ({ p
     await expect(page.getByRole("heading", { level: 3, name: /^DJ / }), data).toHaveCount(data === SOBOTY.at(-1) ? 0 : 1);
   }
   await page.goto("/milonga");
-  await page.getByRole("link", { name: /Karnet milongowy/ }).click();
-  await tytul(page, "Karnet milongowy");
+  await page.getByRole("link", { name: /Karnet na/ }).click();
+  await tytul(page, "Karnet na milongę");
 });
 
 test("przerwa kuchni: mały status tylko w Restauracji, szczegóły po dotknięciu", async ({ page }) => {
@@ -361,9 +415,9 @@ test("miniatury dań są kwadratowe i jednakowe na każdej liście", async ({ pa
   await sprawdz("/ulubione");
 });
 
-test("wstęp dnia jest wiadomością z jednym podpisem i mieści długi tekst", async ({ page }) => {
+test("powitanie jest wiadomością z jednym podpisem i mieści długi tekst", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
-  await page.goto("/restauracja", { waitUntil: "networkidle" });
+  await page.goto("/", { waitUntil: "networkidle" });
   const wiadomosc = page.getByRole("figure", { name: "Kamila" });
   await expect(wiadomosc).toBeVisible();
   await expect(wiadomosc.getByText("Kamila")).toHaveCount(1);

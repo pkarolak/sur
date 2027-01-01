@@ -22,30 +22,40 @@ describe("sprawdzian danych", () => {
   });
 });
 
+describe("strona Południe", () => {
+  it("powitanie bierze imię i awatar od swojego autora", () => {
+    const emka = zbiorPrzykladowy.osoby.find((o) => o.id === "emka")!;
+    const powitania = zbiorPrzykladowy.powitania.map((p) => ({ ...p, autor: "emka" }));
+    expect(warstwa({ powitania }).pobierzPowitanie()?.autor).toEqual(emka);
+    for (const { imie, zdjecie } of zbiorPrzykladowy.osoby)
+      if (zdjecie) expect(existsSync(`public/zdjecia/osoby/${zdjecie}.webp`), imie).toBe(true);
+  });
+
+  it("godzina w powitaniu zgadza się z godzinami kuchni w każdy dzień tygodnia", () => {
+    for (const dzien of ["2027-01-05", "2027-01-06", "2027-01-09", "2027-01-10"]) {
+      const godziny = warstwa({}, dzien).godzinyDnia("kuchnia", dzien);
+      if (!godziny || godziny.zamkniete) throw new Error("kuchnia zamknięta");
+      const { tresc } = warstwa({}, dzien).pobierzPowitanie()!;
+      expect(tresc).toContain(`że do ${godziny.przedzialy.at(-1)!.do}.`);
+      expect(tresc).not.toMatch(/[{}]/);
+    }
+  });
+
+  it("mem zostaje do następnego, a promocja kończy się z miesiącem", () => {
+    const memy = zbiorPrzykladowy.memy.map((m) => ({ ...m, data: { za: -3 } }));
+    expect(warstwa({ memy }).pobierzMem()?.data).toBe("2027-01-02");
+    const promocje = zbiorPrzykladowy.promocje.map((p) => ({ ...p, data: { data: "2027-01-10" } }));
+    expect(warstwa({ promocje }, "2027-01-31").pobierzPromocje()).toMatchObject({ cena: 36, cenaOsobno: 48, doDnia: "2027-01-31" });
+    expect(warstwa({ promocje }, "2027-02-01").pobierzPromocje()).toBeNull();
+  });
+});
+
 describe("karta dnia", () => {
   it("ma 8 pozycji dziś i 7 jutro", () => {
     expect(pozycje(warstwa().pobierzKarte("dzis"))).toHaveLength(8);
     expect(pozycje(warstwa().pobierzKarte("jutro"))).toHaveLength(8);
   });
 
-  it("wstęp bierze imię i awatar od swojego autora", () => {
-    const emka = zbiorPrzykladowy.osoby.find((o) => o.id === "emka")!;
-    const karty = zbiorPrzykladowy.karty.map((k) => (k.wstep ? { ...k, wstep: { ...k.wstep, autor: "emka" } } : k));
-    expect(utworzWarstwe({ ...zbiorPrzykladowy, karty }, "2027-01-05").pobierzKarte("dzis")?.wstep?.autor).toEqual(emka);
-    for (const { imie, zdjecie } of zbiorPrzykladowy.osoby)
-      if (zdjecie) expect(existsSync(`public/zdjecia/osoby/${zdjecie}.webp`), imie).toBe(true);
-  });
-
-  it("godzina we wstępie zgadza się z godzinami kuchni w każdy dzień tygodnia", () => {
-    for (const dzien of ["2027-01-05", "2027-01-06", "2027-01-09", "2027-01-10"]) {
-      const warstwa = utworzWarstwe(zbiorPrzykladowy, dzien);
-      const { tresc } = warstwa.pobierzKarte("dzis")!.wstep!;
-      const godziny = warstwa.godzinyDnia("kuchnia", dzien);
-      if (!godziny || godziny.zamkniete) throw new Error("kuchnia zamknięta");
-      expect(tresc).toContain(`że do ${godziny.przedzialy.at(-1)!.do}.`);
-      expect(tresc).not.toMatch(/[{}]/);
-    }
-  });
 
   it("dopisek o uprawach pojawia się tylko, gdy roślina jest w daniu i na liście dnia", () => {
     const zDopiskiem = (k: "dzis" | "jutro") =>

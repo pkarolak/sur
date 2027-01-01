@@ -14,7 +14,7 @@ import s from "./Ekran.module.css";
 
 interface Wlasciwosci {
   tytul: string;
-  nadtytul?: string;
+  nadtytul?: ReactNode;
   /** Karta wpisu i jej własna zakładka. Zamyka się krzyżykiem i odsłania ekran, z którego ją otwarto. */
   karta?: IdZakladki;
   /** Pełny ekran poza zakładkami, z przyciskiem wstecz. Tu jest adres na wypadek wejścia prosto z linku. */

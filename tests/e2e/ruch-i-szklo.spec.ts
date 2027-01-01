@@ -127,11 +127,11 @@ test.describe("pasek zakładek", () => {
   test("jeden znacznik staje pod wybraną zakładką", async ({ page }) => {
     await page.goto("/restauracja");
     const pasek = page.getByRole("navigation", { name: "Zakładki" });
-    for (const nazwa of ["Milonga", "Sklep"]) {
+    for (const nazwa of ["Milonga", "Południe", "Sklep"]) {
       await pasek.getByRole("link", { name: nazwa }).click();
       await expect(pasek.getByRole("link", { name: nazwa })).toHaveAttribute("aria-current", "page");
       const cel = (await pasek.getByRole("link", { name: nazwa }).boundingBox())!;
-      await expect.poll(async () => Math.abs((await pasek.locator("[style*='--ktora']").boundingBox())!.x - cel.x)).toBeLessThan(1);
+      await expect.poll(async () => Math.abs((await pasek.locator("[style*='--od']").boundingBox())!.x - cel.x)).toBeLessThan(1);
     }
   });
 });

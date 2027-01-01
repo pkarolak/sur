@@ -42,7 +42,7 @@ export const karnety: Karnet[] = [
   {
     id: "karnet-milongowy",
     autor: null,
-    nazwa: "Karnet milongowy",
+    nazwa: "Karnet na milongę",
     liczbaWejsc: 5,
     cena: 110,
     cenaOsobno: 5 * CENA_WEJSCIA,

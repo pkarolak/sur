@@ -1,4 +1,5 @@
 .miniatura,
+.kafel,
 .duze,
 .ozdoba {
   display: block;
@@ -12,6 +13,12 @@
   width: 72px;
   height: 72px;
   border-radius: var(--zaokraglenie-etykieta);
+}
+
+.kafel {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
 }
 
 /* Trochę wyższe niż plik 4:3, bo dół przykrywa warstwa treści. */

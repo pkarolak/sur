@@ -13,7 +13,7 @@ const bezSubskrypcji = () => () => {};
 /** Nieistniejący adres prowadzi do zakładki, do której najbardziej pasuje. */
 export function BrakEkranu() {
   const sciezka = useSyncExternalStore(bezSubskrypcji, () => window.location.pathname, () => "/");
-  const zakladka = ZAKLADKI.find((z) => z.id === zakladkaAdresu(sciezka)) ?? ZAKLADKI[0];
+  const zakladka = ZAKLADKI.find((z) => z.id === (zakladkaAdresu(sciezka) ?? "poludnie"))!;
   return (
     <Ekran tytul="Nie ma takiej strony" wstecz={zakladka.href}>
       <p>{t("Adres mógł się zmienić albo ma literówkę.")}</p>

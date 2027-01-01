@@ -10,18 +10,22 @@ const SZEROKOSCI = [320, 480, 960];
 
 const adres = (plik: string, szerokosc: number) => `/zdjecia/dania/${plik}-${szerokosc}.webp`;
 
-/** Kwadratowa miniatura w wierszu albo duże zdjęcie z tyłu ekranu. Miniatura stoi przy nazwie, więc czytnik ją pomija. */
-export function ZdjecieDania({ danie, duze = false, ozdoba = false }: {
+/**
+ * `miniatura` to kwadrat w wierszu, `duze` leży z tyłu karty, `ozdoba` nad początkiem zakładki, a `kafel` wypełnia
+ * miejsce, w którym stoi. Opis dla czytnika ma tylko duże, bo przy pozostałych nazwa jest obok.
+ */
+export function ZdjecieDania({ danie, rozmiar = "miniatura", wspolny = rozmiar === "miniatura" || rozmiar === "duze" ? `danie-${danie.id}` : undefined }: {
   danie: Danie;
-  duze?: boolean;
-  /** Zdjęcie nad początkiem zakładki: nie opisuje żadnego wpisu i nie bierze udziału w przejściu. */
-  ozdoba?: boolean;
+  rozmiar?: "miniatura" | "kafel" | "duze" | "ozdoba";
+  /** Klucz przejścia. Ten sam mają małe i duże zdjęcie jednego wpisu. */
+  wspolny?: string;
 }) {
   const [brak, setBrak] = useState(false);
   if (!danie.zdjecie) return null;
   const { plik, alt, kadr = 50 } = danie.zdjecie;
-  const wielkosc = ozdoba ? s.ozdoba : duze ? s.duze : s.miniatura;
-  const wazne = duze || ozdoba;
+  const wielkosc = s[rozmiar];
+  const duze = rozmiar === "duze";
+  const wazne = rozmiar !== "miniatura";
   if (brak)
     return (
       <span className={`${wielkosc} ${s.brak}`} data-brak="">
@@ -40,16 +44,16 @@ export function ZdjecieDania({ danie, duze = false, ozdoba = false }: {
       className={wielkosc}
       src={adres(plik, wazne ? 960 : 320)}
       srcSet={SZEROKOSCI.map((w) => `${adres(plik, w)} ${w}w`).join(", ")}
-      sizes={wazne ? "(min-width: 768px) 600px, (min-width: 560px) 480px, 112vw" : "102px"}
+      sizes={rozmiar === "kafel" ? "(min-width: 560px) 480px, 92vw" : wazne ? "(min-width: 768px) 600px, (min-width: 560px) 480px, 112vw" : "102px"}
       width={960}
       height={720}
       // Duże zdjęcie ma pod spodem miniaturę z listy, więc przejście nie zaczyna się od pustego pola.
       style={{ objectPosition: `${kadr}% 50%`, backgroundImage: wazne ? `url(${adres(plik, 320)})` : undefined }}
       alt={duze ? alt : ""}
-      loading={wazne ? "eager" : "lazy"}
-      fetchPriority={wazne ? "high" : undefined}
+      loading={duze || rozmiar === "ozdoba" ? "eager" : "lazy"}
+      fetchPriority={duze || rozmiar === "ozdoba" ? "high" : undefined}
       decoding="async"
-      data-wspolny={ozdoba ? undefined : `danie-${danie.id}`}
+      data-wspolny={wspolny}
       data-duzy={duze || undefined}
     />
   );

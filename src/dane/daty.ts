@@ -29,6 +29,9 @@ export function naDate(dzien: DzienWpisu, dzienPokazu: DataIso): DataIso {
   return dodajDni(najblizszy(dzienPokazu, 6), dzien.sobota * 7);
 }
 
+export const koniecMiesiaca = (data: DataIso): DataIso =>
+  zUtc(Date.UTC(Number(data.slice(0, 4)), Number(data.slice(5, 7)), 0));
+
 export const nazwaDnia = (data: DataIso) => DNI[dzienTygodnia(data) - 1];
 export const numerDnia = (data: DataIso) => Number(data.slice(8, 10));
 export const miesiac = (data: DataIso) => MIESIACE[Number(data.slice(5, 7)) - 1];

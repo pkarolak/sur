@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { zapamietajPodklad } from "./podklad";
 import { zglosNarysowanie, type Ruch } from "./przejscia";
-import { ZAKLADKI, czyKarta, zakladkaAdresu, type IdZakladki } from "./zakladki";
+import { ZAKLADKI, czyKarta, czyPoczatekZakladki, zakladkaAdresu, type IdZakladki } from "./zakladki";
 
 /**
  * Nawigacja jak w iOS na zwykłej historii przeglądarki. W zakładce leży jej początek, a na nim karty
@@ -73,7 +73,7 @@ function nowyWpis(sciezka: string): Wpis {
   const pod = odwiedzono && !zastapienie ? stan : null;
   return {
     // Ekran dla zespołu nie ma paska, więc karta otwarta z niego należy do swojej zakładki.
-    zakladka: sciezka.startsWith("/zespol") ? null : poczatek ? wlasna : ((pod ? pod.zakladka : null) ?? wlasna ?? stan.zakladka ?? "restauracja"),
+    zakladka: sciezka.startsWith("/zespol") ? null : poczatek ? wlasna : ((pod ? pod.zakladka : null) ?? wlasna ?? stan.zakladka ?? "poludnie"),
     glebokosc: pod ? pod.glebokosc + 1 : 0,
     karty: karta ? (pod?.karty ?? 0) + 1 : 0,
     doPoczatku: poczatek ? 0 : pod && pod.doPoczatku !== null ? pod.doPoczatku + 1 : null,
@@ -119,8 +119,9 @@ function zapamietajPrzewiniecie() {
 }
 
 export function przygotujWejscie(cel: string) {
-  const karta = czyKarta(new URL(cel, window.location.href).pathname);
-  ruch = karta ? "otwarcie" : "wglab";
+  const sciezka = new URL(cel, window.location.href).pathname;
+  const karta = czyKarta(sciezka);
+  ruch = karta ? "otwarcie" : czyPoczatekZakladki(sciezka) ? "zakladka" : "wglab";
   zapamietajPrzewiniecie();
   if (karta) zapamietajPodklad(stan.glebokosc);
   // Do konkretnej pozycji na liście przewija sam router.

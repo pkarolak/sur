@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Południe, wersja pokazowa",
     short_name: "Południe",
     lang: "pl",
-    start_url: "/restauracja",
+    start_url: "/",
     display: "standalone",
     background_color: "#f5f6f4",
     theme_color: "#f5f6f4",

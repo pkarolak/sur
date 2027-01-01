@@ -43,6 +43,41 @@
   font-weight: 600;
 }
 
+.prowadzi {
+  position: relative;
+}
+
+.wNaglowku {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--odstep-xs);
+}
+
+/* Pole dotyku i fokus obejmują całą sekcję, także jej zdjęcia. */
+.wNaglowku::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: calc(-1 * var(--odstep-s));
+  border-radius: var(--zaokraglenie-arkusz);
+}
+
+.wNaglowku:focus-visible {
+  outline: none;
+}
+
+.wNaglowku:focus-visible::after {
+  outline: 3px solid var(--kolor-akcent-podstawowy);
+}
+
+.prowadzi > :not(.naglowek) {
+  transition: transform var(--ruch-szybki);
+}
+
+.prowadzi:has(a:active) > :not(.naglowek) {
+  transform: scale(0.985);
+}
+
 .obok {
   font: var(--typografia-pomocniczy);
   color: var(--kolor-tekst-drugi);

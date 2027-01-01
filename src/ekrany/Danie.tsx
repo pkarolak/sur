@@ -32,7 +32,7 @@ export function Danie({ id }: { id: Id }) {
       nadtytul={grupa}
       podTytulem={<Etykiety oznaczenie={pozycja?.stan === "jest" ? pozycja.oznaczenie : undefined} cechy={danie.cechy} />}
       karta="restauracja"
-      obraz={danie.zdjecie && <ZdjecieDania danie={danie} duze />}
+      obraz={danie.zdjecie && <ZdjecieDania danie={danie} rozmiar="duze" />}
       serce={<Serduszko naSzkle typ="danie" id={danie.id} nazwa={danie.nazwa} />}
     >
       {ceny.length > 0 && (

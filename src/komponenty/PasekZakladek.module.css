@@ -9,6 +9,8 @@
 }
 
 .szyba {
+  --srodek: 64px;
+  --udzial: calc((100% - 2 * var(--odstep-xs) - var(--srodek)) / 4);
   position: relative;
   padding: var(--odstep-xs);
   border-radius: var(--zaokraglenie-pelne);
@@ -20,20 +22,22 @@
 .lista {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: 1.24fr 0.76fr var(--srodek) 1.26fr 0.74fr;
   min-height: calc(var(--wymiar-pasek-zakladek) - 2 * var(--odstep-xs));
 }
 
 /* Jeden znacznik przepływa między zakładkami. W drodze rozciąga się jak kropla. */
 .kropla {
   position: absolute;
-  inset: var(--odstep-xs) auto var(--odstep-xs) var(--odstep-xs);
-  width: calc((100% - 2 * var(--odstep-xs)) / 4);
+  inset-block: var(--odstep-xs);
+  left: calc(var(--odstep-xs) + var(--od) * var(--udzial) + var(--kola) * var(--srodek));
+  width: calc(var(--szer) * var(--udzial) + var(--kolo) * var(--srodek));
   border-radius: var(--zaokraglenie-pelne);
   background: var(--kolor-szklo-kropla);
   box-shadow: 0 1px 4px var(--kolor-szklo-obrys);
-  translate: calc(var(--ktora) * 100%) 0;
-  transition: translate var(--czas-sprezyna-zywa) var(--krzywa-sprezyna-zywa);
+  transition-property: left, width;
+  transition-duration: var(--czas-sprezyna-zywa);
+  transition-timing-function: var(--krzywa-sprezyna-zywa);
 }
 
 .zakladka {
@@ -46,8 +50,8 @@
   min-height: var(--wymiar-dotyk);
   border-radius: var(--zaokraglenie-pelne);
   font: var(--typografia-zakladka);
-  /* Jak w iOS podpisy na pasku nie rosną razem z tekstem, bo cztery obok siebie przestałyby się mieścić. */
-  font-size: clamp(11px, 0.6471rem, 12px);
+  /* Jak w iOS podpisy na pasku nie rosną razem z tekstem, bo pięć obok siebie przestałoby się mieścić. */
+  font-size: 11px;
   transition: color var(--ruch-szybki);
 }
 
@@ -68,15 +72,67 @@
   outline-offset: -2px;
 }
 
+/* Środkowa zakładka: koło wystaje nad pasek, a podpis stoi w jednej linii z pozostałymi. */
+.srodkowa {
+  position: relative;
+  justify-content: flex-end;
+  padding-bottom: 5px;
+}
+
+.kolo {
+  position: absolute;
+  bottom: 21px;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-left: -28px;
+  border-radius: var(--zaokraglenie-pelne);
+  background: var(--kolor-szklo-pelne);
+  color: var(--kolor-akcent-podstawowy);
+  box-shadow:
+    0 0 0 0.5px var(--kolor-szklo-obrys),
+    0 6px 16px -6px var(--kolor-szklo-cien);
+}
+
+.srodkowa[aria-current] .kolo {
+  background: var(--kolor-akcent-podstawowy);
+  color: var(--kolor-tekst-na-akcencie);
+}
+
+.srodkowa:focus-visible {
+  outline: none;
+}
+
+.srodkowa:focus-visible .kolo {
+  outline: 3px solid var(--kolor-akcent-podstawowy);
+  outline-offset: 2px;
+}
+
 /* W dół lista jest ważniejsza niż pasek. Każde pole dalej ma ponad 44 px. */
 .pasek[data-maly]:not(:has(:focus-visible)) .szyba {
   transform: scale(0.86);
 }
 
-.pasek[data-maly]:not(:has(:focus-visible)) .zakladka svg {
+.pasek[data-maly]:not(:has(:focus-visible)) .zakladka > svg {
   transform: translateY(8px) scale(1.12);
+}
+
+.pasek[data-maly]:not(:has(:focus-visible)) .kolo {
+  transform: translateY(9px);
 }
 
 .pasek[data-maly]:not(:has(:focus-visible)) .zakladka span {
   opacity: 0;
+}
+
+@media (max-width: 375px) {
+  .pasek {
+    padding-inline: var(--odstep-s);
+  }
+
+  .zakladka {
+    font-size: 10.5px;
+  }
 }

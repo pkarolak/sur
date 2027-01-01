@@ -10,6 +10,9 @@ const ZAKRES_TYPU = {
   dania: "kuchnia",
   przepisy: "kuchnia",
   karty: "informacje-dnia",
+  powitania: "informacje-dnia",
+  memy: "informacje-dnia",
+  promocje: "sklep",
   kluby: "informacje-dnia",
   ustawienia: "informacje-dnia",
   komunikaty: "informacje-dnia",
@@ -51,7 +54,6 @@ export function sprawdzZbior(zbior: Zbior): string[] {
   };
   for (const [nazwa, zakres] of Object.entries(ZAKRES_TYPU) as [keyof typeof ZAKRES_TYPU, Zakres][])
     for (const wpis of zbior[nazwa]) sprawdzAutora(`${nazwa}/${wpis.id}`, wpis.autor, zakres);
-  for (const k of zbior.karty) if (k.wstep) sprawdzAutora(`karty/${k.id}: wstęp`, k.wstep.autor, "informacje-dnia");
   for (const g of zbior.godziny)
     sprawdzAutora(`godziny/${g.id}`, g.autor, g.miejsce === "sklep" ? "sklep" : "informacje-dnia");
 
@@ -84,6 +86,14 @@ export function sprawdzZbior(zbior: Zbior): string[] {
   for (const p of zbior.paczki) {
     wskazuje(`paczki/${p.id}`, "produkty", p.produkty);
     if (p.miejscaWolne > p.miejscaRazem) bledy.push(`paczki/${p.id}: więcej miejsc wolnych niż wszystkich`);
+  }
+  for (const m of zbior.memy) {
+    wskazuje(`memy/${m.id}`, "dania", [m.danie]);
+    if (zbior.dania.some((d) => d.id === m.danie && d.zdjecie?.zrodlo !== "poludnie")) bledy.push(`memy/${m.id}: danie bez zdjęcia z lokalu`);
+  }
+  for (const p of zbior.promocje) {
+    wskazuje(`promocje/${p.id}`, "produkty", [p.produkt]);
+    if (zbior.produkty.some((x) => x.id === p.produkt && p.cena >= p.sztuk * x.cena)) bledy.push(`promocje/${p.id}: nie jest taniej niż osobno`);
   }
   for (const k of zbior.karnety) if (k.cena >= k.cenaOsobno) bledy.push(`karnety/${k.id}: karnet nie jest tańszy od osobnych wejść`);
   for (const w of zbior.wieczory) wskazuje(`wieczory/${w.id}`, "dje", w.dj === null ? [] : [w.dj]);

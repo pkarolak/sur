@@ -7,23 +7,12 @@ import { EkranZakladki } from "@/komponenty/EkranZakladki";
 import { GodzinyKuchni } from "@/komponenty/GodzinyKuchni";
 import { Lista, Sekcja } from "@/komponenty/Karta";
 import { StanPusty } from "@/komponenty/StanPusty";
-import { Wiadomosc } from "@/komponenty/Wiadomosc";
 import { WierszDania } from "@/komponenty/WierszDania";
 import { ZdjecieDania } from "@/komponenty/ZdjecieDania";
 import { spokojnyRuch } from "@/nawigacja/przejscia";
 import { t } from "@/typografia";
-import { useStanEkranu } from "./useStanEkranu";
+import { LISTA_POR, PORY, useStanEkranu, type Pora } from "./useStanEkranu";
 import s from "./Restauracja.module.css";
-
-const STANY = ["dzien", "wieczor", "rano", "zamkniete"] as const;
-type Stan = (typeof STANY)[number];
-
-const LISTA_STANOW = [
-  { id: "dzien", nazwa: "W ciągu dnia" },
-  { id: "wieczor", nazwa: "Wieczór, jest menu na jutro" },
-  { id: "rano", nazwa: "Rano, przed menu" },
-  { id: "zamkniete", nazwa: "Dzień wolny" },
-];
 
 const Menu = ({ karta, dzien }: { karta: KartaWidok; dzien: KtoryDzien }) => (
   <>
@@ -42,7 +31,7 @@ const Menu = ({ karta, dzien }: { karta: KartaWidok; dzien: KtoryDzien }) => (
   </>
 );
 
-function Widok({ stan }: { stan: Stan }) {
+function Widok({ stan }: { stan: Pora }) {
   const dzis = dane.pobierzKarte("dzis");
   const jutro = stan === "wieczor" ? dane.pobierzKarte("jutro") : null;
   const godziny = dane.godzinyDnia("kuchnia", dane.dzis);
@@ -56,8 +45,8 @@ function Widok({ stan }: { stan: Stan }) {
   return (
     <EkranZakladki
       tytul="Restauracja"
-      obraz={naGorze && <ZdjecieDania danie={naGorze} ozdoba />}
-      stany={{ aktualny: stan, sciezka: "/restauracja", lista: LISTA_STANOW }}
+      obraz={naGorze && <ZdjecieDania danie={naGorze} rozmiar="ozdoba" />}
+      stany={{ aktualny: stan, sciezka: "/restauracja", lista: LISTA_POR }}
       kuchniaZamknieta={zamkniete}
     >
       {zamkniete ? (
@@ -87,7 +76,6 @@ function Widok({ stan }: { stan: Stan }) {
               <StanPusty ikona={<CookingPotIcon size={32} />} tytul={t(`Menu pojawi się około ${dane.godzinaDzisiejszejKarty}`)} />
             ) : (
               <>
-                {dzis.wstep && <Wiadomosc autor={dzis.wstep.autor} tresc={dzis.wstep.tresc} />}
                 <Menu karta={dzis} dzien="dzis" />
                 <p className={s.podKarta}>
                   {t(`Karta z ${dzis.ostatniaZmiana}.`)}
@@ -108,7 +96,7 @@ function Widok({ stan }: { stan: Stan }) {
   );
 }
 
-const ZAdresu = () => <Widok stan={useStanEkranu(STANY, "dzien")} />;
+const ZAdresu = () => <Widok stan={useStanEkranu(PORY, "dzien")} />;
 
 export const Restauracja = () => (
   <Suspense fallback={<Widok stan="dzien" />}>

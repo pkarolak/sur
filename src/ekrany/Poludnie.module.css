@@ -1,0 +1,150 @@
+/* Na wąskim telefonie godziny zostają w jednej linii obok serca. */
+@media (max-width: 375px) {
+  .dzis > span {
+    font-size: 0.8125rem;
+  }
+}
+
+/* Główny kafel: jedno duże zdjęcie i dwa mniejsze. */
+.kolaz {
+  display: grid;
+  grid-template: repeat(2, minmax(0, 1fr)) / 2fr 1fr;
+  gap: var(--odstep-xs);
+  height: clamp(232px, 36svh, 340px);
+  border-radius: var(--zaokraglenie-arkusz);
+  overflow: hidden;
+}
+
+.kolaz > :first-child {
+  grid-row: span 2;
+}
+
+.linia {
+  margin-top: var(--odstep-m);
+  color: var(--kolor-tekst-drugi);
+  font: var(--typografia-pomocniczy);
+}
+
+/* Karuzela sięga brzegów ekranu, a następna karta zawsze trochę wystaje. */
+.karuzela {
+  display: flex;
+  gap: var(--odstep-m);
+  margin-inline: calc(-1 * var(--odstep-xl));
+  padding: 4px var(--odstep-xl);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--odstep-xl);
+  scroll-snap-type: x proximity;
+}
+
+@media (hover: none) {
+  .karuzela {
+    scrollbar-width: none;
+  }
+}
+
+.oferta {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: min(76%, 264px);
+  scroll-snap-align: start;
+  transition: transform var(--ruch-szybki);
+}
+
+.oferta:has(a:active) {
+  transform: scale(0.985);
+}
+
+/* W kodzie obraz stoi za nazwą, żeby czytnik zaczynał od niej. */
+.obraz {
+  position: relative;
+  order: -1;
+  aspect-ratio: 4 / 3;
+  margin-bottom: var(--odstep-m);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.obraz > :first-child {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+.ceglana {
+  background: var(--kolor-ceglana-tlo);
+}
+
+.ceglana svg {
+  height: 84%;
+}
+
+/* Plany pary ruszają się tylko na stronie karnetu. */
+.tango [data-plan] {
+  animation: none;
+}
+
+.nazwa {
+  font: var(--typografia-naglowek);
+}
+
+.nazwa::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: 20px;
+}
+
+.nazwa:focus-visible {
+  outline: none;
+}
+
+.nazwa:focus-visible::after {
+  outline: 3px solid var(--kolor-akcent-podstawowy);
+}
+
+.opis {
+  color: var(--kolor-tekst-drugi);
+  font: var(--typografia-pomocniczy);
+}
+
+.etykieta {
+  position: absolute;
+  top: var(--odstep-m);
+  left: var(--odstep-m);
+  padding: var(--odstep-xs) 10px;
+  border-radius: var(--zaokraglenie-pelne);
+  background: var(--kolor-tlo-karta);
+  font: var(--typografia-drobny);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Kwadrat: zdjęcie i podpis na ciemnym pasie. Przy dużym tekście rośnie w dół. */
+.mem {
+  display: flex;
+  flex-direction: column;
+  max-width: 440px;
+  aspect-ratio: 1;
+  border-radius: var(--zaokraglenie-arkusz);
+  background: var(--kolor-nocna-tlo);
+  color: var(--kolor-nocna-tekst);
+  overflow: hidden;
+}
+
+.mem > :first-child {
+  flex: 1 1 0;
+  min-height: 160px;
+}
+
+.mem p {
+  padding: var(--odstep-l) var(--odstep-xl) var(--odstep-xl);
+  font: var(--typografia-tytul);
+  letter-spacing: var(--typografia-tytul-swiatlo);
+  text-wrap: balance;
+}

@@ -8,8 +8,10 @@ export const Lista = ({ className = "", ...reszta }: ComponentProps<"ul">) => (
   <ul className={`${s.lista} ${className}`} {...reszta} />
 );
 
-export function Sekcja({ tytul, obok, poziom = 2, id, children }: {
+export function Sekcja({ tytul, href, obok, poziom = 2, id, children }: {
   tytul: string;
+  /** Cała sekcja prowadzi wtedy w jedno miejsce, a przy nagłówku stoi strzałka. */
+  href?: string;
   obok?: ReactNode;
   poziom?: 2 | 3;
   id?: string;
@@ -17,9 +19,16 @@ export function Sekcja({ tytul, obok, poziom = 2, id, children }: {
 }) {
   const Naglowek = poziom === 2 ? "h2" : "h3";
   return (
-    <section className={poziom === 2 ? s.sekcja : s.podsekcja} id={id}>
+    <section className={`${poziom === 2 ? s.sekcja : s.podsekcja} ${href ? s.prowadzi : ""}`} id={id} data-wiersz={href && ""}>
       <div className={s.naglowek}>
-        <Naglowek tabIndex={id ? -1 : undefined} className={poziom === 2 ? s.tytul : s.podtytul}>{tytul}</Naglowek>
+        <Naglowek tabIndex={id ? -1 : undefined} className={poziom === 2 ? s.tytul : s.podtytul}>
+          {href ? (
+            <Odnosnik href={href} className={s.wNaglowku}>
+              {tytul}
+              <CaretRightIcon size={18} weight="bold" className={s.strzalka} aria-hidden="true" />
+            </Odnosnik>
+          ) : tytul}
+        </Naglowek>
         {obok && <span className={s.obok}>{obok}</span>}
       </div>
       {children}

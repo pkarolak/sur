@@ -1,8 +1,8 @@
 import {
-  dodajDni, dzienMiesiac, dzienTygodnia, naDate, najblizszy, nazwaDnia, roznicaDni, wielka,
+  dodajDni, dzienMiesiac, dzienTygodnia, koniecMiesiaca, naDate, najblizszy, nazwaDnia, roznicaDni, wielka,
 } from "./daty";
 import type {
-  Alergen, Cennik, DataIso, Danie, Dj, Forma, Godzina, GrupaDania, GrupaProduktu, Id, KartaDnia, Miejsce, Osoba, Oznaczenie, Paczka,
+  Alergen, Cennik, DataIso, Danie, Dj, Forma, Godzina, GrupaDania, GrupaProduktu, Id, Miejsce, Osoba, Oznaczenie, Paczka,
   PozycjaKarty, Produkt, Przedzial, Przepis, Roslina, StanUprawy, TrybMaili, TypUlubionego,
   WydarzenieGospodarstwa, Zakres, Zbior,
 } from "./typy";
@@ -17,7 +17,6 @@ export interface PozycjaWidok extends Omit<PozycjaKarty, "danie"> {
 export interface KartaWidok {
   data: DataIso;
   ostatniaZmiana: Godzina;
-  wstep?: { tresc: string; autor: Osoba };
   grupy: { grupa: GrupaDania; nazwa: string; pozycje: PozycjaWidok[] }[];
   zNaszychUpraw: Roslina[];
 }
@@ -36,6 +35,21 @@ export interface WypiekWidok {
   produkt: Produkt;
   oznaczenie?: Oznaczenie;
   uwaga?: string;
+}
+
+export interface MemWidok {
+  data: DataIso;
+  podpis: string;
+  danie: Danie;
+}
+
+export interface PromocjaWidok {
+  tytul: string;
+  produkt: Produkt;
+  sztuk: number;
+  cena: number;
+  cenaOsobno: number;
+  doDnia: DataIso;
 }
 
 export interface UprawaWidok {
@@ -150,11 +164,29 @@ export function utworzWarstwe(zbior: Zbior, dzis: DataIso) {
   const ustawienia = zbior.ustawienia[0];
   const jutroJestPublikowane = ustawienia.tryb === "dzien-wczesniej";
 
-  /** W dzień wolny nie ma godziny do wstawienia, więc wstępu też nie ma. */
-  function wstepNaDzien(wstep: KartaDnia["wstep"], dzien: DataIso): KartaWidok["wstep"] {
-    const g = godzinyDnia("kuchnia", dzien);
-    if (!wstep || !g || g.zamkniete) return undefined;
-    return { autor: znajdz(zbior.osoby, wstep.autor), tresc: wstep.tresc.replace("{zamkniecie}", g.przedzialy.at(-1)!.do) };
+  /** W dzień wolny nie ma godziny do wstawienia, więc powitania też nie ma. */
+  function pobierzPowitanie(): { autor: Osoba; tresc: string } | null {
+    const wpis = zbior.powitania.find((p) => data(p.data) === dzis);
+    const g = godzinyDnia("kuchnia", dzis);
+    if (!wpis || !g || g.zamkniete) return null;
+    return { autor: znajdz(zbior.osoby, wpis.autor), tresc: wpis.tresc.replace("{zamkniecie}", g.przedzialy.at(-1)!.do) };
+  }
+
+  /** Najnowszy, więc w dzień bez wpisu zostaje poprzedni. */
+  function pobierzMem(): MemWidok | null {
+    const [mem] = zbior.memy.map((m) => ({ ...m, data: data(m.data) })).filter((m) => m.data <= dzis).sort((a, b) => b.data.localeCompare(a.data));
+    return mem ? { data: mem.data, podpis: mem.podpis, danie: znajdz(zbior.dania, mem.danie) } : null;
+  }
+
+  function pobierzPromocje(): PromocjaWidok | null {
+    for (const { tytul, sztuk, cena, ...p } of zbior.promocje) {
+      const od = data(p.data);
+      const doDnia = koniecMiesiaca(od);
+      if (dzis < od || dzis > doDnia) continue;
+      const produkt = znajdz(zbior.produkty, p.produkt);
+      return { tytul, sztuk, cena, cenaOsobno: sztuk * produkt.cena, doDnia, produkt };
+    }
+    return null;
   }
 
   function pobierzKarte(k: KtoryDzien): KartaWidok | null {
@@ -176,7 +208,6 @@ export function utworzWarstwe(zbior: Zbior, dzis: DataIso) {
     return {
       data: data(karta.data),
       ostatniaZmiana: karta.ostatniaZmiana,
-      wstep: wstepNaDzien(karta.wstep, data(karta.data)),
       grupy: GRUPY_DAN.map((g) => ({
         ...g,
         pozycje: pozycje.filter((p) => p.danie.grupa === g.grupa),
@@ -442,6 +473,9 @@ export function utworzWarstwe(zbior: Zbior, dzis: DataIso) {
     ustawienia,
     /** O tej godzinie pojawia się dzisiejsza karta, jeśli nie opublikowano jej wieczorem. */
     godzinaDzisiejszejKarty: ustawienia.godziny["ten-sam-dzien"].karta,
+    pobierzPowitanie,
+    pobierzMem,
+    pobierzPromocje,
     pobierzKarte,
     pobierzDanie,
     pobierzDania: () => zbior.dania,

@@ -133,10 +133,32 @@ export interface KartaDnia extends Wpis {
   data: DzienWpisu;
   stan: StanPublikacji;
   ostatniaZmiana: Godzina;
-  /** Kilka zdań od osoby z zespołu. `{zamkniecie}` zamienia się w godzinę zamknięcia kuchni tego dnia. */
-  wstep?: { tresc: string; autor: Id };
   pozycje: PozycjaKarty[];
   zNaszychUpraw: Id[];
+}
+
+/** Kilka zdań od osoby z zespołu na dany dzień. `{zamkniecie}` zamienia się w godzinę zamknięcia kuchni. */
+export interface Powitanie extends Wpis {
+  autor: Id;
+  data: DzienWpisu;
+  tresc: string;
+}
+
+/** Zdjęcie dania z lokalu i jedno zdanie. */
+export interface Mem extends Wpis {
+  data: DzienWpisu;
+  danie: Id;
+  podpis: string;
+}
+
+/** Jedna oferta na produkt ze sklepu, ważna do końca miesiąca, w którym leży `data`. */
+export interface Promocja extends Wpis {
+  data: DzienWpisu;
+  tytul: string;
+  produkt: Id;
+  sztuk: number;
+  /** Cena za wszystkie sztuki razem. */
+  cena: number;
 }
 
 export interface Paczka extends Wpis {
@@ -270,6 +292,9 @@ export interface Zbior {
   godziny: Godziny[];
   dje: Dj[];
   wieczory: Wieczor[];
+  powitania: Powitanie[];
+  memy: Mem[];
+  promocje: Promocja[];
 }
 
 export type TypUlubionego = "danie" | "produkt" | "roslina" | "dj";
