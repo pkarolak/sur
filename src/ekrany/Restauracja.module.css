@@ -102,8 +102,8 @@
 }
 
 .nazwa {
-  font: var(--typografia-tytul);
-  letter-spacing: var(--typografia-tytul-swiatlo);
+  font: var(--typografia-nazwa-dania);
+  letter-spacing: var(--typografia-nazwa-dania-swiatlo);
   overflow-wrap: break-word;
   text-wrap: pretty;
 }

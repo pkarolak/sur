@@ -21,10 +21,8 @@ abstract final class Tokeny {
   static const kolorStanDostepnyTlo = Color(0xFFEDF4EA);
   static const kolorStanNiedostepny = Color(0xFF6B5D50);
   static const kolorStanNiedostepnyTlo = Color(0xFFF3ECE2);
-  static const kolorEtykietaLimitTlo = Color(0xFFEBC481);
-  static const kolorEtykietaLimitTekst = Color(0xFF2B2118);
-  static const kolorEtykietaOstatnieTlo = Color(0xFFA63D1E);
-  static const kolorEtykietaOstatnieTekst = Color(0xFFFFFFFF);
+  static const kolorEtykietaLimitTlo = Color(0xFFA63D1E);
+  static const kolorEtykietaLimitTekst = Color(0xFFFFFFFF);
   static const kolorEtykietaJarskieTlo = Color(0xFFDCEAD8);
   static const kolorEtykietaJarskieTekst = Color(0xFF1F4B2B);
   static const kolorEtykietaZwyklaTlo = Color(0xFFE9DFD1);
@@ -57,6 +55,7 @@ abstract final class Tokeny {
   static const kolorIlustracjaCegla = Color(0xFFA63D1E);
   static const typografiaDuzyTytul = TextStyle(fontSize: 34, height: 1.2059, fontWeight: FontWeight.w700, letterSpacing: -0.3);
   static const typografiaTytul = TextStyle(fontSize: 22, height: 1.2727, fontWeight: FontWeight.w700, letterSpacing: -0.2);
+  static const typografiaNazwaDania = TextStyle(fontSize: 19, height: 1.2632, fontWeight: FontWeight.w700, letterSpacing: -0.1);
   static const typografiaNaglowek = TextStyle(fontSize: 17, height: 1.2941, fontWeight: FontWeight.w600, letterSpacing: 0);
   static const typografiaTekst = TextStyle(fontSize: 17, height: 1.2941, fontWeight: FontWeight.w400, letterSpacing: 0);
   static const typografiaPomocniczy = TextStyle(fontSize: 15, height: 1.3333, fontWeight: FontWeight.w400, letterSpacing: 0);

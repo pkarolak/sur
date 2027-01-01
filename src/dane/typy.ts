@@ -120,7 +120,8 @@ export interface Przepis extends Wpis {
 }
 
 export type StanPublikacji = "szkic" | "opublikowana";
-export type Oznaczenie = "LIMIT" | "OSTATNI" | "NOWOŚĆ";
+/** LIMIT to mała liczba porcji, także wtedy, gdy zostały ostatnie. */
+export type Oznaczenie = "LIMIT" | "NOWOŚĆ";
 
 export interface PozycjaKarty {
   danie: Id;

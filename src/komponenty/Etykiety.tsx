@@ -5,7 +5,6 @@ import s from "./Etykiety.module.css";
 /** Wielkimi literami, tak jak we wpisach Południa. */
 const OZNACZENIA: Record<Oznaczenie, { tekst: string; ton: string }> = {
   LIMIT: { tekst: "LIMIT", ton: s.limit },
-  OSTATNI: { tekst: "OSTATNIE PORCJE", ton: s.ostatnie },
   NOWOŚĆ: { tekst: "NOWOŚĆ", ton: s.zwykla },
 };
 

@@ -20,9 +20,6 @@ const wKarcie = (pozycja: PozycjaWidok | undefined, kiedy: string) => {
   return <Stan jest>{pozycja.odGodziny ? `w karcie od ${pozycja.odGodziny}` : "w karcie"}</Stan>;
 };
 
-const UWAGI = { LIMIT: "mała liczba porcji", OSTATNI: "ostatnie porcje", NOWOŚĆ: "nowość" };
-const uwaga = (p?: PozycjaWidok) => (p?.stan === "jest" && p.oznaczenie ? UWAGI[p.oznaczenie] : undefined);
-
 export function Danie({ id }: { id: Id }) {
   const { danie, grupa, dzis, jutro, zUpraw, alergeny } = dane.pobierzDanie(id)!;
   const pozycja = dzis ?? jutro;
@@ -127,12 +124,8 @@ export function Danie({ id }: { id: Id }) {
         <div className={s.wKarcie}>
           <Fakty
             lista={[
-              {
-                nazwa: "Dziś",
-                wartosc: wKarcie(dzis, "dziś"),
-                dopisek: uwaga(dzis),
-              },
-              { nazwa: "Jutro", wartosc: wKarcie(jutro, "jutro"), dopisek: jutro && [uwaga(jutro), "może się zmienić"].filter(Boolean).join(", ") },
+              { nazwa: "Dziś", wartosc: wKarcie(dzis, "dziś") },
+              { nazwa: "Jutro", wartosc: wKarcie(jutro, "jutro"), dopisek: jutro && "może się zmienić" },
             ]}
           />
         </div>

@@ -19,11 +19,6 @@
   color: var(--kolor-etykieta-limit-tekst);
 }
 
-.ostatnie {
-  background: var(--kolor-etykieta-ostatnie-tlo);
-  color: var(--kolor-etykieta-ostatnie-tekst);
-}
-
 .jarskie {
   background: var(--kolor-etykieta-jarskie-tlo);
   color: var(--kolor-etykieta-jarskie-tekst);

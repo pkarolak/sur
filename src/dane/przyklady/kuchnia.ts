@@ -149,7 +149,7 @@ export const karty: KartaDnia[] = [
     },
     pozycje: [
       { danie: "zupa-tom-ka", cena: 22, wielkosc: "350 ml", druga: { wielkosc: "550 ml", cena: 36 }, stan: "jest" },
-      { danie: "makaron-carbonara", cena: 42, oznaczenie: "OSTATNI", stan: "jest" },
+      { danie: "makaron-carbonara", cena: 42, oznaczenie: "LIMIT", stan: "jest" },
       { danie: "kao-pad", cena: 40, stan: "jest" },
       { danie: "dorsz-w-pesto", cena: 42, oznaczenie: "LIMIT", stan: "jest" },
       { danie: "empanady-z-wolowina", cena: 40, odGodziny: "14:00", stan: "jest" },

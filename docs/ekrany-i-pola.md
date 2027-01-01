@@ -32,6 +32,7 @@ Pole `forma` (rodzaj gramatyczny) nie jest treścią. Służy do odmiany: „dos
 - Awatar to `osoba.zdjecie`: kwadrat 120 × 120 px w WebP, bez metadanych, w `public/zdjecia/osoby`. Większy oryginał zostaje poza repozytorium. Bez zdjęcia awatar pokazuje inicjał.
 - Danie nie ma opisu. Na jego stronie stoją same `skladniki`, małą literą, po przecinku. W menu ich nie ma.
 - Opis produktu i rośliny to też krótki rzeczowy wiersz. Gdy nie ma czego podać, zostaje pusty.
+- LIMIT oznacza i małą liczbę porcji, i ostatnie porcje. Osobnego oznaczenia na ostatnie porcje nie ma.
 - JARSKIE, LIMIT i pozostałe oznaczenia są pisane tak jak we wpisach Południa. W menu, na stronie dania i w Ulubionych to te same kolorowe etykiety.
 
 ## Zdjęcie dania

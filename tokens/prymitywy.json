@@ -356,6 +356,12 @@
         "unit": "px"
       }
     },
+    "19": {
+      "$value": {
+        "value": 19,
+        "unit": "px"
+      }
+    },
     "22": {
       "$value": {
         "value": 22,

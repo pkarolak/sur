@@ -19,10 +19,8 @@ export const tokeny = {
   "kolorStanDostepnyTlo": "#edf4ea",
   "kolorStanNiedostepny": "#6b5d50",
   "kolorStanNiedostepnyTlo": "#f3ece2",
-  "kolorEtykietaLimitTlo": "#ebc481",
-  "kolorEtykietaLimitTekst": "#2b2118",
-  "kolorEtykietaOstatnieTlo": "#a63d1e",
-  "kolorEtykietaOstatnieTekst": "#ffffff",
+  "kolorEtykietaLimitTlo": "#a63d1e",
+  "kolorEtykietaLimitTekst": "#ffffff",
   "kolorEtykietaJarskieTlo": "#dcead8",
   "kolorEtykietaJarskieTekst": "#1f4b2b",
   "kolorEtykietaZwyklaTlo": "#e9dfd1",
@@ -72,6 +70,12 @@ export const tokeny = {
     "lineHeight": 28,
     "fontWeight": "700",
     "letterSpacing": -0.2
+  },
+  "typografiaNazwaDania": {
+    "fontSize": 19,
+    "lineHeight": 24,
+    "fontWeight": "700",
+    "letterSpacing": -0.1
   },
   "typografiaNaglowek": {
     "fontSize": 17,

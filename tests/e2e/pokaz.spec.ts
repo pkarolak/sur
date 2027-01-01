@@ -403,7 +403,7 @@ test("menu nie pokazuje składu, a etykiety są takie same na każdym ekranie", 
   await page.evaluate(() =>
     localStorage.setItem("poludnie.ulubione.v1", JSON.stringify(["makaron-carbonara", "dorsz-w-pesto", "placki-ziemniaczane"].map((id) => ({ typ: "danie", id })))),
   );
-  for (const [id, tekst] of [["makaron-carbonara", "OSTATNIE PORCJE"], ["dorsz-w-pesto", "LIMIT"], ["placki-ziemniaczane", "JARSKIE"]]) {
+  for (const [id, tekst] of [["makaron-carbonara", "LIMIT"], ["placki-ziemniaczane", "JARSKIE"]]) {
     const wMenu = await wyglad("/restauracja", tekst);
     expect(await wyglad(`/restauracja/${id}`, tekst)).toEqual(wMenu);
     expect(await wyglad("/ulubione", tekst)).toEqual(wMenu);
@@ -426,4 +426,27 @@ test("wiersz dania z dwiema etykietami zawija się, a cena zostaje w kolumnie", 
     };
     expect(await prawy("placki-ziemniaczane")).toBe(await prawy("kao-pad"));
   }
+});
+
+test("LIMIT stoi przy daniu raz, a nazwy mieszczą się w dwóch wierszach", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const id of ["makaron-carbonara", "dorsz-w-pesto", "knedle-ze-sliwkami"]) {
+    await page.goto(`/restauracja/${id}`);
+    await expect(page.getByRole("main").getByText("LIMIT", { exact: true })).toHaveCount(1);
+    await expect(page.getByRole("main")).not.toContainText(/ostatnie porcje|mała liczba porcji/i);
+  }
+  await page.goto("/restauracja?stan=wieczor", { waitUntil: "networkidle" });
+  await expect(page.locator("#jutro")).toBeVisible();
+  const wiersze = await page.locator("main li[id]").evaluateAll((li) =>
+    li.map((e) => {
+      const nazwa = e.querySelector("h4")!;
+      return {
+        id: e.id,
+        linie: Math.round(nazwa.getBoundingClientRect().height / parseFloat(getComputedStyle(nazwa).lineHeight)),
+        limity: [...e.querySelectorAll("ul li")].filter((x) => x.textContent === "LIMIT").length,
+      };
+    }),
+  );
+  expect(wiersze.filter((w) => w.linie > 2 || w.limity > 1)).toEqual([]);
+  expect(wiersze.filter((w) => w.limity).map((w) => w.id)).toEqual(["dzis-makaron-carbonara", "dzis-dorsz-w-pesto", "jutro-knedle-ze-sliwkami"]);
 });

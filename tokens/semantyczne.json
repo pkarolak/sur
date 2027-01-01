@@ -106,17 +106,10 @@
     },
     "etykieta": {
       "limit-tlo": {
-        "$value": "{paleta.ochra.300}",
+        "$value": "{paleta.terakota.600}",
         "$description": "LIMIT"
       },
       "limit-tekst": {
-        "$value": "{paleta.sepia.900}"
-      },
-      "ostatnie-tlo": {
-        "$value": "{paleta.terakota.600}",
-        "$description": "OSTATNIE PORCJE"
-      },
-      "ostatnie-tekst": {
         "$value": "{paleta.biel.0}"
       },
       "jarskie-tlo": {
@@ -266,6 +259,19 @@
         }
       },
       "$description": "Tytuł sekcji"
+    },
+    "nazwa-dania": {
+      "$value": {
+        "fontFamily": "{kroj.systemowy}",
+        "fontSize": "{miara.19}",
+        "fontWeight": 700,
+        "lineHeight": 1.2632,
+        "letterSpacing": {
+          "value": -0.1,
+          "unit": "px"
+        }
+      },
+      "$description": "Nazwa dania w menu"
     },
     "naglowek": {
       "$value": {
