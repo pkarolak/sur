@@ -3,24 +3,22 @@
   z-index: var(--warstwa-pasek);
   inset-inline: max(0px, calc(50% - 240px));
   bottom: 0;
-  padding: 0 max(var(--odstep-l), env(safe-area-inset-right)) max(env(safe-area-inset-bottom), var(--odstep-m))
-    max(var(--odstep-l), env(safe-area-inset-left));
+  padding: 0 max(var(--odstep-m), env(safe-area-inset-right)) max(env(safe-area-inset-bottom), var(--odstep-m))
+    max(var(--odstep-m), env(safe-area-inset-left));
   pointer-events: none;
 }
 
 /*
- * Podpisy mają różną długość, więc zakładki po bokach też. Obie strony mają razem 2 udziały, dlatego koło stoi
- * dokładnie na środku, a Sklep i Gospodarstwo są dobrane tak, żeby odstęp od koła był po obu stronach ten sam.
+ * Pięć równych kolumn. Znacznik ma jedną szerokość, taką, żeby zmieścił najdłuższy podpis. Liczby są dobrane razem:
+ * znacznik na Sklepie i Gospodarstwie nie dotyka koła, a na Restauracji i Milondze brzegu paska.
  */
 .szyba {
-  --u1: 1.37;
-  --u2: 0.63;
-  --u3: 1.287;
-  --u4: 0.713;
-  --srodek: 56px;
-  --udzial: calc((100% - 2 * var(--odstep-xs) - var(--srodek)) / 4);
+  --bok: 8px;
+  --kolo: 56px;
+  --znacznik: 74px;
+  --kolumna: calc((100% - 2 * var(--bok)) / 5);
   position: relative;
-  padding: var(--odstep-xs);
+  padding: var(--odstep-xs) var(--bok);
   border-radius: var(--zaokraglenie-pelne);
   pointer-events: auto;
   transform-origin: 50% 100%;
@@ -38,11 +36,7 @@
 .lista {
   position: relative;
   display: grid;
-  /* Ten sam udział co u góry, liczony od szerokości listy. */
-  --udzial: calc((100% - var(--srodek)) / 4);
-  grid-template-columns:
-    calc(var(--u1) * var(--udzial)) calc(var(--u2) * var(--udzial)) var(--srodek) calc(var(--u3) * var(--udzial))
-    calc(var(--u4) * var(--udzial));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   min-height: calc(var(--wymiar-pasek-zakladek) - 2 * var(--odstep-xs));
 }
 
@@ -50,9 +44,9 @@
 .kropla {
   position: absolute;
   inset-block: var(--odstep-xs);
-  left: calc(var(--odstep-xs) + var(--od) * var(--udzial) + var(--kola) * var(--srodek) + var(--luz, 0px));
-  width: calc(var(--szer) * var(--udzial) - 2 * var(--luz, 0px));
-  border-radius: var(--zaokraglenie-pelne);
+  left: calc(var(--bok) + (var(--nr) + 0.5) * var(--kolumna) - var(--znacznik) / 2);
+  width: var(--znacznik);
+  border-radius: 22px;
   background: var(--kolor-szklo-kropla);
   box-shadow: 0 1px 4px var(--kolor-szklo-obrys);
   transition:
@@ -64,37 +58,28 @@
 }
 
 .kropla[data-znacznik="restauracja"] {
-  --od: 0;
-  --szer: var(--u1);
-  --kola: 0;
+  --nr: 0;
 }
 
 .kropla[data-znacznik="sklep"] {
-  --od: var(--u1);
-  --szer: var(--u2);
-  --kola: 0;
-  --luz: 3px;
+  --nr: 1;
 }
 
 .kropla[data-znacznik="gospodarstwo"] {
-  --od: 2;
-  --szer: var(--u3);
-  --kola: 1;
-  --luz: 3px;
+  --nr: 3;
 }
 
 .kropla[data-znacznik="milonga"] {
-  --od: calc(2 + var(--u3));
-  --szer: var(--u4);
-  --kola: 1;
+  --nr: 4;
 }
 
 /* Przy Południu znacznikiem jest samo koło. Kropla wpływa pod nie, jest od niego mniejsza i tam gaśnie. */
 .kropla[data-znacznik="poludnie"] {
-  top: -13px;
-  bottom: 33px;
-  left: calc(50% - 20px);
-  width: 40px;
+  --dol: calc(var(--odstep-xs) + 22px + var(--kolo) / 2 - 18px);
+  top: calc(100% - var(--dol) - 36px);
+  bottom: var(--dol);
+  left: calc(50% - 18px);
+  width: 36px;
   opacity: 0;
   transition-delay: 0s, 0s, 0s, 0s, 120ms;
 }
@@ -104,14 +89,24 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
+  gap: 2px;
   height: 100%;
   min-height: var(--wymiar-dotyk);
   border-radius: var(--zaokraglenie-pelne);
   font: var(--typografia-zakladka);
-  /* Jak w iOS podpisy na pasku nie rosną razem z tekstem, bo pięć obok siebie przestałoby się mieścić. */
-  font-size: 11px;
+  /* Jak w iOS podpisy na pasku mają 10 px i nie rosną razem z tekstem, bo pięć obok siebie przestałoby się mieścić. */
+  font-size: 10px;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
   transition: color var(--ruch-szybki);
+}
+
+/* Każda ikona stoi w takim samym polu, choć rysunki mają różną wielkość. */
+.ikona {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 24px;
 }
 
 .zakladka > * {
@@ -135,24 +130,24 @@
 .srodkowa {
   position: relative;
   justify-content: flex-end;
-  padding-bottom: 6px;
+  padding-bottom: 7px;
 }
 
 .kolo {
   position: absolute;
   bottom: 22px;
-  left: calc(50% - 28px);
+  left: calc(50% - var(--kolo) / 2);
   display: grid;
   place-items: center;
-  width: 56px;
-  height: 56px;
+  width: var(--kolo);
+  height: var(--kolo);
   border-radius: var(--zaokraglenie-pelne);
   color: var(--kolor-tekst-glowny);
 }
 
 .kolo svg {
-  width: 28px;
-  height: 28px;
+  width: 50%;
+  height: 50%;
   transition: transform var(--ruch-ekran) var(--krzywa-ekran), color var(--ruch-szybki);
 }
 
@@ -208,7 +203,7 @@
   transform: scale(0.86);
 }
 
-.pasek[data-maly]:not(:has(:focus-visible)) .zakladka > svg {
+.pasek[data-maly]:not(:has(:focus-visible)) .ikona {
   transform: translateY(8px) scale(1.12);
 }
 
@@ -222,20 +217,17 @@
 
 @media (max-width: 375px) {
   .pasek {
-    padding-inline: var(--odstep-s);
+    padding-inline: 6px;
   }
 
-  .zakladka {
-    font-size: 10.5px;
+  .szyba {
+    --kolo: 52px;
   }
 }
 
-/* Najwęższy ekran: najpierw 44 px na dotyk i całe podpisy, dopiero potem równe odstępy. */
 @media (max-width: 345px) {
   .szyba {
-    --u1: 1.26;
-    --u2: 0.74;
-    --u3: 1.26;
-    --u4: 0.74;
+    --kolo: 44px;
+    --znacznik: 72px;
   }
 }

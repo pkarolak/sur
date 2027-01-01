@@ -20,7 +20,7 @@ Ten opis ma wystarczyć do zbudowania tych samych części w React Native albo F
 
 - **Przeznaczenie:** przełącza pięć głównych działów. Środkowy to „Południe”, strona startowa. Jest na każdym ekranie gościa, nie ma go na stronie zespołu.
 - **Tokeny:** `szklo.*`, `akcent.tlo`, `akcent.podstawowy`, `tekst.glowny`, `typografia.zakladka`, `zaokraglenie.pelne`, `sprezyna.zywa`.
-- **Wymiary:** kapsuła ze szkła nad dolną bezpieczną krawędzią, ikona 24, pole dotyku co najmniej 44. Środkowy przycisk jest kołem 56 z kompasem 28, którego igła wskazuje południe. Koło leży nad krawędzią paska.
+- **Wymiary:** kapsuła ze szkła nad dolną bezpieczną krawędzią, ikona 24, pole dotyku co najmniej 44. Pięć równych kolumn, podpisy 10, znacznik zawsze szeroki na 74. Środkowy przycisk jest kołem 56 (na wąskim telefonie 52) z kompasem w połowie jego średnicy, którego igła wskazuje południe. Koło leży nad krawędzią paska.
 - **Stany:** wybrana zakładka ma wypełnioną ikonę, a jeden wspólny znacznik przepływa pod nią. Środkowy przycisk nie ma znacznika: niewybrany jest z jasnego szkła, a wybrany cały w kolorze akcentu z białym kompasem. Znacznik wpływa w koło i tam znika. Pasek maleje przy czytaniu w dół i wraca przy ruchu w górę.
 - **Zachowanie:** dotknięcie zakładki zamyka otwarte karty. Zakładka otwiera się na swoim początku i pamięta przewinięcie. Ponowne dotknięcie wybranej przewija do góry.
 - **Czytnik ekranu:** obszar „Zakładki”; nazwa zakładki i informacja, która jest bieżąca.

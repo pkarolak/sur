@@ -10,11 +10,12 @@ import { ZAKLADKI, poczatekZakladki, zakladkaAdresu, type IdZakladki } from "@/n
 import { ZnakPoludnia } from "./ZnakPoludnia";
 import s from "./PasekZakladek.module.css";
 
-const IKONY: Record<Exclude<IdZakladki, "poludnie">, Icon> = {
-  restauracja: ForkKnifeIcon,
-  sklep: BreadIcon,
-  gospodarstwo: PlantIcon,
-  milonga: VinylRecordIcon,
+/** Chleb jest niski, a płyta zwarta, więc w tym samym rozmiarze wyglądałyby na mniejsze niż sztućce. */
+const IKONY: Record<Exclude<IdZakladki, "poludnie">, { Ikona: Icon; rozmiar: number }> = {
+  restauracja: { Ikona: ForkKnifeIcon, rozmiar: 24 },
+  sklep: { Ikona: BreadIcon, rozmiar: 26 },
+  gospodarstwo: { Ikona: PlantIcon, rozmiar: 24 },
+  milonga: { Ikona: VinylRecordIcon, rozmiar: 25 },
 };
 
 const useEfektUkladu = typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -103,13 +104,13 @@ export function PasekZakladek() {
       <ul className={s.lista}>
         {ZAKLADKI.map(({ id, nazwa, href }) => {
           const jest = id === aktywna;
-          const Ikona = id === "poludnie" ? null : IKONY[id];
+          const ikona = id === "poludnie" ? null : IKONY[id];
           return (
             <li key={id}>
               <Link
                 href={jest ? href : ostatnie[id]}
                 scroll={false}
-                className={`${s.zakladka} ${Ikona ? "" : s.srodkowa}`}
+                className={`${s.zakladka} ${ikona ? "" : s.srodkowa}`}
                 aria-current={jest ? "page" : undefined}
                 onClick={(e) => {
                   if (e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -117,8 +118,8 @@ export function PasekZakladek() {
                   przejdzDo(id);
                 }}
               >
-                {Ikona ? (
-                  <Ikona size={24} weight={jest ? "fill" : "regular"} aria-hidden="true" />
+                {ikona ? (
+                  <div className={s.ikona}><ikona.Ikona size={ikona.rozmiar} weight={jest ? "fill" : "regular"} aria-hidden="true" /></div>
                 ) : (
                   <div className={`szklo szklo-geste ${s.kolo}`}><ZnakPoludnia /></div>
                 )}

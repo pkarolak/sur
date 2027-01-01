@@ -55,14 +55,17 @@ test("pięć zakładek mieści się przy 360 px, a środkowa stoi na środku", a
   const pola = await pasek.getByRole("link").evaluateAll((e) =>
     e.map((a) => {
       const [pole, podpis] = [a.getBoundingClientRect(), a.querySelector(":scope > span")!.getBoundingClientRect()];
-      return { pole: pole.width, zapas: pole.width - podpis.width, srodek: pole.x + pole.width / 2 };
+      return { pole: pole.width, lewo: podpis.left, prawo: podpis.right, srodek: podpis.left + podpis.width / 2 };
     }),
   );
-  for (const p of pola) {
-    expect(p.pole).toBeGreaterThanOrEqual(44);
-    expect(p.zapas).toBeGreaterThanOrEqual(2);
-  }
   expect(Math.abs(pola[2].srodek - 180)).toBeLessThan(1);
+  const krok = pola[1].srodek - pola[0].srodek;
+  for (const [i, p] of pola.entries()) {
+    expect(p.pole).toBeGreaterThanOrEqual(44);
+    if (!i) continue;
+    expect(Math.abs(p.srodek - pola[i - 1].srodek - krok)).toBeLessThan(1);
+    expect(p.lewo - pola[i - 1].prawo).toBeGreaterThanOrEqual(4);
+  }
 });
 
 test("każdy adres otwiera się z bezpośredniego linku, bez błędów w konsoli", async ({ page }) => {
